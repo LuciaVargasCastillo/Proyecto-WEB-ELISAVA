@@ -852,8 +852,10 @@ body {
 
 /* Postal de la flor rosa: composición suelta sobre el jardín, sin fondo. */
 .postal-flor {
-  width: auto;
-  height: auto;
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
   max-width: none;
   max-height: none;
   margin: auto;

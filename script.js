@@ -802,9 +802,9 @@ function writeByHand(element, text, start = 0, speed = 1) {
     ctx.clearRect(0, 0, width, height);
     const unit = Math.min(width, height * 1.7);
     const plants = [
-      { x: .38, height: .74, lean: .12, size: .2, color, petals: 5 },
-      { x: .55, height: .44, lean: -.06, size: .15, color, petals: 6 },
-      { x: .2, height: .3, lean: .05, size: .12, color, petals: 5 },
+      { x: .42, height: .72, lean: .14, size: .34, color, petals: 5 },
+      { x: .62, height: .42, lean: -.04, size: .26, color, petals: 6 },
+      { x: .18, height: .26, lean: .06, size: .2, color, petals: 5 },
     ];
     for (const plant of plants) drawStem(ctx, plant, width, height, .95);
     for (const plant of plants) {
