@@ -947,3 +947,96 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .postal-flor[open] { animation: none; }
 }
+
+/* Postal rosa · opción B: hoja rosa palo con textura de papel. */
+.postal-papel-hoja {
+  --papel: #d8aeb0;
+  --tiza: #f6eee4;
+  position: relative;
+  height: min(92vh, calc(92vw * 4 / 3));
+  height: min(92svh, calc(92vw * 4 / 3));
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--papel);
+  box-shadow: 0 18px 44px #1d261d33;
+  color: var(--tiza);
+}
+
+.postal-papel-hoja::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .24 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.postal-papel-firma {
+  position: absolute;
+  top: 2.2%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font: 400 clamp(22px, 4.2vh, 44px)/1 "Sacramento", cursive;
+  text-align: center;
+  opacity: .92;
+}
+
+.postal-papel-foto {
+  position: absolute;
+  left: 8.2%;
+  top: 12.6%;
+  width: 37.3%;
+  height: 19.8%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: sepia(.35) saturate(.75) contrast(1.08) brightness(.95);
+}
+
+.postal-papel-trazo {
+  position: absolute;
+  left: -2%;
+  top: 47%;
+  width: 66%;
+  height: 55%;
+  overflow: visible;
+}
+
+.postal-papel-trazo path {
+  fill: none;
+  stroke: var(--tiza);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.postal-flor[open] .postal-papel-trazo path {
+  animation: trazo var(--dur, 1s) var(--retraso, 0s) ease-in-out forwards;
+}
+
+.postal-papel-notas {
+  position: absolute;
+  top: 50.5%;
+  right: 3.5%;
+  width: 34%;
+  display: grid;
+  gap: 7.5vh;
+  font: 500 clamp(8px, 1.2vh, 13px)/1.35 "Instrument Sans", system-ui, sans-serif;
+  text-align: center;
+  opacity: .55;
+}
+
+.postal-papel-notas p {
+  margin: 0;
+}
+
+.postal-papel-notas em {
+  font: italic 400 2em/1.2 "Instrument Serif", Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postal-papel-trazo path,
+  .postal-flor[open] .postal-papel-trazo path { animation: none; stroke-dashoffset: 0; }
+}

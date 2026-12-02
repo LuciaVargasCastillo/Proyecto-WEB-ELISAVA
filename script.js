@@ -756,7 +756,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
   });
   // Las flores sin postal diseñada todavía no abren nada.
   for (const [flower, link] of flowerLinks) {
-    if (!document.querySelector('#postal-flor-' + flower)) {
+    if (!document.querySelector(`.postal-flor[data-flor="${flower}"]`)) {
       link.addEventListener('click', event => event.preventDefault());
     }
   }
@@ -816,23 +816,76 @@ function writeByHand(element, text, start = 0, speed = 1) {
     stipple(ctx, width, height, 235);
   }
 
+  // Flor trazada a mano: bucles sueltos para los pétalos y un tallo que se enreda.
+  function drawScribbleFlower(group) {
+    const random = randomField(7741);
+    const jitter = amount => (random() - .5) * amount;
+    const paths = [];
+    const cx = 360;
+    const cy = 330;
+    const petals = 6;
+    for (let pass = 0; pass < 2; pass++) {
+      let d = `M${cx + jitter(20)} ${cy + jitter(20)}`;
+      for (let petal = 0; petal < petals; petal++) {
+        const angle = (petal / petals) * Math.PI * 2 + pass * .35 + jitter(.4);
+        const reach = 170 + jitter(90);
+        const width = .45 + random() * .35;
+        const tipX = cx + Math.cos(angle) * reach;
+        const tipY = cy + Math.sin(angle) * reach * .85;
+        const a1 = angle - width;
+        const a2 = angle + width;
+        d += ` C${cx + Math.cos(a1) * reach * .9 + jitter(30)} ${cy + Math.sin(a1) * reach * .8 + jitter(30)},`
+          + ` ${tipX + jitter(40)} ${tipY + jitter(40)}, ${tipX} ${tipY}`;
+        d += ` C${tipX + jitter(50)} ${tipY + jitter(50)},`
+          + ` ${cx + Math.cos(a2) * reach * .8 + jitter(30)} ${cy + Math.sin(a2) * reach * .7 + jitter(30)},`
+          + ` ${cx + jitter(40)} ${cy + jitter(40)}`;
+      }
+      paths.push({ d, width: pass ? 3.5 : 5.5 });
+    }
+    // Corazón enmarañado de la flor.
+    let knot = `M${cx} ${cy}`;
+    for (let turn = 0; turn < 7; turn++) {
+      const r = 24 + random() * 34;
+      knot += ` q${jitter(r * 2)} ${-r - jitter(r)}, ${jitter(r * 2)} ${jitter(r * 2)}`;
+    }
+    paths.push({ d: knot, width: 9 });
+    // Tallo que baja y se escapa por la izquierda con algún bucle.
+    paths.push({ d: `M${cx - 10} ${cy + 40} C ${cx - 40} 470, ${cx + 30} 560, ${cx - 60} 640 S ${cx - 200} 700, ${cx - 160} 760 S 40 790, -40 830`, width: 4.5 });
+    paths.push({ d: `M${cx + 20} ${cy + 60} C ${cx + 60} 520, ${cx + 160} 600, ${cx + 300} 700 S 700 760, 800 800`, width: 3 });
+    paths.push({ d: `M${cx - 30} 600 c -60 -40, -140 10, -90 60 s 120 0, 70 -70 S ${cx - 260} 520, ${cx - 330} 470`, width: 3.5 });
+    paths.push({ d: `M80 60 C 140 140, 180 220, ${cx - 120} ${cy - 20}`, width: 3 });
+
+    let delay = .45;
+    group.innerHTML = paths.map(path => {
+      const duration = .7 + path.d.length / 900;
+      const markup = `<path pathLength="1" d="${path.d}" stroke-width="${path.width}" style="--retraso:${delay.toFixed(2)}s;--dur:${duration.toFixed(2)}s"></path>`;
+      delay += duration * .55;
+      return markup;
+    }).join('');
+  }
+
+  const option = new URLSearchParams(location.search).get('opcion');
   for (const postcard of document.querySelectorAll('.postal-flor')) {
-    const flower = postcard.id.replace('postal-flor-', '');
+    const flower = postcard.dataset.flor;
+    if (postcard.dataset.opcion !== (option === 'a' ? 'a' : 'b')) continue;
     const link = flowerLinks.get(flower);
     const canvasFlower = postcard.querySelector('.postal-flor-flor');
-    const color = getComputedStyle(postcard.querySelector('.postal-flor-composicion')).getPropertyValue('--rosa').trim() || '#c35d8a';
+    const scribble = postcard.querySelector('.postal-papel-trazo-lineas');
+    const sheet = postcard.querySelector('.postal-flor-composicion, .postal-papel-hoja');
+    const color = getComputedStyle(sheet).getPropertyValue('--rosa').trim() || '#c35d8a';
     let painted = false;
     link?.addEventListener('click', event => {
       event.preventDefault();
       if (!painted) {
-        paintPostcardFlower(canvasFlower, color);
+        if (canvasFlower) paintPostcardFlower(canvasFlower, color);
+        if (scribble) drawScribbleFlower(scribble);
         painted = true;
       }
       if (typeof postcard.showModal === 'function') postcard.showModal();
       else postcard.setAttribute('open', '');
     });
     postcard.addEventListener('click', event => {
-      const box = postcard.querySelector('.postal-flor-composicion').getBoundingClientRect();
+      const box = sheet.getBoundingClientRect();
       const inside = event.clientX >= box.left && event.clientX <= box.right &&
         event.clientY >= box.top && event.clientY <= box.bottom;
       if (!inside) postcard.close();

@@ -274,3 +274,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Provisional.** Los textos son un borrador para sustituir por los míos. No se reproduce la letra de la canción de la referencia.
 - **Cierre.** Esc o un clic fuera de la composición.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### Postal rosa · Opción B
+
+- **Guardado.** La opción A (collage con flor pixelada) queda guardada. Se ve añadiendo `?opcion=a` a la dirección de la web.
+- **Opción B.** Hoja rosa palo con textura de papel, sobre el jardín, con la composición de una segunda referencia: foto pequeña arriba a la izquierda con tono antiguo, «mamá» escrito a mano arriba en el centro, una gran flor crema trazada a mano abajo a la izquierda que se dibuja sola y tres bloques tenues a la derecha: «(Antes)», «(Durante)» y «(Después)».
+- **Provisional.** Los textos de los tres bloques son un borrador. No se copian los textos ni la rotulación de la referencia.
+- **Archivos.** `index.html`, `style.css` y `script.js`.
