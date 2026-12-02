@@ -1,5 +1,6 @@
 html {
   background: #f6f6f0;
+  overflow-x: clip;
 }
 
 body {
