@@ -238,3 +238,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Archivos.** `index.html`, `style.css` y `script.js`.
 
 - **Revisión de la bienvenida.** El fondo es ahora verde oliva semitranslúcido y deja intuir el jardín. Solo queda el título «Bienvenido a Mi Jardín de Flores», que se escribe a mano. Al terminar, la pantalla se desvanece. Retiré la espiral y el enlace «Entrar al jardín». Un clic o Intro la cierran antes.
+- **Ritmo.** La bienvenida se escribe el doble de rápido: unos 2 segundos en lugar de 4.

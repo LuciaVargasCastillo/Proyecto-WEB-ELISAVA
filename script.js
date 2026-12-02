@@ -616,7 +616,7 @@ for (const button of document.querySelectorAll('[data-postal-giro]')) {
 }
 
 // Escribe un texto letra a letra, como a mano. Devuelve cuánto tarda en segundos.
-function writeByHand(element, text, start = 0) {
+function writeByHand(element, text, start = 0, speed = 1) {
   element.textContent = '';
   let delay = start;
   text.split(' ').forEach((word, index) => {
@@ -627,14 +627,14 @@ function writeByHand(element, text, start = 0) {
       const span = document.createElement('span');
       span.className = 'letra';
       span.textContent = letter;
-      const duration = .12 + Math.random() * .1;
+      const duration = (.12 + Math.random() * .1) / speed;
       span.style.setProperty('--retraso', delay.toFixed(2) + 's');
       span.style.setProperty('--dur', duration.toFixed(2) + 's');
       delay += duration * .85;
       wordBox.append(span);
     }
     element.append(wordBox);
-    delay += .12;
+    delay += .12 / speed;
   });
   return delay;
 }
@@ -730,7 +730,7 @@ function writeByHand(element, text, start = 0) {
   }
 
   const start = () => {
-    const writing = reducedMotion.matches ? 0 : writeByHand(title, title.textContent, .4);
+    const writing = reducedMotion.matches ? 0 : writeByHand(title, title.textContent, .3, 2);
     title.classList.add('lista');
     fadeTimer = setTimeout(fadeOut, (writing + (reducedMotion.matches ? 2 : .9)) * 1000);
   };
