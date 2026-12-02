@@ -741,3 +741,17 @@ function writeByHand(element, text, start = 0, speed = 1) {
     if (!gone && (event.key === 'Enter' || event.key === 'Escape' || event.key === ' ')) fadeOut();
   });
 }
+
+// Al empezar a recorrer el jardín desaparecen la cita, el título y los botones.
+{
+  const home = document.querySelector('.inicio');
+  const welcome = document.querySelector('#bienvenida');
+  const explore = () => {
+    if (welcome && !welcome.hidden && !welcome.classList.contains('se-va')) return;
+    home.classList.add('explorando');
+    scene.removeEventListener('pointermove', explore);
+    scene.removeEventListener('pointerdown', explore);
+  };
+  scene.addEventListener('pointermove', explore);
+  scene.addEventListener('pointerdown', explore);
+}

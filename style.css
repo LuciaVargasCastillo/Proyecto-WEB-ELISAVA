@@ -79,23 +79,31 @@ body {
 
 /* El jardín y la cabecera llenan juntos la primera pantalla. */
 .inicio {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   height: 100vh;
   height: 100svh;
-  min-height: 480px;
+  min-height: 420px;
+  overflow: hidden;
   background: white;
 }
 
+/* El jardín ocupa toda la pantalla; los textos flotan encima. */
 .jardin {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  flex: 1 1 auto;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   background: white;
 }
 
 .jardin-cabecera {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  padding-top: clamp(10px, 2vh, 20px) !important;
+  pointer-events: none;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -118,9 +126,33 @@ body {
 }
 
 .jardin-escena {
-  position: relative;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
+}
+
+.inicio > .portada {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  background: linear-gradient(to top, rgb(255 255 255 / .92) 35%, rgb(255 255 255 / 0));
+  padding-top: clamp(36px, 7vh, 64px);
+}
+
+/* Al empezar a recorrer el jardín, los textos se retiran. */
+.jardin-cabecera,
+.inicio > .portada {
+  transition: opacity .9s ease, visibility 0s 0s;
+}
+
+.inicio.explorando .jardin-cabecera,
+.inicio.explorando > .portada {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .9s ease, visibility 0s .9s;
 }
 
 #flores {
