@@ -219,17 +219,20 @@ body {
   text-shadow: 0 1px 2px #1d261d90, 0 2px 10px #1d261d70;
 }
 
-.flor-tarjeta-nombre span {
+/* Letras que se escriben una a una (nombres y bienvenida). */
+.palabra {
   display: inline-block;
-  clip-path: inset(-20% 100% -20% -10%);
+  white-space: nowrap;
 }
 
-.flor-tarjeta.es-visible .flor-tarjeta-nombre span {
+.letra {
+  display: inline-block;
+  clip-path: inset(-30% 100% -30% -15%);
   animation: escribir var(--dur, .18s) var(--retraso, 0s) linear forwards;
 }
 
 @keyframes escribir {
-  to { clip-path: inset(-20% -10% -20% -10%); }
+  to { clip-path: inset(-30% -15% -30% -15%); }
 }
 
 @keyframes trazo {
@@ -239,8 +242,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .flor-tarjeta,
   .flor-tarjeta.es-visible { transition: none; transform: none; }
-  .flor-tarjeta-nombre span,
-  .flor-tarjeta.es-visible .flor-tarjeta-nombre span { animation: none; clip-path: none; }
+  .letra { animation: none; clip-path: none; }
   .flor-tarjeta-rizo path,
   .flor-tarjeta.es-visible .flor-tarjeta-rizo path { animation: none; stroke-dashoffset: 0; }
 }
@@ -640,4 +642,93 @@ body {
   .klein-explicacion {
     padding-block: 85px 55px;
   }
+}
+
+/* Pantalla de bienvenida que se levanta y deja ver el jardín. */
+.con-bienvenida {
+  overflow: hidden;
+}
+
+.bienvenida {
+  --crema: #f6f0da;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #929661;
+  color: var(--crema);
+  transition: transform 1.3s cubic-bezier(.7, 0, .25, 1);
+}
+
+.bienvenida.se-levanta {
+  transform: translateY(-100%);
+}
+
+.bienvenida[hidden] {
+  display: none;
+}
+
+.bienvenida-contenido {
+  position: relative;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.bienvenida-texto {
+  margin: 0;
+  font: 400 clamp(56px, 9vw, 140px)/1.05 "Sacramento", cursive;
+  -webkit-text-stroke: .8px var(--crema);
+  text-wrap: balance;
+  visibility: hidden;
+}
+
+.bienvenida-texto.lista {
+  visibility: visible;
+}
+
+.bienvenida-rizo {
+  display: block;
+  width: min(80%, 620px);
+  height: clamp(36px, 5vw, 70px);
+  margin: 4px auto 0;
+  overflow: visible;
+}
+
+.bienvenida-rizo path {
+  fill: none;
+  stroke: var(--crema);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trazo 1.4s var(--retraso-rizo, 3s) ease-in-out forwards;
+}
+
+.bienvenida-entrar {
+  position: absolute;
+  bottom: clamp(20px, 5vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  color: var(--crema);
+  font: italic 400 16px/1.2 "Instrument Serif", Georgia, serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.bienvenida-entrar:focus-visible {
+  outline: 2px solid var(--crema);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bienvenida { transition: opacity .6s ease; }
+  .bienvenida.se-levanta { transform: none; opacity: 0; }
+  .bienvenida-rizo path { animation: none; stroke-dashoffset: 0; }
 }

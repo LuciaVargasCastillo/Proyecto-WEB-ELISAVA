@@ -6,8 +6,18 @@
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Sacramento&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
-<body>
+<body class="con-bienvenida">
+  <div class="bienvenida" id="bienvenida">
+    <div class="bienvenida-contenido">
+      <p class="bienvenida-texto">Bienvenido al jardín de flores</p>
+      <svg class="bienvenida-rizo" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M10 40 C 60 62, 120 20, 170 34 C 205 44, 196 66, 178 60 C 160 54, 176 26, 214 30 C 300 38, 380 54, 470 40 C 520 32, 548 14, 534 8 C 520 2, 512 26, 540 30 C 562 33, 580 24, 592 16"/>
+      </svg>
+    </div>
+    <button type="button" class="bienvenida-entrar">Entrar al jardín</button>
+  </div>
   <div class="inicio">
   <section id="flores-jardin" class="jardin" aria-label="Jardín interactivo">
     <div class="jardin-cabecera">

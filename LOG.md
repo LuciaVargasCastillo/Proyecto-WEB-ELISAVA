@@ -229,3 +229,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Referente.** Una portada con retrato en blanco y negro y rotulación manuscrita en espiral sobre fondo verde. Se toma la idea del trazo a mano sobre la foto, sin copiar sus letras.
 - **Provisional.** Rosa · Gonzalo, azul · Susana, naranja · Francisco, verde · Ana, pendiente de confirmar por la autora. En pantallas táctiles la tarjeta no aparece.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### Nuevo rumbo · Todo sucede sobre el jardín
+
+- **Decisión.** La autora decide que la web no tendrá scrolls: todo pasará sobre el jardín.
+- **Bienvenida.** Al abrir la web aparece una pantalla verde oliva con «Bienvenido al jardín de flores» escrito letra a letra en la caligrafía de los nombres (Sacramento) y un trazo en espiral. Al terminar, la pantalla se levanta y deja ver el jardín. «Entrar al jardín», un clic o Intro la levantan antes.
+- **Pendiente.** Decidir qué pasa con Kleine-Levin, Historias y las postales, que de momento siguen debajo del jardín.
+- **Archivos.** `index.html`, `style.css` y `script.js`.
