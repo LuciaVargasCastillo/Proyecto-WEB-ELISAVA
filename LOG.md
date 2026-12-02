@@ -236,3 +236,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Bienvenida.** Al abrir la web aparece una pantalla verde oliva con «Bienvenido al jardín de flores» escrito letra a letra en la caligrafía de los nombres (Sacramento) y un trazo en espiral. Al terminar, la pantalla se levanta y deja ver el jardín. «Entrar al jardín», un clic o Intro la levantan antes.
 - **Pendiente.** Decidir qué pasa con Kleine-Levin, Historias y las postales, que de momento siguen debajo del jardín.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+- **Revisión de la bienvenida.** El fondo es ahora verde oliva semitranslúcido y deja intuir el jardín. Solo queda el título «Bienvenido a Mi Jardín de Flores», que se escribe a mano. Al terminar, la pantalla se desvanece. Retiré la espiral y el enlace «Entrar al jardín». Un clic o Intro la cierran antes.

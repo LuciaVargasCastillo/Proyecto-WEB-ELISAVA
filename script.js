@@ -713,36 +713,31 @@ function writeByHand(element, text, start = 0) {
   }
 }
 
-// Pantalla de bienvenida: se escribe el saludo y luego se levanta sobre el jardín.
+// Pantalla de bienvenida: se escribe el saludo y después se desvanece sobre el jardín.
 {
   const welcome = document.querySelector('#bienvenida');
   const title = welcome.querySelector('.bienvenida-texto');
-  const enter = welcome.querySelector('.bienvenida-entrar');
-  let lifted = false;
-  let liftTimer;
+  let gone = false;
+  let fadeTimer;
 
-  function lift() {
-    if (lifted) return;
-    lifted = true;
-    clearTimeout(liftTimer);
-    welcome.classList.add('se-levanta');
+  function fadeOut() {
+    if (gone) return;
+    gone = true;
+    clearTimeout(fadeTimer);
+    welcome.classList.add('se-va');
     document.body.classList.remove('con-bienvenida');
-    const done = () => { welcome.hidden = true; };
-    welcome.addEventListener('transitionend', done, { once: true });
-    setTimeout(done, 1600);
+    setTimeout(() => { welcome.hidden = true; }, 1300);
   }
 
   const start = () => {
     const writing = reducedMotion.matches ? 0 : writeByHand(title, title.textContent, .4);
     title.classList.add('lista');
-    welcome.style.setProperty('--retraso-rizo', Math.max(0, writing - .3).toFixed(2) + 's');
-    liftTimer = setTimeout(lift, (writing + (reducedMotion.matches ? 1.8 : 1.6)) * 1000);
+    fadeTimer = setTimeout(fadeOut, (writing + (reducedMotion.matches ? 2 : .9)) * 1000);
   };
   (document.fonts?.load('40px Sacramento') ?? Promise.resolve()).catch(() => {}).finally(start);
 
-  enter.addEventListener('click', lift);
-  welcome.addEventListener('click', event => { if (event.target === welcome) lift(); });
+  welcome.addEventListener('click', fadeOut);
   addEventListener('keydown', event => {
-    if (!lifted && (event.key === 'Enter' || event.key === 'Escape' || event.key === ' ')) lift();
+    if (!gone && (event.key === 'Enter' || event.key === 'Escape' || event.key === ' ')) fadeOut();
   });
 }
