@@ -657,9 +657,9 @@ body {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgb(146 150 97 / .72);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  background: rgb(146 150 97 / .55);
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
   color: var(--crema);
   transition: opacity 1.2s ease, visibility 0s 1.2s;
 }
@@ -679,7 +679,7 @@ body {
   font: 400 clamp(56px, 9vw, 140px)/1.05 "Sacramento", cursive;
   -webkit-text-stroke: .8px var(--crema);
   text-align: center;
-  text-shadow: 0 1px 3px #1d261d55;
+  text-shadow: 0 1px 3px #1d261d80, 0 0 18px #1d261d40;
   text-wrap: balance;
   visibility: hidden;
 }
