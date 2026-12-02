@@ -821,14 +821,14 @@ function writeByHand(element, text, start = 0, speed = 1) {
     const random = randomField(7741);
     const jitter = amount => (random() - .5) * amount;
     const paths = [];
-    const cx = 360;
-    const cy = 330;
+    const cx = 330;
+    const cy = 400;
     const petals = 6;
-    for (let pass = 0; pass < 2; pass++) {
+    for (let pass = 0; pass < 3; pass++) {
       let d = `M${cx + jitter(20)} ${cy + jitter(20)}`;
       for (let petal = 0; petal < petals; petal++) {
         const angle = (petal / petals) * Math.PI * 2 + pass * .35 + jitter(.4);
-        const reach = 170 + jitter(90);
+        const reach = 270 + jitter(130);
         const width = .45 + random() * .35;
         const tipX = cx + Math.cos(angle) * reach;
         const tipY = cy + Math.sin(angle) * reach * .85;
@@ -840,20 +840,20 @@ function writeByHand(element, text, start = 0, speed = 1) {
           + ` ${cx + Math.cos(a2) * reach * .8 + jitter(30)} ${cy + Math.sin(a2) * reach * .7 + jitter(30)},`
           + ` ${cx + jitter(40)} ${cy + jitter(40)}`;
       }
-      paths.push({ d, width: pass ? 3.5 : 5.5 });
+      paths.push({ d, width: [14, 9, 6][pass] });
     }
     // Corazón enmarañado de la flor.
     let knot = `M${cx} ${cy}`;
     for (let turn = 0; turn < 7; turn++) {
-      const r = 24 + random() * 34;
+      const r = 40 + random() * 50;
       knot += ` q${jitter(r * 2)} ${-r - jitter(r)}, ${jitter(r * 2)} ${jitter(r * 2)}`;
     }
-    paths.push({ d: knot, width: 9 });
+    paths.push({ d: knot, width: 18 });
     // Tallo que baja y se escapa por la izquierda con algún bucle.
-    paths.push({ d: `M${cx - 10} ${cy + 40} C ${cx - 40} 470, ${cx + 30} 560, ${cx - 60} 640 S ${cx - 200} 700, ${cx - 160} 760 S 40 790, -40 830`, width: 4.5 });
-    paths.push({ d: `M${cx + 20} ${cy + 60} C ${cx + 60} 520, ${cx + 160} 600, ${cx + 300} 700 S 700 760, 800 800`, width: 3 });
-    paths.push({ d: `M${cx - 30} 600 c -60 -40, -140 10, -90 60 s 120 0, 70 -70 S ${cx - 260} 520, ${cx - 330} 470`, width: 3.5 });
-    paths.push({ d: `M80 60 C 140 140, 180 220, ${cx - 120} ${cy - 20}`, width: 3 });
+    paths.push({ d: `M${cx - 10} ${cy + 40} C ${cx - 40} 470, ${cx + 30} 560, ${cx - 60} 640 S ${cx - 200} 700, ${cx - 160} 760 S 40 790, -40 830`, width: 10 });
+    paths.push({ d: `M${cx + 20} ${cy + 60} C ${cx + 60} 520, ${cx + 160} 600, ${cx + 300} 700 S 700 760, 800 800`, width: 7 });
+    paths.push({ d: `M${cx - 30} 600 c -60 -40, -140 10, -90 60 s 120 0, 70 -70 S ${cx - 260} 520, ${cx - 330} 470`, width: 8 });
+    paths.push({ d: `M80 60 C 140 140, 180 220, ${cx - 120} ${cy - 20}`, width: 6 });
 
     let delay = .45;
     group.innerHTML = paths.map(path => {
