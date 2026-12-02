@@ -614,3 +614,87 @@ for (const button of document.querySelectorAll('[data-postal-giro]')) {
     back.setAttribute('aria-hidden', String(!turned));
   });
 }
+
+// Tarjeta de cada flor protagonista: foto y nombre escrito a mano.
+// Correspondencia provisional entre flor y persona, pendiente de confirmar.
+{
+  const people = {
+    rosa: { name: 'Gonzalo', photo: 'fotos/historias/pareja-1.jpg', focus: '48% 50%' },
+    azul: { name: 'Susana', photo: 'fotos/historias/madre-1.jpg', focus: '55% 48%' },
+    naranja: { name: 'Francisco', photo: 'fotos/historias/padre-1.jpg', focus: '45% 50%' },
+    verde: { name: 'Ana', photo: 'fotos/historias/amiga-1.jpg', focus: '50% 68%' },
+  };
+  const card = scene.querySelector('.flor-tarjeta');
+  const cardPhoto = card.querySelector('.flor-tarjeta-foto');
+  const cardName = card.querySelector('.flor-tarjeta-nombre');
+  const cardPath = card.querySelector('.flor-tarjeta-rizo path');
+  let shown;
+  let hideTimer;
+
+  Object.values(people).forEach(person => { new Image().src = person.photo; });
+
+  function writeName(name) {
+    cardName.textContent = '';
+    let delay = .35;
+    for (const letter of name) {
+      const span = document.createElement('span');
+      span.textContent = letter;
+      const duration = .12 + Math.random() * .1;
+      span.style.setProperty('--retraso', delay.toFixed(2) + 's');
+      span.style.setProperty('--dur', duration.toFixed(2) + 's');
+      delay += duration * .85;
+      cardName.append(span);
+    }
+  }
+
+  function placeCard(link) {
+    const sceneBox = scene.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    const cardWidth = card.offsetWidth;
+    const cardHeight = card.offsetHeight;
+    const centerX = linkBox.left + linkBox.width / 2 - sceneBox.left;
+    const centerY = linkBox.top + linkBox.height / 2 - sceneBox.top;
+    const gap = linkBox.width * .45 + 18;
+    const toRight = centerX + gap + cardWidth < sceneBox.width - 12;
+    const left = toRight ? centerX + gap : centerX - gap - cardWidth;
+    const top = Math.max(10, Math.min(sceneBox.height - cardHeight - 10, centerY - cardHeight * .55));
+    card.style.left = Math.max(8, left) + 'px';
+    card.style.top = top + 'px';
+    card.style.setProperty('--giro', (toRight ? 2 : -2) + 'deg');
+  }
+
+  function showCard(flower, link) {
+    const person = people[flower];
+    if (!person) return;
+    clearTimeout(hideTimer);
+    if (shown === flower) return;
+    shown = flower;
+    cardPhoto.src = person.photo;
+    cardPhoto.style.objectPosition = person.focus;
+    writeName(person.name);
+    card.hidden = false;
+    placeCard(link);
+    card.classList.remove('es-visible');
+    cardPath.style.animation = 'none';
+    void card.offsetWidth;
+    cardPath.style.animation = '';
+    card.classList.add('es-visible');
+  }
+
+  function hideCard() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      shown = undefined;
+      card.classList.remove('es-visible');
+    }, 220);
+  }
+
+  for (const [flower, link] of flowerLinks) {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') showCard(flower, link);
+    });
+    link.addEventListener('pointerleave', hideCard);
+    link.addEventListener('focus', () => showCard(flower, link));
+    link.addEventListener('blur', hideCard);
+  }
+}

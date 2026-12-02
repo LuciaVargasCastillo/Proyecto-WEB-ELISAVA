@@ -222,3 +222,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Botones iguales.** «Kleine-Levin» usa ahora el mismo fondo verde oliva que «Historias».
 - **Primera pantalla completa.** El jardín y la cabecera con el título y los botones ocupan juntos el alto de la pantalla. El scroll de Historias ya no asoma por debajo en la primera vista.
 - **Archivos.** `index.html` y `style.css`.
+
+### Primer intento · Tarjeta al pasar por las flores protagonistas
+
+- **Trabajo.** Al pasar el cursor por la flor rosa, azul, naranja o verde aparece junto a ella un rectángulo con la foto en blanco y negro de la persona. Su nombre se escribe letra a letra en una caligrafía crema (Sacramento) y un trazo en espiral se dibuja a la vez, como si se escribiera a mano.
+- **Referente.** Una portada con retrato en blanco y negro y rotulación manuscrita en espiral sobre fondo verde. Se toma la idea del trazo a mano sobre la foto, sin copiar sus letras.
+- **Provisional.** Rosa · Gonzalo, azul · Susana, naranja · Francisco, verde · Ana, pendiente de confirmar por la autora. En pantallas táctiles la tarjeta no aparece.
+- **Archivos.** `index.html`, `style.css` y `script.js`.
