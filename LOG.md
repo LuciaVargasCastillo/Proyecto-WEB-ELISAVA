@@ -245,3 +245,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Trabajo.** El jardín ocupa toda la pantalla, de borde a borde, y los tallos nacen del borde inferior. La cita, el título y los botones flotan encima del jardín y se desvanecen en cuanto la persona empieza a moverse por él.
 - **Pendiente.** Kleine-Levin, Historias y las postales siguen debajo, ahora sin botones que lleven a ellas.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### Sin scrolls · «Sobre el proyecto»
+
+- **Decisión.** Retiré todos los scrolls. La web es solo el jardín a pantalla completa.
+- **Botón.** Arriba a la derecha aparece «Sobre el proyecto», pequeño, en cursiva y subrayado. La cita pasa a la izquierda.
+- **Ventana.** Al pulsarlo se abre sobre el jardín una ventana algo más pequeña y blanca semitransparente con el título «Una Flor de Regalo» y los botones «Historias» y «Kleine-Levin». Se cierra con «Cerrar», con Esc o haciendo clic fuera.
+- **Guardado.** El contenido de Historias, Kleine-Levin y las postales queda oculto en `index.html` para reutilizarlo en ventanas. Los botones y las flores todavía no abren nada.
+- **Archivos.** `index.html`, `style.css` y `script.js`.

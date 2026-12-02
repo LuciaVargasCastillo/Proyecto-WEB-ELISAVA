@@ -724,3 +724,117 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .bienvenida { transition: opacity .6s ease, visibility 0s .6s; }
 }
+
+/* Sin scrolls: toda la web sucede sobre el jardín. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.contenido-guardado[hidden] {
+  display: none;
+}
+
+.sobre-abrir {
+  position: absolute;
+  top: clamp(10px, 2vh, 20px);
+  right: clamp(16px, 4.3vw, 72px);
+  z-index: 5;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #24212b;
+  font: italic 400 13px/1.2 "Instrument Serif", Georgia, serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sobre-abrir:hover {
+  color: #5c6037;
+}
+
+.sobre-abrir:focus-visible,
+.sobre-cerrar:focus-visible {
+  outline: 2px solid #3d4128;
+  outline-offset: 3px;
+}
+
+/* La cita pasa a la izquierda para dejar sitio al botón. */
+.jardin-cabecera .cita-portada {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* Ventana sobre el jardín, algo más pequeña para que el jardín se siga viendo. */
+.sobre {
+  box-sizing: border-box;
+  width: min(86vw, 1100px);
+  height: min(80vh, 760px);
+  height: min(80svh, 760px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: clamp(24px, 4vw, 56px);
+  border: 1px solid #92966155;
+  background: rgb(255 255 255 / .9);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  color: #24212b;
+  box-shadow: 0 24px 60px #1d261d26;
+}
+
+.sobre::backdrop {
+  background: rgb(146 150 97 / .18);
+}
+
+.sobre[open] {
+  display: grid;
+  place-items: center;
+  animation: sobre-aparece .45s ease;
+}
+
+@keyframes sobre-aparece {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.sobre-contenido {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.sobre h1 {
+  margin: 0;
+  font: 400 clamp(36px, 5vw, 64px)/1.05 "Instrument Serif", Georgia, serif;
+}
+
+.sobre .portada-navegacion {
+  align-self: auto;
+  justify-content: center;
+}
+
+.sobre .portada-enlace {
+  cursor: pointer;
+}
+
+.sobre-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #24212b;
+  font: italic 400 13px/1.2 "Instrument Serif", Georgia, serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre[open] { animation: none; }
+}
