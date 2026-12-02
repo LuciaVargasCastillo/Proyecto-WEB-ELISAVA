@@ -754,9 +754,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
       if (!inside) about.close();
     }
   });
-  // Las flores todavía no abren su postal: el contenido está guardado hasta diseñar sus ventanas.
-  for (const link of flowerLinks.values()) {
-    link.addEventListener('click', event => event.preventDefault());
+  // Las flores sin postal diseñada todavía no abren nada.
+  for (const [flower, link] of flowerLinks) {
+    if (!document.querySelector('#postal-flor-' + flower)) {
+      link.addEventListener('click', event => event.preventDefault());
+    }
   }
 }
 
@@ -787,6 +789,53 @@ function writeByHand(element, text, start = 0, speed = 1) {
           event.clientY >= box.top && event.clientY <= box.bottom;
         if (!inside) panel.close();
       }
+    });
+  }
+}
+
+// Postales de las flores: composiciones sueltas sobre el jardín.
+{
+  // Flor pixelada grande dibujada con el mismo sistema que el jardín.
+  function paintPostcardFlower(canvas, color) {
+    const ctx = canvas.getContext('2d');
+    const { width, height } = canvas;
+    ctx.clearRect(0, 0, width, height);
+    const unit = Math.min(width, height * 1.7);
+    const plants = [
+      { x: .38, height: .74, lean: .12, size: .2, color, petals: 5 },
+      { x: .55, height: .44, lean: -.06, size: .15, color, petals: 6 },
+      { x: .2, height: .3, lean: .05, size: .12, color, petals: 5 },
+    ];
+    for (const plant of plants) drawStem(ctx, plant, width, height, .95);
+    for (const plant of plants) {
+      ctx.save();
+      ctx.translate(plant.x * width + plant.lean * unit, height * (1.03 - plant.height));
+      drawBloom(ctx, plant, plant.size * unit, .95, 1);
+      ctx.restore();
+    }
+    stipple(ctx, width, height, 235);
+  }
+
+  for (const postcard of document.querySelectorAll('.postal-flor')) {
+    const flower = postcard.id.replace('postal-flor-', '');
+    const link = flowerLinks.get(flower);
+    const canvasFlower = postcard.querySelector('.postal-flor-flor');
+    const color = getComputedStyle(postcard.querySelector('.postal-flor-composicion')).getPropertyValue('--rosa').trim() || '#c35d8a';
+    let painted = false;
+    link?.addEventListener('click', event => {
+      event.preventDefault();
+      if (!painted) {
+        paintPostcardFlower(canvasFlower, color);
+        painted = true;
+      }
+      if (typeof postcard.showModal === 'function') postcard.showModal();
+      else postcard.setAttribute('open', '');
+    });
+    postcard.addEventListener('click', event => {
+      const box = postcard.querySelector('.postal-flor-composicion').getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right &&
+        event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) postcard.close();
     });
   }
 }

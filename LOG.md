@@ -267,3 +267,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Fondo.** El jardín tiene ahora fondo crema (#faf5e4) en lugar de blanco.
 - **Ventanas.** En «Sobre el proyecto», «Historias» y «Kleine-Levin» abren su pantalla de la V1 en una ventana encima del jardín, con el jardín visible alrededor. «Volver al jardín», Esc o un clic fuera la cierran. Las fotos de Historias siguen volteándose.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### Postal de la flor rosa · Primer intento
+
+- **Trabajo.** Al pulsar la flor rosa aparece sobre el jardín, sin ventana de fondo, una composición inspirada en una referencia de collage: flor rosa grande pixelada a la izquierda, dibujada con el mismo sistema que el jardín; la foto de mi madre en blanco y negro con un ligero tono cálido; un clip rosa dibujado y dos bloques de texto en rosa.
+- **Provisional.** Los textos son un borrador para sustituir por los míos. No se reproduce la letra de la canción de la referencia.
+- **Cierre.** Esc o un clic fuera de la composición.
+- **Archivos.** `index.html`, `style.css` y `script.js`.

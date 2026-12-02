@@ -849,3 +849,99 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ventana[open] { animation: none; }
 }
+
+/* Postal de la flor rosa: composición suelta sobre el jardín, sin fondo. */
+.postal-flor {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.postal-flor::backdrop {
+  background: none;
+}
+
+.postal-flor[open] {
+  animation: sobre-aparece .6s ease;
+}
+
+.postal-flor-composicion {
+  position: relative;
+  height: min(92vh, calc(92vw * 1040 / 736));
+  height: min(92svh, calc(92vw * 1040 / 736));
+  aspect-ratio: 736 / 1040;
+  color: var(--rosa);
+}
+
+.postal-flor-foto {
+  position: absolute;
+  left: 31.5%;
+  top: 10.3%;
+  width: 68%;
+  height: 66.5%;
+  object-fit: cover;
+  object-position: 55% 40%;
+  filter: grayscale(1) sepia(.22) contrast(1.06) brightness(.98);
+  box-shadow: 0 14px 34px #1d261d24;
+}
+
+.postal-flor-flor {
+  position: absolute;
+  left: -4%;
+  top: 11%;
+  width: 70%;
+  height: 88%;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.postal-flor-clip {
+  position: absolute;
+  left: 34.5%;
+  top: 3.6%;
+  width: 6.5%;
+  transform: rotate(-14deg);
+  overflow: visible;
+}
+
+.postal-flor-clip path {
+  fill: none;
+  stroke: var(--rosa);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.postal-flor-texto {
+  position: absolute;
+  margin: 0;
+  font: 600 clamp(10px, 1.55vh, 17px)/1.15 "Instrument Sans", system-ui, sans-serif;
+  text-align: right;
+  text-shadow: 0 0 4px var(--crema-jardin), 0 0 10px var(--crema-jardin);
+}
+
+.postal-flor-texto--arriba {
+  top: 5.2%;
+  right: 8.5%;
+}
+
+.postal-flor-texto--abajo {
+  top: 78.5%;
+  right: 2%;
+}
+
+.postal-flor-texto .capital {
+  font: italic 400 2.1em/0 "Instrument Serif", Georgia, serif;
+  vertical-align: -.08em;
+  margin-right: .04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postal-flor[open] { animation: none; }
+}

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Sacramento&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;family=Sacramento&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=11">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -37,6 +37,17 @@
         <button type="button" class="portada-enlace portada-enlace--flores" data-abrir="historias">Historias</button>
         <button type="button" class="portada-enlace portada-enlace--flores" data-abrir="kleine-levin">Kleine-Levin</button>
       </nav>
+    </div>
+  </dialog>
+  <dialog class="postal-flor" id="postal-flor-rosa" aria-label="Postal de la flor rosa, para mamá">
+    <div class="postal-flor-composicion" style="--rosa: #c35d8a">
+      <img class="postal-flor-foto" src="fotos/historias/madre-1.jpg" alt="Retrato de mi madre en el campo" decoding="async">
+      <canvas class="postal-flor-flor" width="160" height="236" aria-hidden="true"></canvas>
+      <svg class="postal-flor-clip" viewBox="0 0 40 120" aria-hidden="true">
+        <path d="M27 34 V92 a10 10 0 0 1 -20 0 V20 a13 13 0 0 1 26 0 V84 a5 5 0 0 1 -10 0 V34"/>
+      </svg>
+      <p class="postal-flor-texto postal-flor-texto--arriba"><span class="capital">P</span>ara mamá, que siguió escribiéndome<br>aunque yo tardara en contestar.</p>
+      <p class="postal-flor-texto postal-flor-texto--abajo">Cuando yo me quedaba en silencio,<br>tus mensajes seguían llegando.<br>Esta flor es para ti.</p>
     </div>
   </dialog>
   <dialog class="ventana" id="ventana-historias" aria-label="Historias">
@@ -206,6 +217,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
