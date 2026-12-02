@@ -259,3 +259,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Cambio.** Al pasar por una flor protagonista ya no aparece la foto. Solo se escribe a mano el nombre de la persona, encima del cursor y en el color de su flor, y sigue el movimiento mientras el cursor esté sobre ella.
 - **Correspondencia confirmada.** Rosa · Susana (madre), azul · Gonzalo (pareja), naranja · Francisco (padre), verde · Ana (amiga).
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+- **Ajuste.** El nombre recupera el color crema con sombra de la primera versión. Las etiquetas son «Mamá» (rosa), «Gonzalo» (azul), «Papá» (naranja) y «Ana» (verde).

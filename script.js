@@ -642,10 +642,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
 // Nombre escrito a mano sobre el cursor al pasar por cada flor protagonista.
 {
   const people = {
-    rosa: { name: 'Susana', color: '#a44c79' },
-    azul: { name: 'Gonzalo', color: '#4f78ad' },
-    naranja: { name: 'Francisco', color: '#a16339' },
-    verde: { name: 'Ana', color: '#487a68' },
+    rosa: { name: 'Mamá' },
+    azul: { name: 'Gonzalo' },
+    naranja: { name: 'Papá' },
+    verde: { name: 'Ana' },
   };
   const label = scene.querySelector('.flor-nombre');
   let shown;
@@ -664,7 +664,6 @@ function writeByHand(element, text, start = 0, speed = 1) {
     if (event) follow(event);
     if (shown === flower) return;
     shown = flower;
-    label.style.setProperty('--color-nombre', person.color);
     writeByHand(label, person.name, 0, 1.4);
     label.hidden = false;
     label.classList.add('es-visible');
