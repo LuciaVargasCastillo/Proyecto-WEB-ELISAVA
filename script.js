@@ -639,77 +639,59 @@ function writeByHand(element, text, start = 0, speed = 1) {
   return delay;
 }
 
-// Tarjeta de cada flor protagonista: foto y nombre escrito a mano.
-// Correspondencia provisional entre flor y persona, pendiente de confirmar.
+// Nombre escrito a mano sobre el cursor al pasar por cada flor protagonista.
 {
   const people = {
-    rosa: { name: 'Gonzalo', photo: 'fotos/historias/pareja-1.jpg', focus: '48% 50%' },
-    azul: { name: 'Susana', photo: 'fotos/historias/madre-1.jpg', focus: '55% 48%' },
-    naranja: { name: 'Francisco', photo: 'fotos/historias/padre-1.jpg', focus: '45% 50%' },
-    verde: { name: 'Ana', photo: 'fotos/historias/amiga-1.jpg', focus: '50% 68%' },
+    rosa: { name: 'Susana', color: '#a44c79' },
+    azul: { name: 'Gonzalo', color: '#4f78ad' },
+    naranja: { name: 'Francisco', color: '#a16339' },
+    verde: { name: 'Ana', color: '#487a68' },
   };
-  const card = scene.querySelector('.flor-tarjeta');
-  const cardPhoto = card.querySelector('.flor-tarjeta-foto');
-  const cardName = card.querySelector('.flor-tarjeta-nombre');
-  const cardPath = card.querySelector('.flor-tarjeta-rizo path');
+  const label = scene.querySelector('.flor-nombre');
   let shown;
   let hideTimer;
 
-  Object.values(people).forEach(person => { new Image().src = person.photo; });
-
-  function writeName(name) {
-    writeByHand(cardName, name, .35);
+  function follow(event) {
+    const box = scene.getBoundingClientRect();
+    label.style.setProperty('--x', (event.clientX - box.left) + 'px');
+    label.style.setProperty('--y', (event.clientY - box.top) + 'px');
   }
 
-  function placeCard(link) {
-    const sceneBox = scene.getBoundingClientRect();
-    const linkBox = link.getBoundingClientRect();
-    const cardWidth = card.offsetWidth;
-    const cardHeight = card.offsetHeight;
-    const centerX = linkBox.left + linkBox.width / 2 - sceneBox.left;
-    const centerY = linkBox.top + linkBox.height / 2 - sceneBox.top;
-    const gap = linkBox.width * .45 + 18;
-    const toRight = centerX + gap + cardWidth < sceneBox.width - 12;
-    const left = toRight ? centerX + gap : centerX - gap - cardWidth;
-    const top = Math.max(10, Math.min(sceneBox.height - cardHeight - 10, centerY - cardHeight * .55));
-    card.style.left = Math.max(8, left) + 'px';
-    card.style.top = top + 'px';
-    card.style.setProperty('--giro', (toRight ? 2 : -2) + 'deg');
-  }
-
-  function showCard(flower, link) {
+  function showName(flower, event) {
     const person = people[flower];
     if (!person) return;
     clearTimeout(hideTimer);
+    if (event) follow(event);
     if (shown === flower) return;
     shown = flower;
-    cardPhoto.src = person.photo;
-    cardPhoto.style.objectPosition = person.focus;
-    writeName(person.name);
-    card.hidden = false;
-    placeCard(link);
-    card.classList.remove('es-visible');
-    cardPath.style.animation = 'none';
-    void card.offsetWidth;
-    cardPath.style.animation = '';
-    card.classList.add('es-visible');
+    label.style.setProperty('--color-nombre', person.color);
+    writeByHand(label, person.name, 0, 1.4);
+    label.hidden = false;
+    label.classList.add('es-visible');
   }
 
-  function hideCard() {
+  function hideName() {
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => {
       shown = undefined;
-      card.classList.remove('es-visible');
-    }, 220);
+      label.classList.remove('es-visible');
+    }, 180);
   }
+
+  scene.addEventListener('pointermove', event => {
+    if (shown && event.pointerType !== 'touch') follow(event);
+  });
 
   for (const [flower, link] of flowerLinks) {
     link.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') showCard(flower, link);
+      if (event.pointerType !== 'touch') showName(flower, event);
     });
-    link.addEventListener('pointerleave', hideCard);
-    link.addEventListener('focus', () => showCard(flower, link));
-    link.addEventListener('blur', hideCard);
+    link.addEventListener('pointerleave', hideName);
+    link.addEventListener('focus', () => {
+      const box = link.getBoundingClientRect();
+      showName(flower, { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 });
+    });
+    link.addEventListener('blur', hideName);
   }
 }
 

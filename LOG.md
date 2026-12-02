@@ -253,3 +253,9 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Ventana.** Al pulsarlo se abre sobre el jardín una ventana algo más pequeña y blanca semitransparente con el título «Una Flor de Regalo» y los botones «Historias» y «Kleine-Levin». Se cierra con «Cerrar», con Esc o haciendo clic fuera.
 - **Guardado.** El contenido de Historias, Kleine-Levin y las postales queda oculto en `index.html` para reutilizarlo en ventanas. Los botones y las flores todavía no abren nada.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### Nombres sobre el cursor
+
+- **Cambio.** Al pasar por una flor protagonista ya no aparece la foto. Solo se escribe a mano el nombre de la persona, encima del cursor y en el color de su flor, y sigue el movimiento mientras el cursor esté sobre ella.
+- **Correspondencia confirmada.** Rosa · Susana (madre), azul · Gonzalo (pareja), naranja · Francisco (padre), verde · Ana (amiga).
+- **Archivos.** `index.html`, `style.css` y `script.js`.
