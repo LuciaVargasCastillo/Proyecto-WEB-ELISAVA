@@ -759,3 +759,34 @@ function writeByHand(element, text, start = 0, speed = 1) {
     link.addEventListener('click', event => event.preventDefault());
   }
 }
+
+// Historias y Kleine-Levin se abren en ventanas encima del jardín.
+{
+  const about = document.querySelector('#sobre-proyecto');
+  const openWindow = name => {
+    const target = document.querySelector('#ventana-' + name);
+    if (!target) return;
+    if (about.open) about.close();
+    target.scrollTop = 0;
+    if (typeof target.showModal === 'function') target.showModal();
+    else target.setAttribute('open', '');
+  };
+  for (const button of document.querySelectorAll('[data-abrir]')) {
+    button.addEventListener('click', () => openWindow(button.dataset.abrir));
+  }
+  for (const panel of document.querySelectorAll('.ventana')) {
+    panel.addEventListener('click', event => {
+      if (event.target.closest('[data-cerrar-ventana]')) {
+        event.preventDefault();
+        panel.close();
+        return;
+      }
+      if (event.target === panel) {
+        const box = panel.getBoundingClientRect();
+        const inside = event.clientX >= box.left && event.clientX <= box.right &&
+          event.clientY >= box.top && event.clientY <= box.bottom;
+        if (!inside) panel.close();
+      }
+    });
+  }
+}

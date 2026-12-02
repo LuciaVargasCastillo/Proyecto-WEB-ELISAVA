@@ -260,3 +260,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Correspondencia confirmada.** Rosa · Susana (madre), azul · Gonzalo (pareja), naranja · Francisco (padre), verde · Ana (amiga).
 - **Archivos.** `index.html`, `style.css` y `script.js`.
 - **Ajuste.** El nombre recupera el color crema con sombra de la primera versión. Las etiquetas son «Mamá» (rosa), «Gonzalo» (azul), «Papá» (naranja) y «Ana» (verde).
+
+### Verde, fondo crema y ventanas de sección
+
+- **Nombres.** El crema no se leía sobre el jardín. Los nombres pasan a verde oliva oscuro (#5f6336) con un halo crema.
+- **Fondo.** El jardín tiene ahora fondo crema (#faf5e4) en lugar de blanco.
+- **Ventanas.** En «Sobre el proyecto», «Historias» y «Kleine-Levin» abren su pantalla de la V1 en una ventana encima del jardín, con el jardín visible alrededor. «Volver al jardín», Esc o un clic fuera la cierran. Las fotos de Historias siguen volteándose.
+- **Archivos.** `index.html`, `style.css` y `script.js`.
