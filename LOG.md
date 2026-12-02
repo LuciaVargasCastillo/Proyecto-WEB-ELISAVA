@@ -215,3 +215,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - Escribir los textos personales de Historias y las dedicatorias.
 - Definir la composición y la foto de cada una de las cuatro postales.
 - Preparar y verificar la correspondencia de dos variables de ejemplo con rasgos florales en los tres momentos del relato.
+
+## 02/12/2026 · Revisión del jardín tras la corrección
+
+- **Indicación retirada.** Quité «Pulsa una flor de color para ver su postal.» de la portada, a petición de la profesora. La cita queda sola arriba a la derecha.
+- **Botones iguales.** «Kleine-Levin» usa ahora el mismo fondo verde oliva que «Historias».
+- **Primera pantalla completa.** El jardín y la cabecera con el título y los botones ocupan juntos el alto de la pantalla. El scroll de Historias ya no asoma por debajo en la primera vista.
+- **Archivos.** `index.html` y `style.css`.
