@@ -937,6 +937,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const source = button.querySelector('img');
       bond.innerHTML = [...button.dataset.historiaVinculo.replace(/\s+/g, '')].map(letter => `<span>${letter}</span>`).join('');
       name.textContent = person;
+      name.style.setProperty('--letras', person.length);
       photo.src = source.currentSrc || source.src;
       photo.alt = source.alt;
       sheet.style.setProperty('--encuadre', getComputedStyle(button).getPropertyValue('--encuadre'));
