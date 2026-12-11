@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Beth Ellen";
+  src: url("fonts/BethEllen-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
 html {
   background: #f6f6f0;
   overflow-x: clip;
@@ -120,7 +126,7 @@ body {
 }
 
 .cita-portada {
-  font-size: clamp(16px, 1.8vw, 22px);
+  font: 400 clamp(12px, 1.25vw, 16px)/1.7 "Beth Ellen", cursive;
   max-width: 42ch;
   margin-left: auto;
   text-align: right;
@@ -194,8 +200,7 @@ body {
   z-index: 3;
   margin: 0;
   color: #5f6336;
-  font: 400 clamp(40px, 4.2vw, 64px)/1 "Sacramento", cursive;
-  -webkit-text-stroke: .6px #5f6336;
+  font: 400 clamp(24px, 2.6vw, 40px)/1.4 "Beth Ellen", cursive;
   white-space: nowrap;
   text-shadow: 0 0 6px var(--crema-jardin), 0 0 14px var(--crema-jardin);
   pointer-events: none;
@@ -661,8 +666,7 @@ body {
 .bienvenida-texto {
   max-width: 1100px;
   margin: 0;
-  font: 400 clamp(56px, 9vw, 140px)/1.05 "Sacramento", cursive;
-  -webkit-text-stroke: .8px var(--crema);
+  font: 400 clamp(32px, 5.4vw, 84px)/1.45 "Beth Ellen", cursive;
   text-align: center;
   text-shadow: 0 1px 3px #1d261d80, 0 0 18px #1d261d40;
   text-wrap: balance;
@@ -978,7 +982,7 @@ body {
   left: 0;
   right: 0;
   margin: 0;
-  font: 400 clamp(22px, 4.2vh, 44px)/1 "Sacramento", cursive;
+  font: 400 clamp(14px, 2.6vh, 28px)/1.4 "Beth Ellen", cursive;
   text-align: center;
   opacity: .92;
 }
@@ -1133,7 +1137,7 @@ body {
 }
 
 .carpeta-pie {
-  font: 400 2.1cqw/1 "Sacramento", cursive;
+  font: 400 1.25cqw/1.5 "Beth Ellen", cursive;
   color: #3d4128;
   text-align: center;
 }
@@ -1239,7 +1243,7 @@ body {
 
 .carpeta-campos dd {
   margin: .4cqw 0 0 .6cqw;
-  font: 400 2.6cqw/1 "Sacramento", cursive;
+  font: 400 1.5cqw/1.6 "Beth Ellen", cursive;
   color: #2b2f45;
 }
 
@@ -1304,4 +1308,129 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .carpeta-pieza { transition: none; }
+}
+
+/* Historias sin fondo: la carpeta flota directamente sobre el jardín. */
+#ventana-historias {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#ventana-historias::backdrop {
+  background: none;
+}
+
+#ventana-historias .carpeta {
+  background: none;
+  padding-top: 40px;
+}
+
+#ventana-historias .carpeta-escena {
+  filter: drop-shadow(0 18px 30px #1d261d30);
+}
+
+#ventana-historias .carpeta-volver {
+  padding: 4px 8px;
+  background: rgb(250 245 228 / .85);
+}
+
+/* Bordes distintos para cada foto. */
+.carpeta-anverso img {
+  object-fit: cover;
+  object-position: var(--encuadre, center);
+}
+
+/* Gonzalo · marco de encaje con borde festoneado. */
+.carpeta-pieza--gonzalo .carpeta-anverso {
+  overflow: visible;
+  padding: 1.6cqw 1.6cqw 0;
+  background:
+    radial-gradient(circle, #e9e3d8 28%, transparent 31%) 0 0 / 1.1cqw 1.1cqw,
+    #fffdf8;
+  box-shadow: none;
+}
+
+.carpeta-pieza--gonzalo .carpeta-anverso::before {
+  content: "";
+  position: absolute;
+  inset: -.7cqw;
+  z-index: -1;
+  background: radial-gradient(circle, #fffdf8 66%, transparent 70%) 0 0 / 1.4cqw 1.4cqw;
+  filter: drop-shadow(0 .5cqw 1cqw #1d261d40);
+}
+
+.carpeta-pieza--gonzalo .carpeta-anverso img {
+  outline: .25cqw solid #fffdf8;
+}
+
+.carpeta-pieza--gonzalo .carpeta-pie {
+  background: #fffdf8;
+  margin: .6cqw -1.6cqw 0;
+}
+
+/* Ana · pegatina ovalada con borde ondulado. */
+.carpeta-pieza--ana .carpeta-anverso {
+  padding: 1.3cqw;
+  background: #fffdf8;
+  box-shadow: none;
+  clip-path: url(#clip-sello);
+}
+
+.carpeta-pieza--ana .historia-foto-interior {
+  filter: drop-shadow(0 .5cqw 1cqw #1d261d45);
+}
+
+.carpeta-pieza--ana .carpeta-anverso img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 .3cqw #c9daee;
+}
+
+.carpeta-pieza--ana .carpeta-pie {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  padding: 0;
+  color: #fffdf8;
+  text-shadow: 0 1px 3px #1d261d90;
+}
+
+/* Mamá · tarjeta azul con filete blanco y foto en óvalo. */
+.carpeta-pieza--mama .carpeta-anverso {
+  padding: 2cqw 2cqw .6cqw;
+  background: #bcd3eb;
+  box-shadow: inset 0 0 0 .7cqw #bcd3eb, inset 0 0 0 .85cqw #fffdf8, inset 0 0 0 1.15cqw #bcd3eb, inset 0 0 0 1.25cqw #fffdf8, 0 .6cqw 1.6cqw #1d261d38;
+}
+
+.carpeta-pieza--mama .carpeta-anverso img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 .25cqw #fffdf8;
+}
+
+.carpeta-pieza--mama .carpeta-pie {
+  color: #fffdf8;
+  padding: .7cqw 0 1cqw;
+  text-shadow: 0 1px 2px #2f4a6b80;
+}
+
+/* Papá · tarjeta de libro antiguo con doble filete. */
+.carpeta-pieza--papa .carpeta-anverso {
+  padding: 1.6cqw 1.6cqw 2cqw;
+  flex-direction: column-reverse;
+  background: #f8f3e8;
+  box-shadow: inset 0 0 0 .7cqw #f8f3e8, inset 0 0 0 .8cqw #2a2622, inset 0 0 0 1cqw #f8f3e8, inset 0 0 0 1.06cqw #2a2622, 0 .6cqw 1.6cqw #1d261d38;
+}
+
+.carpeta-pieza--papa .carpeta-anverso img {
+  border-radius: 50% / 42%;
+  box-shadow: 0 0 0 .15cqw #2a2622, 0 0 0 .45cqw #f8f3e8, 0 0 0 .55cqw #2a2622;
+}
+
+.carpeta-pieza--papa .carpeta-pie {
+  padding: .6cqw 0 1cqw;
+  font: italic 400 1.6cqw/1 "Instrument Serif", Georgia, serif;
+  text-decoration: none;
+  text-align: center;
 }

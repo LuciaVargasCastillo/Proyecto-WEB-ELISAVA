@@ -715,7 +715,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
     title.classList.add('lista');
     fadeTimer = setTimeout(fadeOut, (writing + (reducedMotion.matches ? 2 : .9)) * 1000);
   };
-  (document.fonts?.load('40px Sacramento') ?? Promise.resolve()).catch(() => {}).finally(start);
+  (document.fonts?.load('40px "Beth Ellen"') ?? Promise.resolve()).catch(() => {}).finally(start);
 
   welcome.addEventListener('click', fadeOut);
   addEventListener('keydown', event => {
@@ -780,6 +780,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
     panel.addEventListener('click', event => {
       if (event.target.closest('[data-cerrar-ventana]')) {
         event.preventDefault();
+        panel.close();
+        return;
+      }
+      if (event.target.classList.contains('carpeta')) {
         panel.close();
         return;
       }

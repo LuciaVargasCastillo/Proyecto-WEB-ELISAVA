@@ -289,3 +289,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Interacción.** Al pasar el cursor, cada foto se endereza y sube por encima de las demás. Al pulsarla, se voltea y muestra la frase provisional.
 - **Retirado.** La composición anterior de ocho fotos, que queda en el historial de GitHub.
 - **Archivos.** `index.html` y `style.css`.
+
+### Historias sin fondo, bordes distintos y Beth Ellen
+
+- **Sin fondo.** Al pulsar «Historias» aparece directamente la carpeta verde flotando sobre el jardín, sin la ventana crema. Un clic fuera de la carpeta la cierra.
+- **Bordes.** Cada foto tiene un marco distinto, inspirado en dos referencias de collage: Gonzalo en encaje blanco festoneado, Ana como pegatina ovalada con borde ondulado, mamá en tarjeta azul con filete blanco y foto en óvalo, y papá en tarjeta crema de libro antiguo con doble filete y óvalo.
+- **Tipografía.** Beth Ellen (archivo de la autora, en `fonts/`) sustituye a Sacramento en la bienvenida, los nombres de las flores, la cita de portada, la firma de la postal y los textos manuscritos de Historias.
+- **Archivos.** `index.html`, `style.css`, `script.js` y `fonts/BethEllen-Regular.ttf`.
