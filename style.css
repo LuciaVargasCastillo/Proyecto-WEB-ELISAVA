@@ -1567,3 +1567,57 @@ body {
   outline: 2px solid #f3eedd;
   outline-offset: 3px;
 }
+
+.historia-hoja[hidden],
+.historia-grande[hidden] {
+  display: none;
+}
+
+/* Historia · opción B: foto en grande con una tira de papel escrita a mano. */
+.historia-grande {
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+  line-height: 0;
+  box-shadow: 0 24px 60px #1d261d55;
+}
+
+.historia-grande-foto {
+  display: block;
+  max-width: 88vw;
+  max-height: 80vh;
+  max-height: 80svh;
+  width: auto;
+  height: auto;
+  filter: grayscale(1) sepia(.28) contrast(1.02) brightness(1.02);
+}
+
+.historia-tira {
+  position: absolute;
+  left: 20%;
+  top: 46%;
+  width: 62%;
+  box-sizing: border-box;
+  padding: 1.6cqw 2.4cqw;
+  background: #fbfaf6;
+  box-shadow: 0 .4cqw 1cqw #1d261d40;
+  transform: rotate(-.6deg);
+  line-height: 1;
+}
+
+.historia-tira-texto {
+  margin: 0;
+  color: #2a2622;
+  font: 400 clamp(11px, 1.9cqw, 20px)/1.9 "Beth Ellen", cursive;
+}
+
+.historia-grande-cerrar {
+  bottom: -40px;
+  color: #3d4128;
+  font-size: 14px;
+  background: rgb(250 245 228 / .85);
+}
+
+.historia-grande-cerrar:focus-visible {
+  outline-color: #3d4128;
+}

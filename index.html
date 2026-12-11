@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -129,6 +129,13 @@
         </button>
       </div>
       <div class="historia-zoom" hidden>
+        <!-- Opción B: la foto en grande con una tira de papel escrita a mano. -->
+        <figure class="historia-grande" role="dialog" aria-modal="true" aria-label="Historia" hidden>
+          <img class="historia-grande-foto" alt="" decoding="async">
+          <figcaption class="historia-tira"><p class="historia-tira-texto"></p></figcaption>
+          <button type="button" class="historia-hoja-cerrar historia-grande-cerrar">Volver a la carpeta</button>
+        </figure>
+        <!-- Opción A (guardada): hoja verde. Se ve añadiendo ?historia=a a la dirección. -->
         <article class="historia-hoja" role="dialog" aria-modal="true" aria-labelledby="historia-hoja-nombre">
           <p class="historia-hoja-vinculo" aria-hidden="true"></p>
           <h3 class="historia-hoja-relieve" id="historia-hoja-nombre"></h3>
@@ -218,6 +225,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>

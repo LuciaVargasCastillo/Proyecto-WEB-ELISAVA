@@ -304,3 +304,9 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Referente.** Una portada en verde oliva con foto en marco de encaje, palabra en relieve y lista de títulos. No se copian sus palabras ni sus títulos.
 - **Provisional.** Las líneas de cada hoja son un borrador para sustituir por el texto de la autora. Las fotos de la carpeta ya no se voltean.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### La historia de cada persona · Opción B
+
+- **Opción B.** Al pulsar una foto de la carpeta, la foto se abre en grande con zoom, en blanco y negro con tono cálido, y lleva pegada una tira de papel blanco con texto escrito a mano en Beth Ellen, que se escribe letra a letra. Ahí irá la historia que me une a cada persona.
+- **Guardado.** La opción A (hoja verde) se ve añadiendo `?historia=a` a la dirección.
+- **Provisional.** El texto de la tira es un borrador para que la autora escriba el suyo.

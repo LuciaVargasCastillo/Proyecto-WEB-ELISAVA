@@ -907,7 +907,14 @@ function writeByHand(element, text, start = 0, speed = 1) {
     const name = sheet.querySelector('.historia-hoja-relieve');
     const photo = sheet.querySelector('.historia-hoja-foto');
     const lines = sheet.querySelector('.historia-hoja-lineas');
-    const close = sheet.querySelector('.historia-hoja-cerrar');
+    const big = zoom.querySelector('.historia-grande');
+    const bigPhoto = big.querySelector('.historia-grande-foto');
+    const strip = big.querySelector('.historia-tira-texto');
+    const useSheet = new URLSearchParams(location.search).get('historia') === 'a';
+    const card = useSheet ? sheet : big;
+    sheet.hidden = !useSheet;
+    big.hidden = useSheet;
+    const close = card.querySelector('.historia-hoja-cerrar');
     // Líneas provisionales: aquí irá la historia de cada persona.
     const draft = person => [
       'aquí empieza nuestra historia',
@@ -924,7 +931,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
     const motion = () => !reducedMotion.matches;
     const travel = () => {
       const from = origin.getBoundingClientRect();
-      const to = sheet.getBoundingClientRect();
+      const to = card.getBoundingClientRect();
       const dx = from.left + from.width / 2 - (to.left + to.width / 2);
       const dy = from.top + from.height / 2 - (to.top + to.height / 2);
       const scale = Math.max(from.width / to.width, from.height / to.height);
@@ -949,10 +956,20 @@ function writeByHand(element, text, start = 0, speed = 1) {
         item.style.setProperty('--y', spots[index][1] + '%');
         lines.append(item);
       });
+      bigPhoto.src = source.currentSrc || source.src;
+      bigPhoto.alt = source.alt;
+      big.setAttribute('aria-label', `Historia de ${button.dataset.historiaVinculo.toLowerCase()}, ${person}`);
+      // Texto provisional: aquí escribiré la historia que nos une.
+      const text = `Aquí escribiré nuestra historia, ${person}: lo que compartimos y cómo seguiste a mi lado durante el Kleine-Levin.`;
+      if (motion()) writeByHand(strip, text, .75, 2.2);
+      else strip.textContent = text;
       zoom.hidden = false;
       button.style.visibility = 'hidden';
+      if (!useSheet && !bigPhoto.complete) {
+        bigPhoto.addEventListener('load', () => origin === button && !zoom.hidden && null, { once: true });
+      }
       if (motion()) {
-        sheet.animate([{ transform: travel(), opacity: .85 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+        card.animate([{ transform: travel(), opacity: .85 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.2, .75, .2, 1)' });
         zoom.animate([{ backgroundColor: 'rgb(250 245 228 / 0)' }, {}], { duration: 700 });
       }
       close.focus({ preventScroll: true });
@@ -968,7 +985,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
         }
       };
       if (!motion()) return finish();
-      const animation = sheet.animate([{ transform: 'none', opacity: 1 }, { transform: travel(), opacity: .85 }], { duration: 520, easing: 'cubic-bezier(.5, 0, .7, .4)' });
+      const animation = card.animate([{ transform: 'none', opacity: 1 }, { transform: travel(), opacity: .85 }], { duration: 520, easing: 'cubic-bezier(.5, 0, .7, .4)' });
       zoom.animate([{}, { backgroundColor: 'rgb(250 245 228 / 0)' }], { duration: 520 });
       animation.onfinish = finish;
     }
