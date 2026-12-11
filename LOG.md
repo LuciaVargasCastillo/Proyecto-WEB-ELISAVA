@@ -297,3 +297,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Tipografía.** Beth Ellen (archivo de la autora, en `fonts/`) sustituye a Sacramento en la bienvenida, los nombres de las flores, la cita de portada, la firma de la postal y los textos manuscritos de Historias.
 - **Archivos.** `index.html`, `style.css`, `script.js` y `fonts/BethEllen-Regular.ttf`.
 - **Ajuste.** Ana pasa delante, montada sobre la esquina de la foto de Gonzalo. La cita y los nombres de las flores del jardín quedan a 16 px en Beth Ellen.
+
+### La historia de cada persona
+
+- **Trabajo.** Al pulsar una foto de la carpeta, la foto crece con un zoom desde su sitio y se transforma en una hoja verde oliva con textura: el vínculo en letras verticales, el nombre enorme en relieve con Beth Ellen, la foto en un marco de encaje y líneas sueltas donde irá la historia. «Volver a la carpeta», Esc o un clic fuera devuelven la hoja a su foto con el zoom inverso.
+- **Referente.** Una portada en verde oliva con foto en marco de encaje, palabra en relieve y lista de títulos. No se copian sus palabras ni sus títulos.
+- **Provisional.** Las líneas de cada hoja son un borrador para sustituir por el texto de la autora. Las fotos de la carpeta ya no se voltean.
+- **Archivos.** `index.html`, `style.css` y `script.js`.

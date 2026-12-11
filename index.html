@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -83,22 +83,20 @@
         <svg class="carpeta-estrella carpeta-estrella--1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/></svg>
         <svg class="carpeta-estrella carpeta-estrella--2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/></svg>
         <svg class="carpeta-estrella carpeta-estrella--3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/></svg>
-        <button type="button" class="carpeta-pieza carpeta-pieza--ana" data-postal-giro aria-pressed="false" aria-label="Voltear la foto de mi amiga" aria-describedby="historia-anverso-amiga-1" style="--encuadre: 50% 40%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--ana" data-historia-nombre="Ana" data-historia-vinculo="Mi amiga" aria-haspopup="dialog" aria-label="Leer la historia de mi amiga, Ana" style="--encuadre: 50% 40%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-amiga-1">
               <img src="fotos/historias/amiga-1.jpg" alt="Mi amiga Ana" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi amiga</span>
             </span>
-            <span class="historia-foto-reverso carpeta-reverso" id="historia-reverso-amiga-1" aria-hidden="true">«Aquí contaré mi relación con mi amiga y cómo vivimos el Kleine-Levin.»</span>
           </span>
         </button>
-        <button type="button" class="carpeta-pieza carpeta-pieza--gonzalo" data-postal-giro aria-pressed="false" aria-label="Voltear la foto de mi pareja" aria-describedby="historia-anverso-pareja-1" style="--encuadre: 48% 50%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--gonzalo" data-historia-nombre="Gonzalo" data-historia-vinculo="Mi pareja" aria-haspopup="dialog" aria-label="Leer la historia de mi pareja, Gonzalo" style="--encuadre: 48% 50%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-pareja-1">
               <img src="fotos/historias/pareja-1.jpg" alt="Mi pareja Gonzalo en una ventana" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi pareja</span>
             </span>
-            <span class="historia-foto-reverso carpeta-reverso" id="historia-reverso-pareja-1" aria-hidden="true">«Aquí contaré mi relación con mi pareja y cómo vivimos el Kleine-Levin.»</span>
           </span>
         </button>
         <div class="carpeta-ficha">
@@ -112,25 +110,32 @@
             <div><dt>MI PADRE</dt><dd>Francisco</dd></div>
           </dl>
         </div>
-        <button type="button" class="carpeta-pieza carpeta-pieza--mama" data-postal-giro aria-pressed="false" aria-label="Voltear la foto de mi madre" aria-describedby="historia-anverso-madre-1" style="--encuadre: 55% 35%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--mama" data-historia-nombre="Susana" data-historia-vinculo="Mi madre" aria-haspopup="dialog" aria-label="Leer la historia de mi madre, Susana" style="--encuadre: 55% 35%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-madre-1">
               <svg class="carpeta-clip" viewBox="0 0 40 120" aria-hidden="true"><path d="M27 34 V92 a10 10 0 0 1 -20 0 V20 a13 13 0 0 1 26 0 V84 a5 5 0 0 1 -10 0 V34"/></svg>
               <img src="fotos/historias/madre-1.jpg" alt="Mi madre en el campo" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi madre</span>
             </span>
-            <span class="historia-foto-reverso carpeta-reverso" id="historia-reverso-madre-1" aria-hidden="true">«Aquí contaré mi relación con mi madre y cómo vivimos el Kleine-Levin.»</span>
           </span>
         </button>
-        <button type="button" class="carpeta-pieza carpeta-pieza--papa" data-postal-giro aria-pressed="false" aria-label="Voltear la foto de mi padre" aria-describedby="historia-anverso-padre-1" style="--encuadre: 45% 40%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--papa" data-historia-nombre="Francisco" data-historia-vinculo="Mi padre" aria-haspopup="dialog" aria-label="Leer la historia de mi padre, Francisco" style="--encuadre: 45% 40%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-padre-1">
               <img src="fotos/historias/padre-1.jpg" alt="Mi padre con un perro" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi padre</span>
             </span>
-            <span class="historia-foto-reverso carpeta-reverso" id="historia-reverso-padre-1" aria-hidden="true">«Aquí contaré mi relación con mi padre y cómo vivimos el Kleine-Levin.»</span>
           </span>
         </button>
+      </div>
+      <div class="historia-zoom" hidden>
+        <article class="historia-hoja" role="dialog" aria-modal="true" aria-labelledby="historia-hoja-nombre">
+          <p class="historia-hoja-vinculo" aria-hidden="true"></p>
+          <h3 class="historia-hoja-relieve" id="historia-hoja-nombre"></h3>
+          <div class="historia-hoja-marco"><img class="historia-hoja-foto" alt="" decoding="async"></div>
+          <ul class="historia-hoja-lineas"></ul>
+          <button type="button" class="historia-hoja-cerrar">Volver a la carpeta</button>
+        </article>
       </div>
     </section>
   </dialog>
@@ -213,6 +218,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=19"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

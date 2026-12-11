@@ -896,3 +896,98 @@ function writeByHand(element, text, start = 0, speed = 1) {
     });
   }
 }
+
+// Al pulsar una foto de la carpeta, crece con un zoom hasta convertirse en la hoja de su historia.
+{
+  const panel = document.querySelector('#ventana-historias');
+  const zoom = panel?.querySelector('.historia-zoom');
+  if (zoom) {
+    const sheet = zoom.querySelector('.historia-hoja');
+    const bond = sheet.querySelector('.historia-hoja-vinculo');
+    const name = sheet.querySelector('.historia-hoja-relieve');
+    const photo = sheet.querySelector('.historia-hoja-foto');
+    const lines = sheet.querySelector('.historia-hoja-lineas');
+    const close = sheet.querySelector('.historia-hoja-cerrar');
+    // Líneas provisionales: aquí irá la historia de cada persona.
+    const draft = person => [
+      'aquí empieza nuestra historia',
+      'lo que compartíamos antes',
+      'los días de silencio',
+      'tus mensajes',
+      'lo que no hacía falta decir',
+      'lo que volvió después',
+      `gracias, ${person}`,
+    ];
+    const spots = [[46, 52], [62, 57], [55, 64], [44, 71], [60, 76], [47, 83], [57, 90]];
+    let origin;
+
+    const motion = () => !reducedMotion.matches;
+    const travel = () => {
+      const from = origin.getBoundingClientRect();
+      const to = sheet.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      const scale = Math.max(from.width / to.width, from.height / to.height);
+      return `translate(${dx}px, ${dy}px) scale(${scale}) rotate(${getComputedStyle(origin).getPropertyValue('--giro') || '0deg'})`;
+    };
+
+    function openStory(button) {
+      origin = button;
+      const person = button.dataset.historiaNombre;
+      const source = button.querySelector('img');
+      bond.innerHTML = [...button.dataset.historiaVinculo.replace(/\s+/g, '')].map(letter => `<span>${letter}</span>`).join('');
+      name.textContent = person;
+      photo.src = source.currentSrc || source.src;
+      photo.alt = source.alt;
+      sheet.style.setProperty('--encuadre', getComputedStyle(button).getPropertyValue('--encuadre'));
+      lines.innerHTML = '';
+      draft(person).forEach((text, index) => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        item.style.setProperty('--x', spots[index][0] + '%');
+        item.style.setProperty('--y', spots[index][1] + '%');
+        lines.append(item);
+      });
+      zoom.hidden = false;
+      button.style.visibility = 'hidden';
+      if (motion()) {
+        sheet.animate([{ transform: travel(), opacity: .85 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+        zoom.animate([{ backgroundColor: 'rgb(250 245 228 / 0)' }, {}], { duration: 700 });
+      }
+      close.focus({ preventScroll: true });
+    }
+
+    function closeStory() {
+      if (zoom.hidden) return;
+      const finish = () => {
+        zoom.hidden = true;
+        if (origin) {
+          origin.style.visibility = '';
+          origin.focus({ preventScroll: true });
+        }
+      };
+      if (!motion()) return finish();
+      const animation = sheet.animate([{ transform: 'none', opacity: 1 }, { transform: travel(), opacity: .85 }], { duration: 520, easing: 'cubic-bezier(.5, 0, .7, .4)' });
+      zoom.animate([{}, { backgroundColor: 'rgb(250 245 228 / 0)' }], { duration: 520 });
+      animation.onfinish = finish;
+    }
+
+    for (const button of panel.querySelectorAll('[data-historia-nombre]')) {
+      button.addEventListener('click', () => openStory(button));
+    }
+    close.addEventListener('click', closeStory);
+    zoom.addEventListener('click', event => {
+      if (event.target === zoom) closeStory();
+    });
+    panel.addEventListener('cancel', event => {
+      if (!zoom.hidden) {
+        event.preventDefault();
+        closeStory();
+      }
+    });
+    panel.addEventListener('close', () => {
+      zoom.hidden = true;
+      if (origin) origin.style.visibility = '';
+    });
+  }
+}
