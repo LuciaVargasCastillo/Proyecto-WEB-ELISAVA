@@ -1191,7 +1191,9 @@ body {
   height: 91%;
   z-index: 4;
   box-sizing: border-box;
-  padding: 7cqw 4cqw 2cqw 5cqw;
+  display: flex;
+  flex-direction: column;
+  padding: 6.5cqw 3cqw 4.5cqw 5cqw;
   background: var(--papel-ficha);
   box-shadow: 0 .6cqw 1.8cqw #1d261d33;
 }
@@ -1213,7 +1215,8 @@ body {
 }
 
 .carpeta-ficha h2 {
-  margin: 0 0 3.2cqw;
+  max-width: 45%;
+  margin: 0;
   font: 700 1.7cqw/1.02 "Instrument Sans", system-ui, sans-serif;
   letter-spacing: -.04em;
 }
@@ -1221,7 +1224,7 @@ body {
 .carpeta-campos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin: 0;
+  margin: auto 0 0;
   border: 1px dotted #24212b;
 }
 
