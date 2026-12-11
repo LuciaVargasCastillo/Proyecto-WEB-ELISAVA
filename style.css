@@ -1168,12 +1168,12 @@ body {
 
 /* Ana: foto sobre papel azul claro, asomando por detrás. */
 .carpeta-pieza--ana {
-  --giro: 5deg;
-  left: 23%;
-  top: 22%;
-  width: 17%;
-  height: 72%;
-  z-index: 2;
+  --giro: 6deg;
+  left: 23.5%;
+  top: 36%;
+  width: 14%;
+  height: 58%;
+  z-index: 5;
 }
 
 .carpeta-pieza--ana .carpeta-anverso {
