@@ -1577,7 +1577,6 @@ body {
 .historia-grande {
   position: relative;
   margin: 0;
-  container-type: inline-size;
   line-height: 0;
   box-shadow: 0 24px 60px #1d261d55;
 }
@@ -1598,9 +1597,9 @@ body {
   top: 46%;
   width: 62%;
   box-sizing: border-box;
-  padding: 1.6cqw 2.4cqw;
+  padding: .5em 1em;
   background: #fbfaf6;
-  box-shadow: 0 .4cqw 1cqw #1d261d40;
+  box-shadow: 0 3px 8px #1d261d40;
   transform: rotate(-.6deg);
   line-height: 1;
 }
@@ -1608,11 +1607,12 @@ body {
 .historia-tira-texto {
   margin: 0;
   color: #2a2622;
-  font: 400 clamp(11px, 1.9cqw, 20px)/1.9 "Beth Ellen", cursive;
+  font: 400 clamp(11px, 1.35vw, 19px)/1.9 "Beth Ellen", cursive;
 }
 
 .historia-grande-cerrar {
   bottom: -40px;
+  white-space: nowrap;
   color: #3d4128;
   font-size: 14px;
   background: rgb(250 245 228 / .85);
