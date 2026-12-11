@@ -958,6 +958,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       });
       bigPhoto.src = source.currentSrc || source.src;
       bigPhoto.alt = source.alt;
+      big.style.setProperty('--tira-y', button.dataset.tira || '46%');
       big.setAttribute('aria-label', `Historia de ${button.dataset.historiaVinculo.toLowerCase()}, ${person}`);
       // Texto provisional: aquí escribiré la historia que nos une.
       const text = `Aquí escribiré nuestra historia, ${person}: lo que compartimos y cómo seguiste a mi lado durante el Kleine-Levin.`;

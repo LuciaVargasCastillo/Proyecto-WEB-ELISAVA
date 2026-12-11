@@ -1593,9 +1593,9 @@ body {
 
 .historia-tira {
   position: absolute;
-  left: 20%;
-  top: 46%;
-  width: 62%;
+  left: 14%;
+  top: var(--tira-y, 46%);
+  width: 72%;
   box-sizing: border-box;
   padding: .5em 1em;
   background: #fbfaf6;
