@@ -296,3 +296,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Bordes.** Cada foto tiene un marco distinto, inspirado en dos referencias de collage: Gonzalo en encaje blanco festoneado, Ana como pegatina ovalada con borde ondulado, mamá en tarjeta azul con filete blanco y foto en óvalo, y papá en tarjeta crema de libro antiguo con doble filete y óvalo.
 - **Tipografía.** Beth Ellen (archivo de la autora, en `fonts/`) sustituye a Sacramento en la bienvenida, los nombres de las flores, la cita de portada, la firma de la postal y los textos manuscritos de Historias.
 - **Archivos.** `index.html`, `style.css`, `script.js` y `fonts/BethEllen-Regular.ttf`.
+- **Ajuste.** Ana pasa delante, montada sobre la esquina de la foto de Gonzalo. La cita y los nombres de las flores del jardín quedan a 16 px en Beth Ellen.

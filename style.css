@@ -126,7 +126,7 @@ body {
 }
 
 .cita-portada {
-  font: 400 clamp(12px, 1.25vw, 16px)/1.7 "Beth Ellen", cursive;
+  font: 400 16px/1.7 "Beth Ellen", cursive;
   max-width: 42ch;
   margin-left: auto;
   text-align: right;
@@ -200,7 +200,7 @@ body {
   z-index: 3;
   margin: 0;
   color: #5f6336;
-  font: 400 clamp(24px, 2.6vw, 40px)/1.4 "Beth Ellen", cursive;
+  font: 400 16px/1.6 "Beth Ellen", cursive;
   white-space: nowrap;
   text-shadow: 0 0 6px var(--crema-jardin), 0 0 14px var(--crema-jardin);
   pointer-events: none;
