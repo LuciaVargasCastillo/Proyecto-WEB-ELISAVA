@@ -281,3 +281,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Opción B.** Hoja rosa palo con textura de papel, sobre el jardín, con la composición de una segunda referencia: foto pequeña arriba a la izquierda con tono antiguo, «mamá» escrito a mano arriba en el centro, una gran flor crema trazada a mano abajo a la izquierda que se dibuja sola y tres bloques tenues a la derecha: «(Antes)», «(Durante)» y «(Después)».
 - **Provisional.** Los textos de los tres bloques son un borrador. No se copian los textos ni la rotulación de la referencia.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+## 11/12/2026 · Historias como carpeta
+
+- **Referencia.** Una web de portafolio con una carpeta de papel y fotos y documentos sueltos superpuestos.
+- **Trabajo.** La ventana de Historias pasa a ser una carpeta verde oliva con pestaña sobre fondo crema, con una foto por persona superpuesta: Gonzalo en una copia grande con borde blanco, Ana sobre papel azul claro asomando por detrás, mamá en una polaroid con clip y papá en una tarjeta a la derecha. En el centro, una ficha de papel con el título y los cuatro nombres escritos a mano. Tres estrellas pequeñas decoran los bordes.
+- **Interacción.** Al pasar el cursor, cada foto se endereza y sube por encima de las demás. Al pulsarla, se voltea y muestra la frase provisional.
+- **Retirado.** La composición anterior de ocho fotos, que queda en el historial de GitHub.
+- **Archivos.** `index.html` y `style.css`.

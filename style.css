@@ -1040,3 +1040,265 @@ body {
   .postal-papel-trazo path,
   .postal-flor[open] .postal-papel-trazo path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Historias como carpeta verde oliva con fotos superpuestas. */
+.carpeta {
+  --oliva: #929661;
+  --papel-ficha: #ece4d4;
+  min-height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  padding: 44px clamp(14px, 3vw, 40px) 24px;
+  background: #f1e8d2;
+  color: #24212b;
+}
+
+.carpeta-volver {
+  position: absolute;
+  top: 16px;
+  left: clamp(18px, 3vw, 40px);
+  z-index: 10;
+  color: inherit;
+  font: italic 400 13px/1.2 "Instrument Serif", Georgia, serif;
+  text-underline-offset: 3px;
+}
+
+.carpeta-escena {
+  position: relative;
+  width: min(100%, calc((min(90svh, 1024px) - 90px) * 1460 / 700));
+  aspect-ratio: 1460 / 700;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.carpeta-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carpeta-fondo path {
+  fill: var(--oliva);
+}
+
+.carpeta-estrella {
+  position: absolute;
+  width: 2.4%;
+  fill: #f6eee0;
+  filter: drop-shadow(0 1px 2px #1d261d40);
+}
+
+.carpeta-estrella--1 { left: -1.5%; top: 9%; }
+.carpeta-estrella--2 { left: 1.2%; top: 15%; width: 3.6%; }
+.carpeta-estrella--3 { right: -1.5%; top: 58%; width: 3.2%; }
+
+/* Cada pieza es un papel suelto que se puede voltear. */
+.carpeta-pieza {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  perspective: 900px;
+  cursor: pointer;
+  transform: rotate(var(--giro, 0deg));
+  transition: transform .35s ease, z-index 0s .1s;
+}
+
+.carpeta-pieza:hover,
+.carpeta-pieza:focus-visible {
+  z-index: 8;
+  transform: rotate(0deg) scale(1.04);
+}
+
+.carpeta-pieza:focus-visible {
+  outline: 2px solid #3d4128;
+  outline-offset: 4px;
+}
+
+.carpeta-anverso {
+  display: flex;
+  flex-direction: column;
+  background: #fbf8f1;
+  box-shadow: 0 .6cqw 1.6cqw #1d261d38;
+}
+
+.carpeta-anverso img {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+}
+
+.carpeta-pie {
+  font: 400 2.1cqw/1 "Sacramento", cursive;
+  color: #3d4128;
+  text-align: center;
+}
+
+.carpeta-reverso {
+  font-size: 1.35cqw !important;
+  padding: 1.2cqw !important;
+  box-shadow: 0 .6cqw 1.6cqw #1d261d38;
+}
+
+/* Gonzalo: copia grande con borde blanco. */
+.carpeta-pieza--gonzalo {
+  --giro: -3deg;
+  left: 5%;
+  top: 12%;
+  width: 24%;
+  height: 80%;
+  z-index: 3;
+}
+
+.carpeta-pieza--gonzalo .carpeta-anverso {
+  padding: 1.1cqw 1.1cqw 0;
+}
+
+.carpeta-pieza--gonzalo .carpeta-pie {
+  padding: .9cqw 0 1cqw;
+}
+
+/* Ana: foto sobre papel azul claro, asomando por detrás. */
+.carpeta-pieza--ana {
+  --giro: 5deg;
+  left: 23%;
+  top: 22%;
+  width: 17%;
+  height: 72%;
+  z-index: 2;
+}
+
+.carpeta-pieza--ana .carpeta-anverso {
+  padding: 1.4cqw 1.4cqw 0;
+  background: #c9daee;
+}
+
+.carpeta-pieza--ana .carpeta-pie {
+  padding: 1cqw 0 1.4cqw;
+  color: #2f4a6b;
+}
+
+/* Ficha central de papel con los nombres escritos a mano. */
+.carpeta-ficha {
+  position: absolute;
+  left: 37%;
+  top: 9%;
+  width: 41%;
+  height: 91%;
+  z-index: 4;
+  box-sizing: border-box;
+  padding: 7cqw 4cqw 2cqw 5cqw;
+  background: var(--papel-ficha);
+  box-shadow: 0 .6cqw 1.8cqw #1d261d33;
+}
+
+.carpeta-taladro {
+  position: absolute;
+  left: 2.6cqw;
+  top: 9cqw;
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 50%;
+  background: #b9c8dc;
+  box-shadow: inset 0 1px 2px #1d261d55;
+}
+
+.carpeta-taladro--2 {
+  top: auto;
+  bottom: 6cqw;
+}
+
+.carpeta-ficha h2 {
+  margin: 0 0 3.2cqw;
+  font: 700 1.7cqw/1.02 "Instrument Sans", system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+
+.carpeta-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border: 1px dotted #24212b;
+}
+
+.carpeta-campos div {
+  padding: .5cqw .8cqw .9cqw;
+  border: 1px dotted #24212b;
+}
+
+.carpeta-campos dt {
+  font: 500 .95cqw/1.1 "Instrument Sans", system-ui, sans-serif;
+}
+
+.carpeta-campos dd {
+  margin: .4cqw 0 0 .6cqw;
+  font: 400 2.6cqw/1 "Sacramento", cursive;
+  color: #2b2f45;
+}
+
+/* Mamá: polaroid con clip, sobre la ficha. */
+.carpeta-pieza--mama {
+  --giro: 4deg;
+  left: 56%;
+  top: 3%;
+  width: 25%;
+  height: 52%;
+  z-index: 6;
+}
+
+.carpeta-pieza--mama .carpeta-anverso {
+  overflow: visible;
+  padding: 1.3cqw 1.3cqw 0;
+}
+
+.carpeta-pieza--mama .carpeta-pie {
+  padding: 1cqw 0 1.4cqw;
+}
+
+.carpeta-clip {
+  position: absolute;
+  top: -3.4cqw;
+  right: 9%;
+  width: 2.6cqw;
+  z-index: 2;
+  overflow: visible;
+}
+
+.carpeta-clip path {
+  fill: none;
+  stroke: #b9bcc2;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px #1d261d55);
+}
+
+/* Papá: tarjeta a la derecha, con el nombre arriba. */
+.carpeta-pieza--papa {
+  --giro: 2deg;
+  left: 78%;
+  top: 34%;
+  width: 17%;
+  height: 54%;
+  z-index: 5;
+}
+
+.carpeta-pieza--papa .carpeta-anverso {
+  padding: 0 1cqw 1cqw;
+  flex-direction: column-reverse;
+}
+
+.carpeta-pieza--papa .carpeta-pie {
+  padding: 1cqw 0 .8cqw;
+  font: 600 1.15cqw/1 "Instrument Sans", system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carpeta-pieza { transition: none; }
+}
