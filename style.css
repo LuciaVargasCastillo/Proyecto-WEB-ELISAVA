@@ -5311,3 +5311,21 @@ span.carta-flores-flor:hover {
 #ventana-historias .ovalo-libro:not(.pasada) .ovalo {
   transition: transform .7s cubic-bezier(.3, .6, .5, 1), visibility 0s;
 }
+
+/* Historias: flechas pequeñas y cruz sin círculo de fondo. */
+#ventana-historias .ovalo-flecha {
+  width: 4.2cqw;
+  height: 2.1cqw;
+  bottom: 4%;
+}
+
+#ventana-historias .ovalo-flecha svg {
+  stroke-width: 2;
+}
+
+#ventana-historias .ovalo-cerrar,
+#ventana-historias .ovalo-cerrar:hover {
+  background: none;
+  box-shadow: none;
+  color: #3d4128;
+}
