@@ -3346,3 +3346,49 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .escena { animation: none; }
 }
+
+/* ===== Historias: caja-álbum de arriba abajo de la pantalla; las fotos aparecen en la página de abajo ===== */
+.album-cuerpo--caja {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  height: 100vh;
+  height: 100svh;
+  width: auto;
+  aspect-ratio: 625 / 823;
+  transform: translateX(-50%);
+  display: block;
+}
+
+.caja {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 625 / 823;
+  box-shadow: 0 0 40px #0000001f;
+  animation: escena-entra .7s cubic-bezier(.2, .75, .2, 1);
+}
+
+.caja-fondo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.caja-pagina {
+  position: absolute;
+  left: 9.3%;
+  top: 51%;
+  width: 83.5%;
+  height: 42%;
+  overflow: hidden;
+  background: #e9e8e4;
+  box-shadow: 0 1px 2px #00000026;
+}
+
+.caja-pagina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / .14), transparent 8%), linear-gradient(160deg, rgb(255 255 255 / .1), transparent 45%);
+  pointer-events: none;
+}

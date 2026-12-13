@@ -423,3 +423,8 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Plantilla.** Fotografía de un álbum de anillas abierto e inclinado (`fotos/plantilla-album-3.jpg`), centrada sobre el jardín.
 - **Animación.** Como en el vídeo de referencia: cada página muestra una foto a página completa, encajada en la perspectiva de la plantilla. Las 27 fotos aparecen una a una, cada 0,75 s, al azar en la página izquierda o en la derecha, sustituyendo a la anterior. El orden cambia cada vez.
 - **Recorte.** La plantilla se recortó sin el fondo gris de la foto (`fotos/plantilla-album-3.png`), con una sombra suave, para que el álbum quede apoyado sobre el jardín.
+
+### Historias · Caja-álbum a toda altura
+
+- **Plantilla.** Fotografía de una caja-álbum de anillas con tapa (`fotos/plantilla-caja.jpg`), de arriba abajo de la pantalla y centrada. Se quitaron la pulsera, los textos y el logotipo de la referencia; la tira de fotomatón y la frase de la página quedan tapadas por las fotos.
+- **Animación.** Como en el vídeo de referencia, pero solo en la página de abajo: las 27 fotos aparecen una a una, cada 0,75 s, en orden aleatorio, sustituyendo a la anterior.
