@@ -349,3 +349,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Título.** Arriba a la izquierda del jardín hay un título pequeño y fijo, «Una Flor de Regalo», que no desaparece al explorar.
 - **Márgenes.** El título, «Historias» y «Kleine-Levin» usan la misma distancia al borde superior y al lateral.
 - **Postal.** El jardín ya no se desenfoca al abrir la postal de mamá.
+- **Familia completa.** Lletra de Palo se carga con sus cuatro estilos: regular, cursiva, negrita y negrita cursiva.
+- **Bienvenida.** La frase de entrada va en negrita cursiva y cambia a «Te doy la bienvenida a mi jardín de flores», sin marca de género y con tono cercano.
