@@ -1346,7 +1346,9 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       'gonzalo-3': 65, 'ana-3': 35, 'mama-2': 40, 'amiga-1': 68 };
     const focusOf = src => focus[src.split('/').pop().replace(/\.\w+$/, '')] ?? 45;
     // Cada vez cambia uno de los dos sellos, elegido al azar, con una foto al azar.
-    const next = (target = stamps[Math.floor(Math.random() * stamps.length)]) => {
+    let turn = 0;
+    // Ritmo constante: los sellos se turnan (arriba, abajo, arriba…) al mismo intervalo.
+    const next = (target = stamps[turn++ % stamps.length]) => {
       if (!ready.length) return;
       if (!queue.length) queue = [...ready].sort(() => Math.random() - .5);
       let item = queue.shift();
@@ -1386,16 +1388,22 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       if (!event.target.closest('.final-carta, .ovalo-flecha, .cerrar-x')) closeCards();
     });
 
-    album.querySelector('.ovalo-flecha--siguiente').addEventListener('click', () => {
-      album.classList.add('pasada');
-      stop();
-    });
-    album.querySelector('.ovalo-flecha--anterior').addEventListener('click', () => {
-      closeCards();
-      album.classList.remove('pasada');
-      clearInterval(timer);
-      if (!reducedMotion.matches) timer = setInterval(() => next(), 450);
-    });
+    // Voltear el libro: gira hasta ponerse de canto, cambia de cara y termina de girar.
+    const flip = toBack => {
+      const swap = () => {
+        album.classList.toggle('pasada', toBack);
+        if (toBack) stop();
+        else { clearInterval(timer); if (!reducedMotion.matches) timer = setInterval(() => next(), 450); }
+      };
+      if (reducedMotion.matches) return swap();
+      const half = { duration: 380, easing: 'cubic-bezier(.45, 0, .75, .4)' };
+      album.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${toBack ? 90 : -90}deg)` }], half).onfinish = () => {
+        swap();
+        album.animate([{ transform: `rotateY(${toBack ? -90 : 90}deg)` }, { transform: 'rotateY(0deg)' }], { duration: 380, easing: 'cubic-bezier(.25, .6, .55, 1)' });
+      };
+    };
+    album.querySelector('.ovalo-flecha--siguiente').addEventListener('click', () => flip(true));
+    album.querySelector('.ovalo-flecha--anterior').addEventListener('click', () => { closeCards(); flip(false); });
 
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
       opener.addEventListener('click', () => requestAnimationFrame(start));

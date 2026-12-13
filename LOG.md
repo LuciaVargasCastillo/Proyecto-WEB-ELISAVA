@@ -525,3 +525,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Después de papá con más naranja.** Casi dos tercios de los puntos pasan a naranja, creciendo desde las zonas naranjas.
 - **Carta de papá.** Se pone la carta de Lucía para su padre.
 - **Flores de papá.** Los puntos aparecen más rápido (en unos 2 s) y hay leyenda como en las de mamá: naranja = mensajes de papá, verde = los de Lucía.
+- **Sobres con la flor de cada persona.** La carta que asoma del sobre muestra la flor de esa persona (lirio, magnolia, rosa roja y girasol) en lugar del texto.
+- **Historias.** La flecha voltea el libro en vez de pasar página; los sellos se turnan arriba y abajo a un ritmo constante.

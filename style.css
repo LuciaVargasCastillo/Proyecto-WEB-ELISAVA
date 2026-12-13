@@ -5466,3 +5466,32 @@ span.carta-flores-flor:hover {
 
 .flor-punto--papa { background: rgb(245 110 20); }
 .flor-punto--yo { background: rgb(20 155 145); }
+
+/* La carta del sobre lleva la flor de cada persona en lugar del texto. */
+.cartas-carta {
+  padding: 4cqw;
+}
+
+.cartas-carta-flor {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center 30%;
+}
+
+/* Historias: la flecha voltea el libro (como una carta) en vez de pasar página. */
+#ventana-historias .ovalo,
+#ventana-historias .ovalo-libro.pasada .ovalo,
+#ventana-historias .ovalo-libro:not(.pasada) .ovalo {
+  transform: none;
+  transition: none;
+}
+
+#ventana-historias .ovalo-libro.pasada .ovalo {
+  visibility: hidden;
+}
+
+#ventana-historias .ovalo-libro:not(.pasada) .ovalo-pagina2 {
+  visibility: hidden;
+}
