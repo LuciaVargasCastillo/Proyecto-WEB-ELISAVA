@@ -4205,3 +4205,36 @@ body {
   object-position: center 40%;
   box-shadow: 0 .2cqw .5cqw #1d261d1f;
 }
+
+/* Carta de mamá con el texto a 24 px: la hoja crece hasta casi toda la pantalla,
+   el texto ocupa lo que necesita arriba y la foto llena el resto de abajo. */
+.carta-doblada {
+  width: min(94vw, calc(92svh * .82));
+  height: 92svh;
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4%;
+  box-sizing: border-box;
+  padding: 5% 2.4% 2.4%;
+}
+
+.carta-doblada-texto--todo {
+  position: relative;
+  inset: auto;
+  flex: none;
+  padding: 0 5%;
+}
+
+.carta-doblada-texto--todo p {
+  font-size: 24px;
+  line-height: 1.38;
+}
+
+.carta-doblada:not(.carta-flores) .carta-doblada-foto {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
