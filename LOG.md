@@ -521,3 +521,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flores de papá y Ana.** Papá: tres rosas amarillas (fotos/flores-papa-1..3.png); Ana: tres girasoles verdes y morados (fotos/flores-ana-1..3.png), en la tira del sobre y en la hoja de detrás.
 - **Flores de datos de papá.** Sus tres rosas abren el lienzo con las flores de puntos de papá (antes: dos rosas; durante: rosa sola; después: tres rosas), con sus propios colores (naranja, verde azulado y azul marino) y la misma animación (foto → puntos → movimiento). De momento sin leyenda ni palabras.
 - **Antes de papá con más verde.** La mitad de los puntos pasan a verde azulado, creciendo desde las zonas verdes que ya había.
+- **«Durante» de papá.** Nuevo dibujo de puntos de la rosa amarilla con hojas, y la animación parte de esa misma foto.
