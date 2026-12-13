@@ -872,6 +872,9 @@ function writeByHand(element, text, start = 0, speed = 1) {
       else postcard.setAttribute('open', '');
     });
     postcard.addEventListener('click', event => {
+      // La hoja abierta es más grande que el sobre: un clic dentro de ella (también su cruz)
+      // no cierra la postal.
+      if (event.target.closest('.carta-abierta')) return;
       const box = sheet.getBoundingClientRect();
       const inside = event.clientX >= box.left && event.clientX <= box.right &&
         event.clientY >= box.top && event.clientY <= box.bottom;

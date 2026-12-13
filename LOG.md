@@ -478,3 +478,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Ajustes flor «Antes».** Mensajes más breves (1,5–2 s), quietos y con más frases de cariño; la flor se mece más una vez formada; leyenda: porcentaje de mensajes de mamá / de Lucía una semana antes del Kleine-Levin.
 - **Tres flores más grandes.** En la hoja de flores nacen en el borde de abajo y ocupan el 72 % de la altura.
 - **Kleine-Levin del tamaño del álbum.** La ventana de Kleine-Levin tiene el mismo ancho y proporción que la libreta de Historias. Las tres flores de la hoja, más grandes.
+- **Cruz de la carta.** La cruz de la hoja abierta vuelve al sobre (antes, como la hoja es más grande que el sobre, el clic cerraba toda la postal).
