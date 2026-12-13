@@ -4144,3 +4144,18 @@ body {
   white-space: nowrap;
   transform: translate(-50%, -50%) rotate(-8deg);
 }
+
+/* Carta de mamá: sin «Mamá» de fondo y el texto en un solo bloque, sin separaciones. */
+.carta-doblada-titulo { display: none; }
+
+.carta-doblada-texto--todo {
+  left: 7%;
+  right: 7%;
+  top: 6%;
+}
+
+.carta-doblada-texto--todo p {
+  margin: 0;
+  font-size: 2.35cqw;
+  line-height: 1.5;
+}
