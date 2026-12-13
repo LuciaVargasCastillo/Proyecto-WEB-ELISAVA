@@ -5495,3 +5495,6 @@ span.carta-flores-flor:hover {
 #ventana-historias .ovalo-libro:not(.pasada) .ovalo-pagina2 {
   visibility: hidden;
 }
+
+.flor-punto--ana { background: rgb(228 172 10); }
+.flor-punto--ana-yo { background: rgb(40 125 50); }

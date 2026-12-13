@@ -531,3 +531,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Carta de Ana.** Añadido el texto de la carta («Hola, Anix…»).
 - **Sobres.** Vuelve el texto a la carta del sobre (sin la flor). La nota dice ahora «Solo para ti, X, con mucho amor.» en las cuatro postales.
 - **Flores de papá restauradas.** Rehecho el recorte de las tres rosas amarillas: ya no se pierden los pétalos claros al quitar el fondo.
+- **Flores de datos de Ana.** Las tres flores de Ana (antes, durante, después) se abren con la foto que se transforma en puntos amarillos (mensajes de Ana) y verdes (mensajes míos), con su leyenda y fechas.
