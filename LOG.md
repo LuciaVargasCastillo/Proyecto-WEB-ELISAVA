@@ -383,3 +383,9 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Hojear.** Al hacer clic en un álbum se agranda y ocupa la ventana. Se pasan las páginas con clic en la mitad derecha o izquierda, con las flechas ‹ › o con el teclado. Detrás de la última foto está la historia. La cruz o Esc vuelven a los cuatro álbumes.
 - **Estilo.** Carpeta de anillas a partir de una nueva referencia: tapa oliva con textura de tela, mecanismo metálico con cuatro anillas en el lomo y hojas perforadas.
 - **Más realista.** A partir de una referencia de carpeta de anillas fotografiada: tapa de piel oliva oscura con grano en relieve y pespunte, lomo hundido, anillas cromadas finas, agujeros con sombra, papel con textura y fundas de plástico arrugado con brillos. Al pasar una hoja, en el montón se ve la foto a través de la funda en lugar de papel blanco.
+
+### Historias · Calendarios de anillas
+
+- **Cambio.** La carpeta de piel se veía falsa. A partir de un vídeo de referencia de la autora, cada persona tiene ahora un calendario de sobremesa: dos tarjetas planas con borde blanco fino unidas por cuatro anillas metálicas. Las hojas giran hacia arriba sobre las anillas: abajo se ve la foto actual y arriba la que se acaba de pasar.
+- **Ritmo.** Más lento: una hoja cada 1,15 s y giro de 1,25 s. Al terminar queda quieta la foto de siempre.
+- **Hojear.** Clic en un calendario para verlo en grande; clic abajo o › para avanzar, clic arriba o ‹ para retroceder (también con el teclado). Después de la última foto aparece la historia. La cruz o Esc vuelven a los cuatro.

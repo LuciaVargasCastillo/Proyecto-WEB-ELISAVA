@@ -922,32 +922,31 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias como álbum de anillas: se abre, las fotos pasan despacio y se acumulan a la izquierda.
-// Al hacer clic en un álbum se agranda y se pueden pasar las páginas; detrás de la última foto está su historia.
+// Historias como calendarios de anillas: las fotos pasan despacio girando hacia arriba
+// y se quedan quietas en la foto de siempre. Al hacer clic, el calendario se agranda y se
+// pueden pasar las hojas; después de la última foto aparece su historia.
 {
   const panel = document.querySelector('#ventana-historias');
   const body = panel?.querySelector('.album-cuerpo');
   if (body) {
-    const cover = body.querySelector('.album-tapa');
-    const books = [...body.querySelectorAll('.album-libro')];
+    const books = [...body.querySelectorAll('.cal')];
     const controls = panel.querySelector('.album-controles');
     const prev = panel.querySelector('.album-anterior');
     const next = panel.querySelector('.album-siguiente');
     const shrink = panel.querySelector('.album-reducir');
-    const step = 380;
+    const step = 1150;
     let timers = [];
     let running = [];
     let active;
 
-    const pagesOf = book => [...book.querySelectorAll('.album-hoja')];
+    const pagesOf = book => [...book.querySelectorAll('.cal-hoja')];
     const countTurned = book => pagesOf(book).filter(page => page.classList.contains('pasada')).length;
 
     function turn(page, flipped, order) {
       page.classList.add('girando');
       page.classList.toggle('pasada', flipped);
-      page.style.setProperty('--pila', order);
       page.style.zIndex = flipped ? 100 + order : 60 - order;
-      setTimeout(() => page.classList.remove('girando'), 760);
+      setTimeout(() => page.classList.remove('girando'), 1260);
     }
 
     function reset() {
@@ -969,23 +968,17 @@ function writeByHand(element, text, start = 0, speed = 1) {
       reset();
       const quick = reducedMotion.matches;
       if (!quick) {
-        running.push(cover.animate([
-          { transform: 'scale(.5, .16)', opacity: 1 },
-          { transform: 'scale(.5, .16)', opacity: 1, offset: .25 },
-          { transform: 'scale(1, 1)', opacity: 1, offset: .75 },
-          { transform: 'scale(1, 1)', opacity: 0 },
-        ], { duration: 1300, easing: 'cubic-bezier(.6, 0, .3, 1)', fill: 'forwards' }));
-        for (const tray of body.querySelectorAll('.album-bandeja')) {
-          running.push(tray.animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], { duration: 1300, easing: 'ease-out' }));
-        }
+        body.querySelectorAll('.album-bandeja').forEach((tray, index) => {
+          running.push(tray.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: index * 120, easing: 'ease-out', fill: 'backwards' }));
+        });
       }
       books.forEach((book, bookIndex) => {
         const pages = pagesOf(book);
+        const start = 900 + bookIndex * 260;
         pages.slice(0, -1).forEach((page, index) => {
-          const at = quick ? 0 : 1300 + bookIndex * 160 + index * step;
-          timers.push(setTimeout(() => turn(page, true, index), at));
+          timers.push(setTimeout(() => turn(page, true, index), quick ? 0 : start + index * step));
         });
-        timers.push(setTimeout(() => book.classList.add('lista'), quick ? 0 : 1300 + bookIndex * 160 + pages.length * step));
+        timers.push(setTimeout(() => book.classList.add('lista'), quick ? 0 : start + (pages.length - 1) * step + 300));
       });
     }
 
@@ -1007,7 +1000,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
     function grow(book) {
       const tray = book.closest('.album-bandeja');
-      const before = tray.getBoundingClientRect();
+      const before = book.getBoundingClientRect();
       active = book;
       body.classList.add('ampliado');
       tray.classList.add('activa');
@@ -1015,11 +1008,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
       shrink.hidden = false;
       updateArrows();
       if (!reducedMotion.matches) {
-        const after = tray.getBoundingClientRect();
-        tray.animate([
+        const after = book.getBoundingClientRect();
+        book.animate([
           { transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width})`, transformOrigin: 'top left' },
           { transform: 'none', transformOrigin: 'top left' },
-        ], { duration: 550, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+        ], { duration: 650, easing: 'cubic-bezier(.2, .75, .2, 1)' });
       }
       next.focus({ preventScroll: true });
     }
@@ -1040,7 +1033,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
         if (!book.classList.contains('lista')) return;
         if (active !== book) return grow(book);
         const box = book.getBoundingClientRect();
-        go(event.clientX >= box.left + box.width / 2 ? 1 : -1);
+        go(event.clientY >= box.top + box.height / 2 ? 1 : -1);
       });
     }
     prev.addEventListener('click', () => go(-1));
@@ -1048,8 +1041,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
     shrink.addEventListener('click', () => shrinkBook());
     panel.addEventListener('keydown', event => {
       if (!active) return;
-      if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); go(1); }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); go(-1); }
     });
     panel.addEventListener('cancel', event => {
       if (active) {
