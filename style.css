@@ -4299,3 +4299,39 @@ body {
 .carta-flores:has(.flor-lienzo:not([hidden])) > .carta-abierta-volver {
   display: none;
 }
+
+/* El lienzo de la flor es rojo, como el póster de referencia. */
+.flor-lienzo {
+  background: #b8222b;
+}
+
+.flor-lienzo-cerrar {
+  background: rgb(247 236 226 / .85);
+}
+
+/* Las cartas dentro del sobre son del mismo papel que al abrirlas; el sobre, oliva para contrastar. */
+.cartas-carta,
+.cartas-nota,
+.cartas-fotomaton {
+  background-color: #f0e8d6;
+  background-image: url("fotos/carta-papel.jpg");
+  background-size: 260% 260%;
+  background-position: 20% 20%;
+}
+
+.cartas-nota {
+  background-image:
+    repeating-linear-gradient(transparent 0 calc(4.6cqw - 1px), #b9ae9a calc(4.6cqw - 1px) 4.6cqw),
+    url("fotos/carta-papel.jpg");
+  background-size: auto, 260% 260%;
+  background-position: 0 2.6cqw, 60% 40%;
+}
+
+.cartas-carta-texto p {
+  color: #2b2930;
+}
+
+.cartas-relieve {
+  color: #858a55;
+  text-shadow: -.12cqw -.12cqw .1cqw #00000040, .14cqw .14cqw .12cqw #ffffff55;
+}

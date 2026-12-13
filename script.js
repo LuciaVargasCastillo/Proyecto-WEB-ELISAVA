@@ -1039,12 +1039,14 @@ function writeByHand(element, text, start = 0, speed = 1) {
     const canvas = stage.querySelector('canvas');
     const ctx = canvas.getContext('2d');
     const ramp = ' .\'`:-~=+*xo#%@';
-    const red = [184, 34, 43];
-    const ink = [34, 31, 32];
+    const light = [247, 236, 226];
+    const ink = [26, 20, 22];
     let particles = [];
     let frame = 0;
     let start = 0;
     let mouse = { x: -1e4, y: -1e4 };
+    let caption = '';
+    let glyphFont = '';
     const cache = new Map();
 
     // Carga la imagen; si falla, lo reintenta una vez y no guarda el fallo.
@@ -1078,7 +1080,15 @@ function writeByHand(element, text, start = 0, speed = 1) {
       o.drawImage(image, 0, 0, w, h);
       const data = o.getImageData(0, 0, w, h).data;
       const left = (cols - w) / 2;
-      const top = (rows - h) / 2;
+      const upper = (rows - h) / 2;
+      const amounts = new Float32Array(w * h);
+      for (let n = 0; n < w * h; n++) {
+        const r = data[n * 4], g = data[n * 4 + 1], b = data[n * 4 + 2];
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        amounts[n] = Math.max(1 - (r * .3 + g * .59 + b * .11) / 255, (max ? (max - min) / max : 0) * .9);
+      }
+      const sorted = [...amounts].filter(v => v > .02).sort((a, b) => a - b);
+      const top = sorted[Math.floor(sorted.length * .95)] || 1;
       const list = [];
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
@@ -1087,17 +1097,17 @@ function writeByHand(element, text, start = 0, speed = 1) {
           const max = Math.max(r, g, b), min = Math.min(r, g, b);
           const dark = 1 - (r * .3 + g * .59 + b * .11) / 255;
           const sat = max ? (max - min) / max : 0;
-          const amount = Math.max(dark, sat * .9);
-          if (amount < .07) continue;
+          const amount = Math.min(1, Math.sqrt(amounts[y * w + x] / top));
+          if (amount < .22) continue;
           const tx = (left + x + .5) * cell;
-          const ty = (top + y + .5) * cell;
+          const ty = (upper + y + .5) * cell;
           list.push({
             tx, ty,
             x: Math.random() * width,
             y: Math.random() * height,
             amount,
-            color: sat > .22 ? red : ink,
-            alpha: Math.min(1, .25 + amount * 1.3),
+            color: sat > .22 ? light : ink,
+            alpha: Math.min(1, .35 + amount * .9),
             delay: Math.random() * 700 + (1 - y / h) * 500,
             phase: Math.random() * Math.PI * 2,
             sway: (1 - y / h),
@@ -1112,7 +1122,19 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       const t = now - start;
-      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#b8222b';
+      ctx.fillRect(0, 0, width, height);
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#1a1416';
+      ctx.font = `500 ${Math.round(width * .075)}px "Instrument Sans", Helvetica, sans-serif`;
+      ctx.fillText('Mamá', width * .055, width * .12);
+      ctx.font = `400 ${Math.round(width * .018)}px "Instrument Sans", Helvetica, sans-serif`;
+      ctx.fillStyle = 'rgba(247, 236, 226, .85)';
+      ctx.fillText(caption, width * .055, height - width * .04);
+      ctx.restore();
+      ctx.font = glyphFont;
       for (const p of particles) {
         const k = Math.min(1, Math.max(0, (t - p.delay) / 1400));
         const ease = 1 - Math.pow(1 - k, 3);
@@ -1140,7 +1162,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
       frame = requestAnimationFrame(draw);
     }
 
-    async function open(src) {
+    async function open(src, number) {
+      caption = `flor n.º ${number} · para mamá · una flor de regalo`;
       stage.hidden = false;
       let image;
       try { image = await load(src); } catch { stage.hidden = true; return; }
@@ -1151,7 +1174,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       const cell = Math.max(5, Math.round(width / 95));
-      ctx.font = `${cell * 1.25}px "Courier New", ui-monospace, monospace`;
+      glyphFont = `${cell * 1.25}px "Courier New", ui-monospace, monospace`;
+      ctx.font = glyphFont;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       particles = build(image, width, height, cell);
@@ -1167,12 +1191,12 @@ function writeByHand(element, text, start = 0, speed = 1) {
       stage.hidden = true;
     }
 
-    for (const button of sheet.querySelectorAll('.carta-flores-flor')) {
+    sheet.querySelectorAll('.carta-flores-flor').forEach((button, index) => {
       button.addEventListener('click', event => {
         event.stopPropagation();
-        open(button.dataset.lienzo);
+        open(button.dataset.lienzo, index + 1);
       });
-    }
+    });
     stage.querySelector('.flor-lienzo-cerrar').addEventListener('click', event => {
       event.stopPropagation();
       close();
