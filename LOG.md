@@ -504,3 +504,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Palabras de «Durante».** Sobre la parte rosa salen mensajes de mamá («ya llego», «¿cómo estás?», «no te preocupes», «poco a poco», «te quiero», «se está haciendo más largo»…); sobre la verde, los de Lucía («ok», «vale», «lo siento»).
 - **Flores de datos más grandes.** Llegan casi arriba de la hoja.
 - **Sobre más grande.** El sobre con la carta, la nota y la tira se ve un 18 % más grande.
+- **Flores de datos con más movimiento.** Giro más amplio y más rápido, más inclinación y una ola de viento en los pétalos; las palabras salen junto al ratón, hacia el lado por el que pasa.

@@ -1124,11 +1124,14 @@ function writeByHand(element, text, start = 0, speed = 1) {
           // Ya formada, la flor gira despacio sobre sí misma, como en el vídeo de referencia:
           // la forma se mueve pero los puntos saltan de casilla en una rejilla fija.
           const life = t - 4200;
-          const turn = Math.sin(life / 2600) * .55 * Math.min(1, life / 1500);
-          const lean = Math.sin(life / 3400 + 1) * .05 * Math.min(1, life / 1500);
+          const turn = Math.sin(life / 1800) * .85 * Math.min(1, life / 1500);
+          const lean = Math.sin(life / 2300 + 1) * .12 * Math.min(1, life / 1500);
           const lift = 1 - p.sway;
           x = axis + (x - axis) * Math.cos(turn * (.35 + .65 * p.sway)) + lean * (lift - 1) * -height * .25 * p.sway;
-          y += Math.sin(turn) * (x - axis) * .06 * p.sway;
+          y += Math.sin(turn) * (x - axis) * .08 * p.sway;
+          // Además, una ola de viento que sube por el tallo y mueve más los pétalos.
+          x += Math.sin(life / 850 + p.ty / 70) * 10 * p.sway * p.sway;
+          y += Math.cos(life / 1100 + p.tx / 90) * 4 * p.sway;
           x = Math.round(x / grid) * grid;
           y = Math.round(y / grid) * grid;
           const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy;
@@ -1231,9 +1234,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const half = ctx.measureText(text).width / 2;
       const gap = 14 + Math.random() * 18;
       const width = canvas.clientWidth;
-      let x = mouse.x < (minX + maxX) / 2 ? minX - gap - half : maxX + gap + half;
-      if (x - half < 8) x = maxX + gap + half;
-      if (x + half > width - 8) x = minX - gap - half;
+      // Junto al ratón, hacia el lado por el que pasa (fuera del centro de la flor).
+      const outward = mouse.x < (minX + maxX) / 2 ? -1 : 1;
+      let x = mouse.x + outward * (gap + half);
+      if (x - half < 8) x = 8 + half;
+      if (x + half > width - 8) x = width - 8 - half;
       words.push({
         text,
         x,
