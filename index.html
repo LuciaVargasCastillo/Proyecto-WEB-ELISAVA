@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=151">
+  <link rel="stylesheet" href="style.css?v=152">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -181,6 +181,11 @@
       <button type="button" class="cerrar-x sobre-cerrar" aria-label="Cerrar la postal y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       <div class="cartas" aria-label="Sobre con una carta para papá y fotos de flores">
         <img class="cartas-sobre cartas-sobre--fondo" src="fotos/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
+        <button type="button" class="cartas-fotomaton" aria-label="Ver las tres flores para papá">
+          <span><img src="fotos/flores-papa-1.png?v=1" alt="Dos rosas amarillas" decoding="async"></span>
+          <span><img src="fotos/flores-papa-2.png?v=1" alt="Tres rosas amarillas" decoding="async"></span>
+          <span><img src="fotos/flores-papa-3.png?v=1" alt="Una rosa amarilla con hojas" decoding="async"></span>
+        </button>
         <button type="button" class="cartas-carta" aria-label="Abrir la carta para papá">
           <span class="cartas-carta-texto"></span>
         </button>
@@ -197,6 +202,14 @@
         </figure>
         <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       </article>
+      <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para papá" hidden>
+        <div class="carta-flores-fila">
+          <span class="carta-flores-flor"><img src="fotos/flores-papa-1.png?v=1" alt="Dos rosas amarillas" decoding="async"></span>
+          <span class="carta-flores-flor"><img src="fotos/flores-papa-2.png?v=1" alt="Tres rosas amarillas" decoding="async"></span>
+          <span class="carta-flores-flor"><img src="fotos/flores-papa-3.png?v=1" alt="Una rosa amarilla con hojas" decoding="async"></span>
+        </div>
+        <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
+      </article>
     </div>
   </dialog>
   <dialog class="postal-flor postal-sobre" id="postal-flor-verde-c" data-flor="verde" data-opcion="c" aria-label="Carta para Ana">
@@ -204,6 +217,11 @@
       <button type="button" class="cerrar-x sobre-cerrar" aria-label="Cerrar la postal y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       <div class="cartas" aria-label="Sobre con una carta para Ana y fotos de flores">
         <img class="cartas-sobre cartas-sobre--fondo" src="fotos/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
+        <button type="button" class="cartas-fotomaton" aria-label="Ver las tres flores para Ana">
+          <span><img src="fotos/flores-ana-1.png?v=1" alt="Dos girasoles verdes" decoding="async"></span>
+          <span><img src="fotos/flores-ana-2.png?v=1" alt="Un ramo de girasoles verdes" decoding="async"></span>
+          <span><img src="fotos/flores-ana-3.png?v=1" alt="Un girasol verde con hojas" decoding="async"></span>
+        </button>
         <button type="button" class="cartas-carta" aria-label="Abrir la carta para Ana">
           <span class="cartas-carta-texto"></span>
         </button>
@@ -220,8 +238,17 @@
         </figure>
         <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       </article>
+      <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para Ana" hidden>
+        <div class="carta-flores-fila">
+          <span class="carta-flores-flor"><img src="fotos/flores-ana-1.png?v=1" alt="Dos girasoles verdes" decoding="async"></span>
+          <span class="carta-flores-flor"><img src="fotos/flores-ana-2.png?v=1" alt="Un ramo de girasoles verdes" decoding="async"></span>
+          <span class="carta-flores-flor"><img src="fotos/flores-ana-3.png?v=1" alt="Un girasol verde con hojas" decoding="async"></span>
+        </div>
+        <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
+      </article>
     </div>
   </dialog>
+
   <dialog class="ventana" id="ventana-historias" aria-label="Historias">
     <section class="album" aria-label="Historias">
       <div class="album-controles" hidden>
@@ -388,6 +415,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=151"></script>
+  <script src="script.js?v=152"></script>
 </body>
 </html>
