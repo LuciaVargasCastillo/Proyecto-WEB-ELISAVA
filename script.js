@@ -880,123 +880,6 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Al pulsar una foto de la carpeta, crece con un zoom hasta convertirse en la hoja de su historia.
-{
-  const panel = document.querySelector('#ventana-historias');
-  const zoom = panel?.querySelector('.historia-zoom');
-  if (zoom) {
-    const sheet = zoom.querySelector('.historia-hoja');
-    const bond = sheet.querySelector('.historia-hoja-vinculo');
-    const name = sheet.querySelector('.historia-hoja-relieve');
-    const photo = sheet.querySelector('.historia-hoja-foto');
-    const lines = sheet.querySelector('.historia-hoja-lineas');
-    const big = zoom.querySelector('.historia-grande');
-    const bigPhoto = big.querySelector('.historia-grande-foto');
-    const strip = big.querySelector('.historia-tira-texto');
-    const useSheet = new URLSearchParams(location.search).get('historia') === 'a';
-    const card = useSheet ? sheet : big;
-    sheet.hidden = !useSheet;
-    big.hidden = useSheet;
-    const close = card.querySelector('.historia-hoja-cerrar');
-    // Líneas provisionales: aquí irá la historia de cada persona.
-    const draft = person => [
-      'aquí empieza nuestra historia',
-      'lo que compartíamos antes',
-      'los días de silencio',
-      'tus mensajes',
-      'lo que no hacía falta decir',
-      'lo que volvió después',
-      `gracias, ${person}`,
-    ];
-    const spots = [[46, 52], [62, 57], [55, 64], [44, 71], [60, 76], [47, 83], [57, 90]];
-    let origin;
-
-    const motion = () => !reducedMotion.matches;
-    const travel = () => {
-      const from = origin.getBoundingClientRect();
-      const to = card.getBoundingClientRect();
-      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
-      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
-      const scale = Math.max(from.width / to.width, from.height / to.height);
-      return `translate(${dx}px, ${dy}px) scale(${scale}) rotate(${getComputedStyle(origin).getPropertyValue('--giro') || '0deg'})`;
-    };
-
-    function openStory(button) {
-      origin = button;
-      const person = button.dataset.historiaNombre;
-      const source = button.querySelector('img');
-      bond.innerHTML = [...button.dataset.historiaVinculo.replace(/\s+/g, '')].map(letter => `<span>${letter}</span>`).join('');
-      name.textContent = person;
-      name.style.setProperty('--letras', person.length);
-      photo.src = source.currentSrc || source.src;
-      photo.alt = source.alt;
-      sheet.style.setProperty('--encuadre', getComputedStyle(button).getPropertyValue('--encuadre'));
-      lines.innerHTML = '';
-      draft(person).forEach((text, index) => {
-        const item = document.createElement('li');
-        item.textContent = text;
-        item.style.setProperty('--x', spots[index][0] + '%');
-        item.style.setProperty('--y', spots[index][1] + '%');
-        lines.append(item);
-      });
-      bigPhoto.src = source.currentSrc || source.src;
-      bigPhoto.alt = source.alt;
-      big.style.setProperty('--tira-y', button.dataset.tira || '46%');
-      big.setAttribute('aria-label', `Historia de ${button.dataset.historiaVinculo.toLowerCase()}, ${person}`);
-      // Texto provisional: aquí escribiré la historia que nos une.
-      const text = `Aquí escribiré nuestra historia, ${person}: lo que compartimos y cómo seguiste a mi lado durante el Kleine-Levin.`;
-      if (motion()) writeByHand(strip, text, .75, 2.2);
-      else strip.textContent = text;
-      zoom.hidden = false;
-      button.style.visibility = 'hidden';
-      if (!useSheet && !bigPhoto.complete) {
-        bigPhoto.addEventListener('load', () => origin === button && !zoom.hidden && null, { once: true });
-      }
-      if (motion()) {
-        card.animate([{ transform: travel(), opacity: .85 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.2, .75, .2, 1)' });
-        zoom.animate([{ backgroundColor: 'rgb(250 245 228 / 0)' }, {}], { duration: 700 });
-      }
-      close.focus({ preventScroll: true });
-    }
-
-    function closeStory() {
-      if (zoom.hidden) return;
-      const finish = () => {
-        zoom.hidden = true;
-        if (origin) {
-          origin.style.visibility = '';
-          origin.focus({ preventScroll: true });
-        }
-      };
-      if (!motion()) return finish();
-      const animation = card.animate([{ transform: 'none', opacity: 1 }, { transform: travel(), opacity: .85 }], { duration: 520, easing: 'cubic-bezier(.5, 0, .7, .4)' });
-      zoom.animate([{}, { backgroundColor: 'rgb(250 245 228 / 0)' }], { duration: 520 });
-      animation.onfinish = finish;
-    }
-
-    // El zoom solo se usa en las opciones guardadas (?historia=a o ?historia=b).
-    if (['a', 'b'].includes(new URLSearchParams(location.search).get('historia'))) {
-      for (const button of panel.querySelectorAll('[data-historia-nombre]')) {
-        button.addEventListener('click', () => openStory(button));
-      }
-    }
-    close.addEventListener('click', closeStory);
-    zoom.addEventListener('click', event => {
-      if (event.target === zoom) closeStory();
-    });
-    panel.addEventListener('cancel', event => {
-      if (!zoom.hidden) {
-        event.preventDefault();
-        closeStory();
-      }
-    });
-    panel.addEventListener('close', () => {
-      zoom.hidden = true;
-      if (origin) origin.style.visibility = '';
-    });
-  }
-}
-
 // Postal rosa · opción C: al pasar por la carta escrita, se abre la carta completa.
 {
   const postcard = document.querySelector('#postal-flor-rosa-c');
@@ -1038,64 +921,76 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias: las fotos pasan una tras otra sobre un montón, se reparten por la carpeta
-// y se quedan quietas; al hacer clic, cada una se da la vuelta y cuenta su historia.
+// Historias como álbum: se abre, las fotos de cada persona pasan como hojas
+// y queda quieta la última; al hacer clic, la hoja gira y aparece su historia.
 {
   const panel = document.querySelector('#ventana-historias');
-  const savedZoom = ['a', 'b'].includes(new URLSearchParams(location.search).get('historia'));
-  if (panel && !savedZoom) {
-    const scene = panel.querySelector('.carpeta-escena');
-    const pieces = [...panel.querySelectorAll('.carpeta-pieza')];
-    const extras = [...panel.querySelectorAll('.carpeta-ficha, .carpeta-fondo, .carpeta-estrella')];
+  const body = panel?.querySelector('.album-cuerpo');
+  if (body) {
+    const cover = body.querySelector('.album-tapa');
+    const books = [...body.querySelectorAll('.album-libro')];
+    let timers = [];
     let running = [];
 
-    for (const piece of pieces) {
-      piece.addEventListener('click', () => {
-        const turned = piece.getAttribute('aria-pressed') !== 'true';
-        piece.setAttribute('aria-pressed', String(turned));
-        piece.querySelector('.historia-foto-anverso').setAttribute('aria-hidden', String(turned));
-        piece.querySelector('.historia-foto-reverso').setAttribute('aria-hidden', String(!turned));
-      });
-    }
+    const setPage = (page, flipped, order) => {
+      page.classList.toggle('pasada', flipped);
+      page.style.zIndex = flipped ? 100 + order : '';
+    };
 
-    function shuffleIn() {
+    function reset() {
+      timers.forEach(clearTimeout);
       running.forEach(animation => animation.cancel());
+      timers = [];
       running = [];
-      for (const piece of pieces) piece.setAttribute('aria-pressed', 'false');
-      if (reducedMotion.matches) return;
-      const box = scene.getBoundingClientRect();
-      const centerX = box.left + box.width / 2;
-      const centerY = box.top + box.height / 2;
-      const total = 2600;
-      pieces.forEach((piece, index) => {
-        const rect = piece.getBoundingClientRect();
-        const style = getComputedStyle(piece);
-        const final = style.transform === 'none' ? 'none' : style.transform;
-        const dx = centerX - (rect.left + rect.width / 2);
-        const dy = centerY - (rect.top + rect.height / 2);
-        const tilt = [-7, 5, -3, 8][index % 4];
-        const pile = `translate(${dx}px, ${dy}px) rotate(${tilt}deg)`;
-        const lifted = `translate(${dx}px, ${dy - 26}px) rotate(${tilt / 2}deg) scale(1.06)`;
-        const turn = .14 + index * .13;
-        running.push(piece.animate([
-          { offset: 0, transform: pile, opacity: 0, zIndex: 10 },
-          { offset: turn - .05, transform: `translate(${dx}px, ${dy + 60}px) rotate(${tilt}deg)`, opacity: 0, zIndex: 20 + index },
-          { offset: turn, transform: lifted, opacity: 1, zIndex: 20 + index },
-          { offset: turn + .06, transform: pile, opacity: 1, zIndex: 20 + index },
-          { offset: .72, transform: pile, opacity: 1, zIndex: 20 + index },
-          { offset: 1, transform: final, opacity: 1, zIndex: Number(style.zIndex) || 1 },
-        ], { duration: total + index * 90, easing: 'ease-in-out' }));
-      });
-      for (const extra of extras) {
-        running.push(extra.animate([{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1 }], { duration: total, easing: 'ease-out' }));
+      for (const book of books) {
+        book.setAttribute('aria-pressed', 'false');
+        book.classList.remove('lista');
+        [...book.querySelectorAll('.album-hoja')].forEach((page, index, all) => {
+          page.style.zIndex = all.length - index + 10;
+          page.classList.remove('pasada');
+        });
       }
     }
 
-    for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
-      opener.addEventListener('click', () => requestAnimationFrame(shuffleIn));
+    function play() {
+      reset();
+      const quick = reducedMotion.matches;
+      if (!quick) {
+        running.push(cover.animate([
+          { transform: 'scale(.5, .16)', opacity: 1 },
+          { transform: 'scale(.5, .16)', opacity: 1, offset: .25 },
+          { transform: 'scale(1, 1)', opacity: 1, offset: .75 },
+          { transform: 'scale(1, 1)', opacity: 0 },
+        ], { duration: 1300, easing: 'cubic-bezier(.6, 0, .3, 1)', fill: 'forwards' }));
+        for (const tray of body.querySelectorAll('.album-bandeja')) {
+          running.push(tray.animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], { duration: 1300, easing: 'ease-out' }));
+        }
+      }
+      books.forEach((book, bookIndex) => {
+        const pages = [...book.querySelectorAll('.album-hoja')];
+        pages.slice(0, -1).forEach((page, index) => {
+          const at = quick ? 0 : 1300 + bookIndex * 140 + index * 210;
+          timers.push(setTimeout(() => setPage(page, true, index), at));
+        });
+        timers.push(setTimeout(() => book.classList.add('lista'), quick ? 0 : 1300 + bookIndex * 140 + pages.length * 210));
+      });
     }
-    panel.addEventListener('close', () => {
-      for (const piece of pieces) piece.setAttribute('aria-pressed', 'false');
-    });
+
+    for (const book of books) {
+      book.addEventListener('click', () => {
+        if (!book.classList.contains('lista')) return;
+        const pages = [...book.querySelectorAll('.album-hoja')];
+        const last = pages[pages.length - 1];
+        const turned = book.getAttribute('aria-pressed') !== 'true';
+        book.setAttribute('aria-pressed', String(turned));
+        setPage(last, turned, pages.length);
+      });
+    }
+
+    for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
+      opener.addEventListener('click', () => requestAnimationFrame(play));
+    }
+    panel.addEventListener('close', reset);
+    reset();
   }
 }

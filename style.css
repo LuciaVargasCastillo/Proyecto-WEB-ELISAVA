@@ -2021,3 +2021,154 @@ body {
   font-size: 1.6cqw !important;
   padding: 2.4cqw !important;
 }
+
+/* Historias como álbum rojo con cuatro bandejas de hojas que pasan. */
+.album {
+  --rojo-album: #b3162f;
+  --hoja: #f3f0e8;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.5vh;
+  padding: 44px clamp(12px, 3vw, 40px) 20px;
+}
+
+.album-titulo {
+  margin: 0;
+  color: #24212b;
+  font: 400 18px/1 "Lletra de Palo", cursive;
+  letter-spacing: .02em;
+}
+
+.album-cuerpo {
+  position: relative;
+  width: min(100%, calc((min(90svh, 1024px) - 120px) * 1.6));
+  aspect-ratio: 1.6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3.5% 3%;
+}
+
+.album-tapa {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--rojo-album);
+  box-shadow: 0 14px 30px #1d261d33;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.album-bandeja {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: .6em;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.album-nombre {
+  margin: 0;
+  color: #24212b;
+  font: 700 clamp(14px, 4.4cqw, 22px)/1 "Lletra de Palo", cursive;
+  text-align: center;
+}
+
+/* El libro: base roja, montón de hojas a cada lado y hojas que giran sobre el lomo. */
+.album-libro {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: var(--rojo-album);
+  box-shadow: 0 10px 22px #1d261d30;
+  perspective: 1400px;
+  cursor: default;
+}
+
+.album-libro.lista {
+  cursor: pointer;
+}
+
+.album-libro::before,
+.album-libro::after {
+  content: "";
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  width: 4%;
+  z-index: 1;
+  background: repeating-linear-gradient(90deg, #fbf9f4 0 1px, #d9d4c8 1px 2px);
+}
+
+.album-libro::before { left: 2.5%; }
+.album-libro::after { right: 2.5%; }
+
+.album-historia,
+.album-hoja {
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: 50%;
+  width: 43.5%;
+  box-sizing: border-box;
+}
+
+.album-historia {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 4cqw 3.6cqw;
+  background: var(--hoja);
+  color: #2a2724;
+  font: 400 clamp(10px, 2.9cqw, 16px)/1.45 "Lletra de Palo", cursive;
+  text-align: left;
+  overflow: hidden;
+}
+
+.album-hoja {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.45, .05, .35, 1);
+  background: var(--hoja);
+}
+
+.album-hoja::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #e6e1d6, var(--hoja) 30%);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.album-hoja img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+}
+
+.album-hoja.pasada {
+  transform: rotateY(-180deg);
+}
+
+.album-libro.lista:hover .album-hoja:last-child:not(.pasada),
+.album-libro.lista:focus-visible .album-hoja:last-child:not(.pasada) {
+  transform: rotateY(-12deg);
+}
+
+.album-libro:focus-visible {
+  outline: 2px solid #3d4128;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-hoja { transition: none; }
+}

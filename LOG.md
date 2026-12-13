@@ -359,3 +359,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Historias.** Al hacer clic en una foto, se da la vuelta y muestra por detrás la historia de esa persona en Lletra de Palo. Otro clic la devuelve a la foto. Textos: versiones cortas redactadas con la autora; en el caso de mamá, un fragmento de su carta.
 - **Guardado.** El zoom a la foto grande (opción B) y a la hoja verde (opción A) siguen con `?historia=b` y `?historia=a`.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### Historias · Álbum de hojas que pasan
+
+- **Referencia.** Un vídeo en el que un álbum rojo se abre en dos bandejas y las fotos pasan como hojas de un libro animado hasta quedarse quietas.
+- **Trabajo.** Historias deja la carpeta verde. Al abrirse, un álbum rojo se despliega en cuatro bandejas, una por persona, con su nombre escrito a mano. En cada una pasan de derecha a izquierda las seis fotos de la carpeta «fotos carrusel» de la autora y queda quieta la última. Al hacer clic en ella, la hoja gira y aparece debajo su historia en Lletra de Palo. Otro clic la devuelve.
+- **Fotos.** 24 fotos optimizadas en `fotos/carrusel/` (mama, gonzalo, ana y papa, de 1 a 6).
+- **Retirado.** La carpeta verde y el zoom a la foto grande, que quedan en el historial de GitHub.
+- **Archivos.** `index.html`, `style.css`, `script.js` y `fotos/carrusel/`.
