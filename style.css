@@ -2364,7 +2364,7 @@ body {
 
 /* Al pasar, cada hoja cae sobre el montón de la izquierda un poco más afuera. */
 .album-hoja.pasada {
-  transform: translateX(calc(var(--pila, 0) * -.5cqw)) rotateY(-180deg);
+  transform: translate(calc(var(--pila, 0) * -.9cqw), calc(var(--pila, 0) * .12cqw)) rotateY(-180deg);
 }
 
 .album-hoja.girando {
@@ -2398,7 +2398,11 @@ body {
 
 .album-reducir {
   top: 10px;
-  right: calc(clamp(12px, 3vw, 40px) + 40px);
+  right: clamp(12px, 3vw, 40px);
+}
+
+.album:has(.album-cuerpo.ampliado) .album-cerrar {
+  display: none;
 }
 
 .album-reducir[hidden],
