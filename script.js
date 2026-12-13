@@ -994,42 +994,46 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Postal rosa · opción C: el sobre se abre en la carta para mamá.
+// Postal rosa · opción C: al pasar por la carta escrita, se abre la carta completa.
 {
   const postcard = document.querySelector('#postal-flor-rosa-c');
   if (postcard) {
-    const envelope = postcard.querySelector('.sobre-foto');
-    const letter = postcard.querySelector('.carta');
-    const paragraphs = [...letter.querySelectorAll('.carta-texto p')];
-    const texts = paragraphs.map(p => p.textContent);
-    const back = letter.querySelector('.carta-volver');
+    const closed = postcard.querySelector('.cartas');
+    const letter = postcard.querySelector('.cartas-carta');
+    const opened = postcard.querySelector('.carta-abierta');
+    const back = opened.querySelector('.carta-abierta-volver');
+    let hoverTimer;
 
-    envelope.addEventListener('click', () => {
+    const open = () => {
+      clearTimeout(hoverTimer);
+      if (!opened.hidden) return;
       const show = () => {
-        envelope.hidden = true;
-        letter.hidden = false;
-        let delay = .5;
-        paragraphs.forEach((p, index) => {
-          if (reducedMotion.matches) p.textContent = texts[index];
-          else delay = writeByHand(p, texts[index], delay, 7) + .2;
-        });
+        closed.hidden = true;
+        opened.hidden = false;
         if (!reducedMotion.matches) {
-          letter.animate([{ transform: 'translateX(-50%) scale(.6)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+          opened.animate([{ transform: 'scale(.55)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2, .75, .2, 1)' });
         }
         back.focus({ preventScroll: true });
       };
       if (reducedMotion.matches) return show();
-      envelope.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.25)', opacity: 0 }], { duration: 420, easing: 'ease-in' }).onfinish = show;
-    });
-
-    const reset = () => {
-      letter.hidden = true;
-      envelope.hidden = false;
-      paragraphs.forEach((p, index) => { p.textContent = texts[index]; });
+      closed.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in' }).onfinish = show;
     };
+    const reset = () => {
+      clearTimeout(hoverTimer);
+      opened.hidden = true;
+      closed.hidden = false;
+    };
+
+    letter.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(open, 650);
+    });
+    letter.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    letter.addEventListener('click', open);
     back.addEventListener('click', () => {
       reset();
-      envelope.focus({ preventScroll: true });
+      letter.focus({ preventScroll: true });
     });
     postcard.addEventListener('close', reset);
   }

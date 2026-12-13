@@ -1,4 +1,10 @@
 @font-face {
+  font-family: "Lletra de Palo";
+  src: url("fonts/LletraDePalo4.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Beth Ellen";
   src: url("fonts/BethEllen-Regular.ttf") format("truetype");
   font-display: swap;
@@ -1628,7 +1634,7 @@ body {
   outline-color: #3d4128;
 }
 
-/* Postal rosa · opción C: sobre de mamá y carta con su foto, sobre el jardín desenfocado. */
+/* Postal rosa · opción C: sobre con carta y fotomatón; al pasar por la carta, se abre entera. */
 .postal-sobre::backdrop {
   background: rgb(240 230 226 / .25);
   -webkit-backdrop-filter: blur(10px) saturate(.9);
@@ -1637,149 +1643,240 @@ body {
 
 .sobre-caja {
   position: relative;
-  height: min(86vh, calc(90vw * 770 / 613));
-  height: min(86svh, calc(90vw * 770 / 613));
-  aspect-ratio: 613 / 770;
-}
-
-.sobre-foto {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  filter: drop-shadow(0 16px 26px #1d261d30);
-  transition: transform .5s ease;
-}
-
-.sobre-foto img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.sobre-foto:hover,
-.sobre-foto:focus-visible {
-  animation: balanceo 2.4s ease-in-out infinite;
-}
-
-.sobre-foto:focus-visible {
-  outline: 2px solid #8a7f70;
-  outline-offset: 6px;
-}
-
-@keyframes balanceo {
-  0%, 100% { transform: scale(1.04) rotate(0deg); }
-  25% { transform: scale(1.04) rotate(-2deg); }
-  75% { transform: scale(1.04) rotate(2deg); }
-}
-
-/* Carta con el texto a mano y la foto en un marco de encaje. */
-.carta {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  height: 100%;
-  aspect-ratio: 736 / 1024;
-  transform: translateX(-50%);
-  overflow: hidden;
+  height: min(88vh, calc(90vw * 1080 / 736));
+  height: min(88svh, calc(90vw * 1080 / 736));
+  aspect-ratio: 736 / 1080;
   container-type: inline-size;
-  background: #f4f2ed;
-  box-shadow: 0 20px 50px #1d261d40;
-  color: #1f1d1a;
 }
 
-.carta[hidden] {
+.cartas {
+  position: absolute;
+  inset: 8% 0 6%;
+}
+
+.cartas[hidden],
+.carta-abierta[hidden] {
   display: none;
 }
 
-.carta::after {
-  content: "";
+.cartas-sobre {
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .34 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.carta-texto {
+.cartas-sobre--fondo path {
+  fill: #f1f0eb;
+}
+
+.cartas-sobre--fondo {
+  filter: drop-shadow(0 14px 22px #1d261d33);
+}
+
+.cartas-sobre--frente {
+  z-index: 4;
+  filter: drop-shadow(0 -2px 3px #1d261d14);
+}
+
+.cartas-lado {
+  fill: #f6f5f1;
+}
+
+.cartas-base {
+  fill: #f9f8f5;
+  stroke: #e3e1da;
+  stroke-width: .25;
+}
+
+/* Tira de fotomatón con las flores. */
+.cartas-fotomaton {
   position: absolute;
-  top: 5%;
-  left: 5%;
-  width: 68%;
-}
-
-.carta-texto p {
-  margin: 0 0 2.4cqw;
-  font: 400 2.75cqw/1.55 "Beth Ellen", cursive;
-}
-
-.carta .carta-flor {
-  left: auto;
-  right: 1%;
-  top: 18%;
-  width: 26%;
-  height: 32%;
-}
-
-.carta-marco {
-  position: absolute;
-  left: 3%;
-  right: 3%;
-  top: 53%;
-  bottom: 2.5%;
+  left: 58%;
+  top: 0;
+  width: 33%;
+  height: 66%;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2.4cqw;
   box-sizing: border-box;
-  padding: 6.5cqw 7cqw;
-  background:
-    radial-gradient(circle, #e7e2d6 26%, transparent 30%) 0 0 / 1.7cqw 1.7cqw,
-    #fbf9f3;
-  box-shadow: inset 0 0 0 2.2cqw #fbf9f3, inset 0 0 0 2.5cqw #d5d9c6, inset 0 0 0 4.4cqw transparent, 0 .6cqw 1.6cqw #1d261d26;
+  padding: 2.6cqw 2.6cqw 6cqw;
+  background: #fbfaf6;
+  box-shadow: 0 3px 10px #1d261d2a;
+  transform: rotate(3deg);
 }
 
-.carta-marco::before {
-  content: "";
-  position: absolute;
-  inset: -1.2cqw;
-  z-index: -1;
-  background: radial-gradient(circle, #fbf9f3 64%, transparent 68%) 0 0 / 2.4cqw 2.4cqw;
+.cartas-fotomaton span {
+  overflow: hidden;
+  background: #8f8f8b;
 }
 
-.carta-marco img {
+.cartas-fotomaton img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 45% 30%;
-  outline: .5cqw solid #c9cfb3;
-  outline-offset: .6cqw;
+  filter: grayscale(1) contrast(1.1);
 }
 
-.carta-lazo {
+.cartas-fotomaton span:nth-child(2) img { object-position: 30% 70%; transform: scale(1.4); }
+.cartas-fotomaton span:nth-child(3) img { object-position: 70% 40%; transform: scale(1.8); }
+
+/* Carta escrita: al pasar el ratón sube un poco y se abre. */
+.cartas-carta {
   position: absolute;
-  left: 17%;
-  top: 48.5%;
-  width: 46%;
+  left: 7%;
+  top: 9%;
+  width: 54%;
+  height: 54%;
+  z-index: 3;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 7cqw 5.5cqw;
+  border: 0;
+  background: #fdfdfb;
+  box-shadow: 0 3px 10px #1d261d26;
+  color: #2a2724;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(-2.5deg);
+  transition: transform .55s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
+}
+
+.cartas-carta:hover,
+.cartas-carta:focus-visible {
+  transform: translateY(-5%) rotate(-4deg);
+  box-shadow: 0 14px 26px #1d261d33;
+}
+
+.cartas-carta:focus-visible {
+  outline: 2px solid #8a7f70;
+  outline-offset: 4px;
+}
+
+.cartas-carta-texto p {
+  margin: 0 0 2.4cqw;
+  font: 400 3cqw/1.75 "Lletra de Palo", "Beth Ellen", cursive;
+}
+
+.cartas-nota {
+  position: absolute;
+  left: 31%;
+  top: 52%;
+  width: 40%;
+  z-index: 3;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 3cqw 3.5cqw;
+  background: #fbfaf6 repeating-linear-gradient(transparent 0 calc(4.6cqw - 1px), #c9c7d6 calc(4.6cqw - 1px) 4.6cqw);
+  background-position: 0 2.6cqw;
+  box-shadow: 0 3px 10px #1d261d26;
+  color: #2a2724;
+  font: 400 3.1cqw/4.6cqw "Lletra de Palo", "Beth Ellen", cursive;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+/* Carta abierta: arriba lirios y la carta doblada; abajo la foto vintage en un marco de líneas. */
+.carta-abierta {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#f3ece9, #fbf6f4 55%, #f4ecea);
+  box-shadow: 0 20px 50px #1d261d40;
+}
+
+.carta-abierta-lirios {
+  position: absolute;
+  inset: 0 0 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 40%, #8a6b6e, #4e3c3e 70%);
+}
+
+.carta-abierta-lirios img {
+  position: absolute;
+  width: 34%;
+  opacity: .85;
+}
+
+.carta-abierta-lirios img:nth-child(1) { left: -6%; top: -8%; transform: rotate(-12deg); }
+.carta-abierta-lirios img:nth-child(2) { right: -8%; top: 2%; width: 38%; transform: rotate(18deg) scaleX(-1); }
+.carta-abierta-lirios img:nth-child(3) { left: 4%; bottom: -30%; width: 30%; transform: rotate(8deg); }
+.carta-abierta-lirios img:nth-child(4) { right: 6%; bottom: -34%; width: 28%; transform: rotate(-20deg) scaleX(-1); }
+
+.carta-abierta-papel {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 4.5%;
+  height: 44%;
+  box-sizing: border-box;
+  padding: 3.4cqw 5cqw;
+  overflow: hidden;
+  background: linear-gradient(#fdfdfb 0 49.6%, #e7e4de 50%, #fdfdfb 50.6%);
+  box-shadow: 0 6px 18px #1d1a1a55;
+  color: #3b3835;
+}
+
+.carta-abierta-papel p {
+  margin: 0 0 1.6cqw;
+  font: 400 2.45cqw/1.6 "Lletra de Palo", "Beth Ellen", cursive;
+}
+
+.carta-abierta-foto {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 55%;
+  bottom: 4%;
+}
+
+.carta-abierta-marco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
   overflow: visible;
-  filter: drop-shadow(0 .5cqw .6cqw #1d261d40);
 }
 
-.carta-lazo-cinta path {
+.carta-abierta-marco path {
   fill: none;
-  stroke: #9aa24c;
-  stroke-width: 6;
-  stroke-linecap: round;
+  stroke: #8d8580;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
 }
 
-.carta-volver {
+.carta-abierta-foto img {
+  position: absolute;
+  inset: 12% 10%;
+  width: 80%;
+  height: 76%;
+  object-fit: cover;
+  object-position: 42% 32%;
+  filter: sepia(.45) saturate(.7) contrast(.92) brightness(1.04);
+  box-shadow: inset 0 0 40px #3a2a1a;
+}
+
+.carta-abierta-foto::after {
+  content: "";
+  position: absolute;
+  inset: 12% 10%;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(60 40 25 / .35));
+  pointer-events: none;
+}
+
+.carta-abierta-volver {
   position: absolute;
   right: 4%;
-  top: 2%;
+  top: 1.2%;
   z-index: 2;
-  padding: 4px 2px;
+  padding: 2px;
   border: 0;
   background: none;
-  color: #1f1d1a;
+  color: #f6eeea;
   font: italic 400 2.6cqw/1.2 "Instrument Serif", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1787,6 +1884,5 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sobre-foto:hover,
-  .sobre-foto:focus-visible { animation: none; transform: scale(1.03); }
+  .cartas-carta { transition: none; }
 }

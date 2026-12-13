@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -65,33 +65,54 @@
       </div>
     </div>
   </dialog>
-  <!-- Opción C de la postal rosa: sobre de mamá y carta con su foto. Es la que se abre por defecto. -->
-  <dialog class="postal-flor postal-sobre" id="postal-flor-rosa-c" data-flor="rosa" data-opcion="c" aria-label="Sobre para mamá">
-    <div class="sobre-caja" style="--rosa: #c35d8a">
-      <button type="button" class="sobre-foto" aria-label="Abrir la carta para mamá">
-        <img src="fotos/sobre-mama.png" alt="Sobre de hojas blancas con una foto de mi madre dentro" decoding="async">
-      </button>
-      <article class="carta" aria-label="Carta para mamá" hidden>
-        <div class="carta-texto">
-          <p>Mamá, siempre has estado ahí.</p>
-          <p>Cuando empezó todo en 2020, no sabía cómo explicártelo. Ni siquiera yo entendía lo que me pasaba ni lo que sentía, así que tampoco sabía qué contarte.</p>
-          <p>Pero tú te sentabas conmigo y me escuchabas igual, sin agobiarme y sin pedirme explicaciones que no tenía.</p>
-          <p>Eso me ayudó más de lo que te imaginas.</p>
+  <!-- Opción C de la postal rosa: sobre con la carta y el fotomatón. Al pasar por la carta se abre la carta completa. -->
+  <dialog class="postal-flor postal-sobre" id="postal-flor-rosa-c" data-flor="rosa" data-opcion="c" aria-label="Carta para mamá">
+    <div class="sobre-caja">
+      <div class="cartas" aria-label="Sobre con una carta para mamá y fotos de flores">
+        <svg class="cartas-sobre cartas-sobre--fondo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 50 L50 45 L98 50 L98 99 L2 99 Z"/>
+        </svg>
+        <div class="cartas-fotomaton" aria-label="Tira de fotomatón con flores (provisional)">
+          <span><img src="fotos/lirios.png" alt="" decoding="async"></span>
+          <span><img src="fotos/lirios.png" alt="" decoding="async"></span>
+          <span><img src="fotos/lirios.png" alt="" decoding="async"></span>
         </div>
-        <canvas class="postal-flor-flor carta-flor" width="84" height="124" aria-hidden="true"></canvas>
-        <div class="carta-marco">
+        <button type="button" class="cartas-carta" aria-label="Abrir la carta para mamá">
+          <span class="cartas-carta-texto">
+            <p>Mamá,</p>
+            <p>Solo me sale darte las gracias. Gracias por estar hasta cuando yo no puedo estar, por cuidarme y por acompañarme en mis días más difíciles y por aguantar lo que solo tú podrías hacer.</p>
+            <p>Sé que para ti también es duro y a veces sufro por ello. Y aun así, cuando ni yo sé cómo explicar lo que siento, tú me das tiempo y te quedas cerca. Saber que estás ahí me da mucha tranquilidad aunque a veces no te lo demuestre.</p>
+            <p>En esos días me cuesta decirte lo mucho que significa para mí todo lo que haces. Por eso quería dejártelo por escrito. Gracias por tu paciencia, por cuidarme y por hacerme sentir compañía.</p>
+            <p>Te quiero mucho, mamá.</p>
+          </span>
+        </button>
+        <p class="cartas-nota">Para ti, mamá,<br>con todo lo que no<br>siempre sé decirte.</p>
+        <svg class="cartas-sobre cartas-sobre--frente" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="cartas-lado" d="M2 57 L49 80 L2 99 Z"/>
+          <path class="cartas-lado" d="M98 57 L51 80 L98 99 Z"/>
+          <path class="cartas-base" d="M2 99 L50 71 L98 99 Z"/>
+        </svg>
+      </div>
+      <article class="carta-abierta" aria-label="Carta para mamá" hidden>
+        <div class="carta-abierta-lirios" aria-hidden="true">
+          <img src="fotos/lirios.png" alt=""><img src="fotos/lirios.png" alt=""><img src="fotos/lirios.png" alt=""><img src="fotos/lirios.png" alt="">
+        </div>
+        <div class="carta-abierta-papel">
+          <p>Mamá,</p>
+            <p>Solo me sale darte las gracias. Gracias por estar hasta cuando yo no puedo estar, por cuidarme y por acompañarme en mis días más difíciles y por aguantar lo que solo tú podrías hacer.</p>
+            <p>Sé que para ti también es duro y a veces sufro por ello. Y aun así, cuando ni yo sé cómo explicar lo que siento, tú me das tiempo y te quedas cerca. Saber que estás ahí me da mucha tranquilidad aunque a veces no te lo demuestre.</p>
+            <p>En esos días me cuesta decirte lo mucho que significa para mí todo lo que haces. Por eso quería dejártelo por escrito. Gracias por tu paciencia, por cuidarme y por hacerme sentir compañía.</p>
+            <p>Te quiero mucho, mamá.</p>
+        </div>
+        <div class="carta-abierta-foto">
+          <svg class="carta-abierta-marco" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M40 20 H560 C580 20 580 40 590 40 C600 40 580 60 580 80 V340 C580 360 600 380 590 380 C580 380 580 400 560 400 H40 C20 400 20 380 10 380 C0 380 20 360 20 340 V80 C20 60 0 40 10 40 C20 40 20 20 40 20 Z"/>
+            <path d="M52 34 H548 C562 34 566 48 566 62 V358 C566 372 562 386 548 386 H52 C38 386 34 372 34 358 V62 C34 48 38 34 52 34 Z"/>
+            <path d="M10 40 C-6 20 14 2 30 14 M590 40 C606 20 586 2 570 14 M10 380 C-6 400 14 418 30 406 M590 380 C606 400 586 418 570 406"/>
+          </svg>
           <img src="fotos/historias/madre-4.jpg" alt="Mi madre sonriendo en una terraza, con gafas de sol" decoding="async">
         </div>
-        <svg class="carta-lazo" viewBox="0 0 300 210" aria-hidden="true">
-          <g class="carta-lazo-cinta">
-            <path d="M150 64 C112 6, 22 14, 46 62 C62 94, 120 80, 150 66"/>
-            <path d="M150 64 C196 2, 286 22, 258 66 C240 96, 184 82, 150 66"/>
-            <path d="M148 68 C124 112, 84 140, 30 204"/>
-            <path d="M152 68 C186 104, 228 128, 262 200"/>
-          </g>
-          <ellipse cx="150" cy="66" rx="10" ry="8" fill="#8f9645"/>
-        </svg>
-        <button type="button" class="carta-volver">Volver al sobre</button>
+        <button type="button" class="carta-abierta-volver">Volver al sobre</button>
       </article>
     </div>
   </dialog>
@@ -248,6 +269,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=31"></script>
 </body>
 </html>

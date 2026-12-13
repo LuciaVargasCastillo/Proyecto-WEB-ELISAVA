@@ -332,3 +332,12 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Carta.** Al hacer clic, el sobre se abre en una carta de papel crema, inspirada en una referencia de diario, con el texto para mamá escrito a mano en Beth Ellen, la foto de la madre (`fotos/historias/madre-4.jpg`) en un marco de encaje con un lazo verde y, en lugar del trébol de la referencia, la flor rosa pixelada del jardín. «Volver al sobre», Esc o un clic fuera.
 - **Texto.** Versión cercana redactada con la autora el 12/12/2026.
 - **Archivos.** `index.html`, `style.css`, `script.js`, `fotos/sobre-mama.png` y `fotos/historias/madre-4.jpg`.
+
+### Postal de mamá · Nueva vuelta: carta y fotomatón
+
+- **Paso 1.** Al pulsar la flor rosa aparece sobre el jardín desenfocado un sobre blanco abierto con la carta escrita a mano, una notita en papel pautado y una tira de fotomatón. Composición inspirada en una referencia de cartas y fotomatón. No se copian sus textos.
+- **Paso 2.** Al pasar el ratón por la carta (o al pulsarla) se abre la carta completa: arriba, un fondo oscuro con lirios y la carta doblada con el texto; abajo, la foto de mamá con efecto vintage dentro de un marco de líneas ornamentales. «Volver al sobre» vuelve al paso 1.
+- **Texto.** Carta definitiva de la autora para su madre.
+- **Tipografía.** Lletra de Palo (archivo de la autora, en `fonts/`) para los textos escritos a mano.
+- **Provisional.** El fotomatón muestra lirios en blanco y negro hasta recibir las fotos de flores de la autora.
+- **Archivos.** `index.html`, `style.css`, `script.js`, `fonts/LletraDePalo4.woff2` y `fotos/lirios.png`.
