@@ -3812,3 +3812,8 @@ body {
 .libreta2.terminado:not(.leyendo) {
   cursor: pointer;
 }
+
+/* La página de la foto abierta queda por encima de la otra página. */
+.libreta2.leyendo .final-pagina:has(.final-carta[aria-pressed="true"]) {
+  z-index: 7;
+}
