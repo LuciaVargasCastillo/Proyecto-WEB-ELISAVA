@@ -382,3 +382,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Ritmo.** Pasan más despacio (una cada 0,38 s, giro de 0,75 s) y al girar se ve la sombra de la hoja.
 - **Hojear.** Al hacer clic en un álbum se agranda y ocupa la ventana. Se pasan las páginas con clic en la mitad derecha o izquierda, con las flechas ‹ › o con el teclado. Detrás de la última foto está la historia. La cruz o Esc vuelven a los cuatro álbumes.
 - **Estilo.** Carpeta de anillas a partir de una nueva referencia: tapa oliva con textura de tela, mecanismo metálico con cuatro anillas en el lomo y hojas perforadas.
+- **Más realista.** A partir de una referencia de carpeta de anillas fotografiada: tapa de piel oliva oscura con grano en relieve y pespunte, lomo hundido, anillas cromadas finas, agujeros con sombra, papel con textura y fundas de plástico arrugado con brillos. Al pasar una hoja, en el montón se ve la foto a través de la funda en lugar de papel blanco.

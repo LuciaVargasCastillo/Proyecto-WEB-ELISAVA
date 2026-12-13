@@ -2442,3 +2442,137 @@ body {
   outline: 2px solid #3d4128;
   outline-offset: 2px;
 }
+
+/* ===== Álbum realista: piel, anillas cromadas y fundas de plástico arrugado ===== */
+.album {
+  --piel: #3b3e25;
+  --papel-album: #efede7;
+}
+
+.album-libro {
+  border-radius: 10px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting surfaceScale='2.2' lighting-color='#fff' diffuseConstant='1'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#f)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 30% 20%, #555936, #33361f 70%);
+  background-blend-mode: soft-light, normal;
+  background-size: 260px 260px, cover;
+  box-shadow:
+    inset 0 0 0 1px #6a6e45,
+    inset 0 0 0 7px transparent,
+    inset 0 2px 1px #ffffff14,
+    0 1px 1px #0000004d,
+    0 10px 18px #00000040,
+    0 28px 50px #00000038;
+}
+
+/* Pespunte del borde de la tapa. */
+.album-libro::before {
+  content: "";
+  position: absolute;
+  inset: 1.4%;
+  z-index: 0;
+  width: auto;
+  border: 1px dashed #6d7149aa;
+  border-radius: 7px;
+  background: none;
+  pointer-events: none;
+}
+
+.album-libro::after {
+  display: none;
+}
+
+/* Interior: pliegue del lomo hundido. */
+.album-lomo {
+  left: calc(50% - 2.6%);
+  width: 5.2%;
+  top: 2.5%;
+  bottom: 2.5%;
+  background: linear-gradient(90deg, transparent, #00000059 35%, #00000080 50%, #00000059 65%, transparent);
+  filter: blur(1px);
+}
+
+/* Montones de papel con sombra suave. */
+.album-relleno {
+  width: 43%;
+  top: 4.5%;
+  bottom: 4.5%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .44 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#n)'/%3E%3C/svg%3E"), var(--papel-album);
+}
+
+/* Anillas cromadas finas. */
+.album-anillas {
+  width: 2.2%;
+  top: 4%;
+  bottom: 4%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4c4c4a, #d8d8d4 30%, #8d8d89 50%, #f4f4f1 68%, #5a5a57);
+  box-shadow: 0 0 0 1px #00000040, 2px 0 6px #00000059;
+}
+
+.album-anillas i {
+  left: -260%;
+  width: 620%;
+  height: 6%;
+  border-width: max(2px, .42cqw);
+  border-color: #b9b9b5 #e9e9e6 transparent #9c9c98;
+  filter: drop-shadow(0 1px 1px #000000a0) drop-shadow(0 3px 3px #00000040);
+}
+
+.album-anillas i::after {
+  inset: 0;
+  border-top: 1px solid #ffffffee;
+  border-radius: inherit;
+}
+
+/* Funda de plástico con la foto, agujeros con sombra y arrugas con brillo. */
+.album-hoja {
+  padding: 2.4cqw 1.8cqw 2.4cqw 3.8cqw;
+  border: 0;
+  background:
+    radial-gradient(circle at 1.6cqw 16%, #1d1d1a .48cqw, #8f8c84 .56cqw, transparent .62cqw),
+    radial-gradient(circle at 1.6cqw 40%, #1d1d1a .48cqw, #8f8c84 .56cqw, transparent .62cqw),
+    radial-gradient(circle at 1.6cqw 64%, #1d1d1a .48cqw, #8f8c84 .56cqw, transparent .62cqw),
+    radial-gradient(circle at 1.6cqw 88%, #1d1d1a .48cqw, #8f8c84 .56cqw, transparent .62cqw),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .44 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#n)'/%3E%3C/svg%3E"),
+    #f3f1ec;
+  box-shadow: 0 0 0 1px #d6d3ca, 0 1px 2px #00000030, 0 4px 10px #00000026;
+}
+
+.album-hoja img {
+  filter: saturate(.92) contrast(1.02);
+}
+
+.album-hoja::before {
+  inset: 0;
+  background:
+    linear-gradient(90deg, #00000040, transparent 8%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8'/%3E%3CfeSpecularLighting surfaceScale='6' specularConstant='1.1' specularExponent='22' lighting-color='#fff'%3E%3CfeDistantLight azimuth='235' elevation='38'/%3E%3C/feSpecularLighting%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.75'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#p)'/%3E%3C/svg%3E"),
+    linear-gradient(115deg, rgb(255 255 255 / .38) 0 6%, transparent 20% 60%, rgb(255 255 255 / .18) 70%, transparent 80%);
+  background-size: auto, 100% 100%, auto;
+  mix-blend-mode: screen;
+  opacity: .95;
+}
+
+/* Al pasar la hoja se ve la foto a través de la funda, no papel en blanco. */
+.album-hoja::after {
+  inset: 0;
+  padding: inherit;
+  background:
+    linear-gradient(270deg, #00000045, transparent 9%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8'/%3E%3CfeSpecularLighting surfaceScale='6' specularConstant='1.1' specularExponent='22' lighting-color='#fff'%3E%3CfeDistantLight azimuth='235' elevation='38'/%3E%3C/feSpecularLighting%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.75'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#p)'/%3E%3C/svg%3E"),
+    var(--foto) center / cover no-repeat content-box,
+    #f3f1ec;
+  background-blend-mode: normal, screen, normal, normal;
+  background-size: auto, 100% 100%, cover, auto;
+  box-sizing: border-box;
+  padding: 2.4cqw 3.8cqw 2.4cqw 1.8cqw;
+}
+
+.album-hoja.girando {
+  box-shadow: 0 0 0 1px #d6d3ca, -12px 10px 26px #00000055;
+}
+
+.album-historia {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .44 0 0 0 0 .4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(#n)'/%3E%3C/svg%3E"), #f3f1ec;
+}
