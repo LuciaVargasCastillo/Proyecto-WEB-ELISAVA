@@ -489,3 +489,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Tira de flores transparente.** Sin fondo blanco ni sombra: las flores van directamente sobre el papel.
 - **Historias: vuelve la plantilla en beige.** Cartón con el óvalo en relieve de la plantilla, recoloreado a beige (fotos/plantilla-ovalo-beige.png); la foto vuelve a llenar el óvalo.
 - **Rosa de la flor de puntos.** Los puntos de mamá pasan al rosa de las tres flores (#d65084).
+- **Nueva flor de puntos.** La flor «Antes» usa el nuevo dibujo de punteado (4.409 puntos); los colores se reparten como en la versión anterior (rosa a la izquierda, verde a la derecha y en el tallo), mezclados en la frontera.
