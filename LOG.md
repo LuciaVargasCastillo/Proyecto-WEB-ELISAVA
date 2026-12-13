@@ -395,3 +395,6 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Cambio.** Todas las fotos van en un único calendario grande en el centro: mamá, Gonzalo, Ana y papá seguidos. Tras la foto de siempre de cada persona hay una hoja con su historia.
 - **Vintage.** Como en el vídeo de referencia: fotos en blanco y negro, sepia, desvaídas o cálidas, con grano, viñeteado y destellos de luz en algunas.
 - **Ritmo.** Las hojas pasan solas, una cada 1,7 s. En cuanto se hace clic o se usan las flechas, se detiene y se pasa a mano (clic abajo o › avanza, clic arriba o ‹ retrocede).
+- **Mezcla.** Las fotos de las cuatro personas están mezcladas, sin dos seguidas de la misma persona. La foto de siempre de cada una, seguida de su historia, aparece repartida a lo largo del calendario.
+- **Arriba, otra foto.** Al pasar la hoja de abajo, arriba aparece una foto distinta, no la misma que se acaba de pasar.
+- **Base.** El calendario descansa sobre una carpeta de tono salvia claro, con el pliegue del lomo y una tira de plástico perforada en las anillas, a partir de una referencia de álbum con fundas.
