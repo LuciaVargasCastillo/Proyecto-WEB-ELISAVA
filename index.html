@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=156">
+  <link rel="stylesheet" href="style.css?v=157">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -216,9 +216,9 @@
       </article>
       <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para papá" hidden>
         <div class="carta-flores-fila">
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-antes-puntos.json?v=2" data-foto="fotos/flores-papa-1.png?v=1" data-palabras="no" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-papa-1.png?v=1" alt="Dos rosas amarillas" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-durante-puntos.json?v=2" data-foto="fotos/flores-papa-3.png?v=1" data-palabras="no" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="fotos/flores-papa-3.png?v=1" alt="Una rosa amarilla con hojas" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-despues-puntos.json?v=2" data-foto="fotos/flores-papa-2.png?v=1" data-palabras="no" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="fotos/flores-papa-2.png?v=1" alt="Tres rosas amarillas" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-antes-puntos.json?v=2" data-foto="fotos/flores-papa-1.png?v=1" data-palabras="no" data-rapido="si" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-papa-1.png?v=1" alt="Dos rosas amarillas" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-durante-puntos.json?v=2" data-foto="fotos/flores-papa-3.png?v=1" data-palabras="no" data-rapido="si" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="fotos/flores-papa-3.png?v=1" alt="Una rosa amarilla con hojas" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-despues-puntos.json?v=2" data-foto="fotos/flores-papa-2.png?v=1" data-palabras="no" data-rapido="si" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="fotos/flores-papa-2.png?v=1" alt="Tres rosas amarillas" decoding="async"></button>
         </div>
         <div class="flor-lienzo" hidden>
           <canvas aria-label="Flor de puntos rosas y verdes que se va formando"></canvas>
@@ -227,6 +227,10 @@
             <p class="flor-lienzo-subtitulo">Flor de datos antes del Kleine-Levin.</p>
             <p class="flor-lienzo-fecha">4/05/2026 – 10/05/2026</p>
           </div>
+          <dl class="flor-lienzo-leyenda">
+            <div><dt><span class="flor-punto flor-punto--papa"></span>Naranja</dt><dd>porcentaje de mensajes que me envía mi padre <span class="flor-momento">una semana antes del Kleine-Levin</span>.</dd></div>
+            <div><dt><span class="flor-punto flor-punto--yo"></span>Verde</dt><dd>porcentaje de mensajes que le envío yo a mi padre <span class="flor-momento">una semana antes del Kleine-Levin</span>.</dd></div>
+          </dl>
           <button type="button" class="cerrar-x flor-lienzo-cerrar" aria-label="Volver a las tres flores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
         </div>
         <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
@@ -436,6 +440,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=156"></script>
+  <script src="script.js?v=157"></script>
 </body>
 </html>

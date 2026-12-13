@@ -524,3 +524,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **«Durante» de papá.** Nuevo dibujo de puntos de la rosa amarilla con hojas, y la animación parte de esa misma foto.
 - **Después de papá con más naranja.** Casi dos tercios de los puntos pasan a naranja, creciendo desde las zonas naranjas.
 - **Carta de papá.** Se pone la carta de Lucía para su padre.
+- **Flores de papá.** Los puntos aparecen más rápido (en unos 2 s) y hay leyenda como en las de mamá: naranja = mensajes de papá, verde = los de Lucía.

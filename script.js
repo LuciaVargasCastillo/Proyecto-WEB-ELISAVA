@@ -1086,6 +1086,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
 
     let palette = null;
     let silent = false;
+    let fast = false;
     function layout(data, width, height) {
       palette = data.palette || null;
       // La flor arranca en el borde de abajo de la hoja y deja sitio arriba para el título.
@@ -1129,7 +1130,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       // Transformación: primero la foto de la flor; encima van apareciendo los puntos (en negro)
       // mientras la foto se desvanece; después los puntos se pintan de rosa y verde.
       if (photo && bounds) {
-        const fade = t < 1400 ? Math.min(1, t / 600) : Math.max(0, 1 - (t - 1400) / 3600);
+        const fade = fast ? (t < 700 ? Math.min(1, t / 400) : Math.max(0, 1 - (t - 700) / 1800)) : (t < 1400 ? Math.min(1, t / 600) : Math.max(0, 1 - (t - 1400) / 3600));
         if (fade > 0) {
           ctx.save();
           ctx.globalAlpha = fade;
@@ -1219,10 +1220,10 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       if (photo) {
         dots.forEach(p => {
           // Los puntos salen poco a poco, ya con su color, encima de la foto.
-          p.appear = 1000 + Math.random() * 3600;
+          p.appear = fast ? 500 + Math.random() * 1500 : 1000 + Math.random() * 3600;
           p.paint = 0;
         });
-        settle = 5600;
+        settle = fast ? 3300 : 5600;
       } else {
         settle = 4200;
       }
@@ -1250,6 +1251,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
         label('.flor-momento', button.dataset.momento || '');
         mode = { DURANTE: 'durante', 'DESPUÉS': 'despues' }[button.dataset.titulo] || 'antes';
         silent = button.dataset.palabras === 'no';
+        fast = button.dataset.rapido === 'si';
         stage.querySelector('.flor-lienzo-fecha').hidden = !button.dataset.fecha;
         open(button.dataset.puntos, button.dataset.foto);
       });

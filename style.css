@@ -5463,3 +5463,6 @@ span.carta-flores-flor:hover {
   -webkit-backdrop-filter: blur(7px);
   background: rgb(250 245 228 / .25);
 }
+
+.flor-punto--papa { background: rgb(245 110 20); }
+.flor-punto--yo { background: rgb(20 155 145); }
