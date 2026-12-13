@@ -1061,7 +1061,9 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
     const load = src => {
       if (!cache.has(src)) {
-        const promise = fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+        const get = (tries = 3) => fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .catch(error => tries > 1 ? new Promise(res => setTimeout(res, 700)).then(() => get(tries - 1)) : Promise.reject(error));
+        const promise = get();
         promise.catch(() => cache.delete(src));
         cache.set(src, promise);
       }
@@ -1226,7 +1228,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
 // página y muestra a las cuatro personas; al pulsar una foto, va al centro y se da la vuelta.
 {
   const panel = document.querySelector('#ventana-historias');
-  const photo = panel?.querySelector('.ovalo-foto');
+  const stamps = [...(panel?.querySelectorAll('.sello-foto') || [])];
+  const photo = stamps[0];
   const book = panel?.querySelector('.libreta2');
   const album = panel?.querySelector('.ovalo-libro');
   const backdrop = panel?.querySelector('.ovalo-fondo');
@@ -1246,23 +1249,21 @@ function writeByHand(element, text, start = 0, speed = 1) {
     let queue = [];
     let last = '';
 
-    const next = () => {
+    // Cada vez cambia uno de los dos sellos, elegido al azar, con una foto al azar.
+    const next = (target = stamps[Math.floor(Math.random() * stamps.length)]) => {
       if (!ready.length) return;
       if (!queue.length) queue = [...ready].sort(() => Math.random() - .5);
       let item = queue.shift();
-      if (item.src === last && queue.length) { queue.push(item); item = queue.shift(); }
+      if (stamps.some(img => img.getAttribute('src') === item.src) && queue.length) { queue.push(item); item = queue.shift(); }
       last = item.src;
-      photo.className = 'ovalo-foto ' + item.style.join(' ');
-      photo.src = item.src;
-      backdrop.className = 'ovalo-fondo ' + item.style.join(' ');
-      backdrop.src = item.src;
+      target.src = item.src;
     };
     const start = () => {
       clearInterval(timer);
       album.classList.remove('pasada');
       closeCards();
-      next();
-      if (!reducedMotion.matches) timer = setInterval(next, 450);
+      stamps.forEach(img => next(img));
+      if (!reducedMotion.matches) timer = setInterval(() => next(), 450);
     };
     const stop = () => clearInterval(timer);
 
@@ -1296,7 +1297,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       closeCards();
       album.classList.remove('pasada');
       clearInterval(timer);
-      if (!reducedMotion.matches) timer = setInterval(next, 450);
+      if (!reducedMotion.matches) timer = setInterval(() => next(), 450);
     });
 
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {

@@ -492,3 +492,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Nueva flor de puntos.** La flor «Antes» usa el nuevo dibujo de punteado (4.409 puntos); los colores se reparten como en la versión anterior (rosa a la izquierda, verde a la derecha y en el tallo), mezclados en la frontera.
 - **Flor «Antes»: palabras a los lados, leyenda a 24 px y foto del lirio.** Las palabras salen a los lados de la flor a la altura del ratón; la leyenda pasa a 24 px con los puntos de color enteros; abajo a la izquierda, la foto original del lirio sobre verde claro (fotos/lirio-antes.jpg).
 - **Flor «Antes» sin la foto del lirio.** Se quita la foto original; la leyenda vuelve a ser pequeña, abajo a la derecha, y la flor vuelve a ocupar el centro.
+- **Historias · sellos.** Fondo negro con dos sellos dentados (arriba en color desvaído, abajo en blanco y negro con grano); cada 0,45 s cambia la foto de uno de los dos, al azar. Sigue la flecha a las cuatro historias.
+- **Flor «Antes»: reintento.** Si la carga de los puntos falla (error del servidor), se reintenta.
