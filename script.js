@@ -1057,6 +1057,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
       'vale', 'mañana', 'médico', 'cuídate', '¿necesitas algo?', 'estoy aquí', 'leche', 'ya he llegado',
       'buenos días', 'mamá', 'la compra', '¿vienes?', 'a las dos', 'tortilla', 'un abrazo'];
     let words = [];
+    // Durante el Kleine-Levin: casi todo lo escribe mamá; Lucía contesta muy poco.
+    const duringMom = ['ya llego', '¿cómo estás?', 'no te preocupes', 'poco a poco', 'te quiero', 'se está haciendo más largo',
+      'estoy aquí', 'descansa', 'ya queda menos', 'te quiero mucho', 'tranquila', 'voy para allá', '¿has dormido?', 'un beso', 'aquí estoy'];
+    const duringMe = ['ok', 'vale', 'lo siento'];
+    let mode = 'antes';
     let axis = 0;
     let grid = 4;
     let lastWord = { x: -1e4, y: -1e4, t: 0 };
@@ -1187,6 +1192,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
         label('.flor-lienzo-subtitulo', button.dataset.subtitulo || '');
         label('.flor-lienzo-fecha', button.dataset.fecha || '');
         label('.flor-momento', button.dataset.momento || '');
+        mode = button.dataset.titulo === 'DURANTE' ? 'durante' : 'antes';
         stage.querySelector('.flor-lienzo-fecha').hidden = !button.dataset.fecha;
         open(button.dataset.puntos);
       });
@@ -1212,7 +1218,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
       lastWord = { x: mouse.x, y: mouse.y, t: now };
       const size = Math.round(Math.max(11, canvas.clientWidth / 48) * (.85 + Math.random() * .4));
       // Las palabras salen a los lados de la flor (no encima), a la altura del ratón.
-      const text = Math.random() < .55 ? love[Math.floor(Math.random() * love.length)] : phrases[Math.floor(Math.random() * phrases.length)];
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+      const text = mode === 'durante'
+        ? (near.color === colors[1] ? pick(duringMom) : pick(duringMe))
+        : (Math.random() < .55 ? pick(love) : pick(phrases));
       let minX = Infinity, maxX = -Infinity;
       for (const p of dots) {
         if (Math.abs(p.ty - mouse.y) < 26) { minX = Math.min(minX, p.tx); maxX = Math.max(maxX, p.tx); }
