@@ -4572,3 +4572,39 @@ span.carta-flores-flor:hover {
   font-size: clamp(11px, 1.25cqw, 16px);
   line-height: 1.45;
 }
+
+/* Dentro del tamaño de la libreta, la postal del prado cabe sin desplazarse. */
+#ventana-kleine-levin {
+  overflow: hidden;
+}
+
+#ventana-kleine-levin .klein-relato {
+  padding: 3cqw 3cqw;
+}
+
+#ventana-kleine-levin .klein-postal {
+  width: min(100%, 30cqw);
+}
+
+#ventana-kleine-levin .klein-marco {
+  padding-top: 2cqw;
+}
+
+#ventana-kleine-levin .klein-ventana {
+  width: 44%;
+}
+
+#ventana-kleine-levin .klein-gracias {
+  padding: 1.6cqw 2.2cqw 2cqw;
+}
+
+#ventana-kleine-levin .klein-gracias h2 {
+  margin: 0 0 .5em;
+  font-size: clamp(16px, 2.1cqw, 28px);
+}
+
+#ventana-kleine-levin .klein-gracias p {
+  margin: 0 0 .6em;
+  font-size: clamp(10.5px, 1.1cqw, 15px);
+  line-height: 1.38;
+}
