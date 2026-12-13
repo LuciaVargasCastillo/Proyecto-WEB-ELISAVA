@@ -481,3 +481,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Cruz de la carta.** La cruz de la hoja abierta vuelve al sobre (antes, como la hoja es más grande que el sobre, el clic cerraba toda la postal).
 - **Prueba: tira de fotomatón.** Las tres flores, en una tira oscura vertical en el centro de la hoja, con el lema escalonado «Tres flores / para ti, / mamá» debajo.
 - **Tira sin texto ni negro.** Se quita el lema y las separaciones negras; las tres flores van seguidas, centradas en la hoja.
+- **Palabras más pausadas.** Como mucho una palabra cada medio segundo y tres a la vez; aparecen con un fundido más lento.

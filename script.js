@@ -1131,7 +1131,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       words = words.filter(word => now - word.born < word.life);
       for (const word of words) {
         const age = now - word.born;
-        const fade = Math.min(1, age / 200, (word.life - age) / 500);
+        const fade = Math.min(1, age / 450, (word.life - age) / 600);
         ctx.font = word.font;
         ctx.fillStyle = `rgba(${word.color[0]}, ${word.color[1]}, ${word.color[2]}, ${.9 * fade})`;
         ctx.fillText(word.text, word.x, word.y);
@@ -1179,7 +1179,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
       mouse = { x: event.clientX - box.left, y: event.clientY - box.top };
       const now = performance.now();
       const moved = Math.hypot(mouse.x - lastWord.x, mouse.y - lastWord.y);
-      if (moved < 34 || now - lastWord.t < 140 || now - start < 3000) return;
+      // Una palabra cada medio segundo como mucho y, como máximo, tres a la vez.
+      if (moved < 30 || now - lastWord.t < 520 || words.length >= 3 || now - start < 3000) return;
       // Solo sobre la flor: busca el punto más cercano y usa su color.
       let near = null, best = 900;
       for (const p of dots) {
