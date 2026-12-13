@@ -4029,3 +4029,7 @@ body {
   width: calc(100% - 3.2cqw);
   height: calc(100% - 3.2cqw);
 }
+
+.postal-texto p {
+  font-size: 1.7cqw;
+}
