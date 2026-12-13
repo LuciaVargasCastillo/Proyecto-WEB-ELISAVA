@@ -453,3 +453,7 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Historia abierta por encima.** La foto abierta queda siempre delante de las fotos de la otra página.
 - **Sobre más limpio.** Sin bordes negros del recorte y en el color del papel del álbum (#f1ecd9).
 - **Foto de mamá.** Sin marco plateado; la foto está editada con un efecto suave de película (halo en las luces, negros levantados, tonos verdes y crema, grano), como la referencia.
+- **Historias, ritmo constante y al azar.** Cada 0,65 s exactos aparece una foto en una página elegida al azar; fundido lineal, sin acelerar ni frenar.
+- **Sin recortar a nadie.** Las fotos horizontales se ven enteras dentro del marco; las verticales llenan el marco.
+- **Postal abierta con una sola cruz.** Se oculta la cruz de cerrar la postal cuando la carta está abierta.
+- **Carta de mamá como postal antigua.** Basada en la plantilla «POST CARD»: arriba la foto de mamá (con el efecto de película) y abajo el dorso con «POST ✿ CARD.», la carta a la izquierda, línea central, sello y «Para mamá». Papel nuevo en alta calidad (fotos/postal-papel.jpg).

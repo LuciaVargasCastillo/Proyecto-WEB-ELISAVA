@@ -3839,3 +3839,173 @@ body {
   filter: none;
   box-shadow: 0 .6cqw 1.6cqw #1d261d26;
 }
+
+/* Historias: el ritmo es constante (sin acelerar) y la foto aparece con un fundido lineal.
+   Las fotos horizontales se ven enteras para que no se corte a nadie. */
+.libreta2-pagina .escena-foto {
+  transition: opacity .15s linear;
+}
+
+.libreta2-pagina .escena-foto.apaisada {
+  object-fit: contain;
+}
+
+/* Con la postal abierta solo queda una cruz (la de volver al sobre). */
+.sobre-caja:has(.carta-abierta:not([hidden])) .sobre-cerrar {
+  display: none;
+}
+
+/* Postal de mamá, a partir de la plantilla antigua: arriba la foto, abajo el texto. */
+.carta-postal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4cqw;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.carta-postal[hidden] {
+  display: none;
+}
+
+.postal-frente,
+.postal-dorso {
+  position: relative;
+  width: 90%;
+  aspect-ratio: 1400 / 886;
+  margin: 0;
+  box-sizing: border-box;
+  background: #f0ebe1 url("fotos/postal-papel.jpg") center / 100% 100%;
+  box-shadow: 0 .3cqw .6cqw #1d261d24, 0 1.6cqw 3.2cqw #1d261d1f;
+}
+
+.postal-frente {
+  padding: 1.6cqw;
+  transform: rotate(-1.4deg);
+}
+
+.postal-frente img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 32%;
+}
+
+.postal-frente figcaption {
+  position: absolute;
+  left: 4.6cqw;
+  bottom: 3.4cqw;
+  color: #fffdf6;
+  font: italic 400 2.6cqw/1 "Instrument Serif", Georgia, serif;
+  text-shadow: 0 0 .6cqw #0000006b;
+}
+
+.postal-dorso {
+  color: #4a4440;
+  transform: rotate(1deg);
+}
+
+.postal-margen {
+  position: absolute;
+  left: 3.2cqw;
+  bottom: 4cqw;
+  margin: 0;
+  font: 400 1.05cqw/1 "Instrument Serif", Georgia, serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  transform-origin: left top;
+  translate: 0 0;
+}
+
+.postal-cabecera {
+  position: absolute;
+  top: 3cqw;
+  left: 0;
+  right: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4cqw;
+  font: 400 4cqw/1 "Instrument Serif", Georgia, serif;
+  letter-spacing: .08em;
+}
+
+.postal-flor {
+  width: 4.4cqw;
+  height: 4.4cqw;
+}
+
+.postal-flor g {
+  fill: none;
+  stroke: #4a4440;
+  stroke-width: 1.4;
+}
+
+.postal-flor-centro {
+  fill: #4a4440;
+}
+
+.postal-texto {
+  position: absolute;
+  left: 6.2cqw;
+  top: 9.6cqw;
+  width: 50cqw;
+}
+
+.postal-texto p {
+  margin: 0 0 .7cqw;
+  color: #2a2724;
+  font: 400 1.55cqw/1.5 "Lletra de Palo", cursive;
+}
+
+.postal-linea {
+  position: absolute;
+  left: 59.5cqw;
+  top: 10cqw;
+  bottom: 4cqw;
+  width: 1px;
+  background: #4a444099;
+}
+
+.postal-sello {
+  position: absolute;
+  right: 3.2cqw;
+  top: 3cqw;
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 11cqw;
+  border: 1px solid #4a4440aa;
+  font: 400 1.2cqw/1 "Instrument Serif", Georgia, serif;
+  letter-spacing: .1em;
+}
+
+.postal-para {
+  position: absolute;
+  left: 62.5cqw;
+  top: 22cqw;
+  margin: 0;
+  font: 700 2.4cqw/1 "Lletra de Palo", cursive;
+  color: #2a2724;
+}
+
+.postal-renglones {
+  position: absolute;
+  left: 62.5cqw;
+  right: 3.6cqw;
+  top: 25cqw;
+  height: 14cqw;
+  background: repeating-linear-gradient(transparent 0 calc(4.6cqw - 1px), #4a444066 calc(4.6cqw - 1px) 4.6cqw);
+}
+
+.carta-postal .carta-abierta-volver {
+  top: 0;
+  right: 0;
+}

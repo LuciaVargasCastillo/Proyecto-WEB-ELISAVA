@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=74">
+  <link rel="stylesheet" href="style.css?v=75">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -90,19 +90,25 @@
         <img class="cartas-sobre cartas-sobre--frente" src="fotos/sobre-mama-frente.png?v=2" alt="" aria-hidden="true">
         <span class="cartas-relieve" aria-hidden="true">Mamá</span>
       </div>
-      <article class="carta-abierta" aria-label="Carta para mamá" hidden>
-        <div class="carta-abierta-lirios" aria-hidden="true">
-          <img src="fotos/lirios.png" alt=""><img src="fotos/lirios.png" alt=""><img src="fotos/lirios.png" alt=""><img src="fotos/lirios.png" alt="">
-        </div>
-        <div class="carta-abierta-papel">
-          <p>Mamá,</p>
+      <article class="carta-abierta carta-postal" aria-label="Postal para mamá" hidden>
+        <figure class="postal-frente">
+          <img src="fotos/historias/madre-4-sonador.jpg?v=1" alt="Mi madre sonriendo en una terraza, con gafas de sol" decoding="async">
+          <figcaption>Mamá, en la terraza</figcaption>
+        </figure>
+        <div class="postal-dorso">
+          <p class="postal-margen">Una flor de regalo. &nbsp;Serie n.º 1 · Para mamá. &nbsp;Escrita por Lucía.</p>
+          <p class="postal-cabecera">POST <svg class="postal-flor" viewBox="0 0 40 40" aria-hidden="true"><g><circle cx="20" cy="10" r="7"/><circle cx="29.5" cy="17" r="7"/><circle cx="26" cy="28.5" r="7"/><circle cx="14" cy="28.5" r="7"/><circle cx="10.5" cy="17" r="7"/></g><circle class="postal-flor-centro" cx="20" cy="20" r="4.5"/></svg> CARD.</p>
+          <div class="postal-texto">
+            <p>Mamá,</p>
             <p>Solo me sale darte las gracias. Gracias por estar hasta cuando yo no puedo estar, por cuidarme y por acompañarme en mis días más difíciles y por aguantar lo que solo tú podrías hacer.</p>
             <p>Sé que para ti también es duro y a veces sufro por ello. Y aun así, cuando ni yo sé cómo explicar lo que siento, tú me das tiempo y te quedas cerca. Saber que estás ahí me da mucha tranquilidad aunque a veces no te lo demuestre.</p>
             <p>En esos días me cuesta decirte lo mucho que significa para mí todo lo que haces. Por eso quería dejártelo por escrito. Gracias por tu paciencia, por cuidarme y por hacerme sentir compañía.</p>
             <p>Te quiero mucho, mamá.</p>
-        </div>
-        <div class="carta-abierta-foto">
-          <img class="carta-abierta-retrato" src="fotos/historias/madre-4-sonador.jpg?v=1" alt="Mi madre sonriendo en una terraza, con gafas de sol" decoding="async">
+          </div>
+          <span class="postal-linea" aria-hidden="true"></span>
+          <span class="postal-sello" aria-hidden="true">SELLO</span>
+          <p class="postal-para">Para mamá</p>
+          <span class="postal-renglones" aria-hidden="true"></span>
         </div>
         <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       </article>
@@ -232,6 +238,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=74"></script>
+  <script src="script.js?v=75"></script>
 </body>
 </html>

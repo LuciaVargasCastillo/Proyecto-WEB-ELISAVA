@@ -941,9 +941,16 @@ function writeByHand(element, text, start = 0, speed = 1) {
     }).filter(photo => !finals.has(photo.src));
     let timers = [];
 
+    const wide = new Map();
+    for (const photo of photos) {
+      const probe = new Image();
+      probe.onload = () => wide.set(photo.src, probe.naturalWidth > probe.naturalHeight * .8);
+      probe.src = photo.src;
+    }
+
     function show(page, photo) {
       const [front, back] = [...page.querySelectorAll('.escena-foto')].sort((a, b) => b.classList.contains('visible') - a.classList.contains('visible'));
-      back.className = 'escena-foto ' + photo.style.join(' ');
+      back.className = 'escena-foto ' + photo.style.join(' ') + (wide.get(photo.src) ? ' apaisada' : '');
       back.src = photo.src;
       back.classList.add('visible');
       front.classList.remove('visible');
@@ -973,13 +980,13 @@ function writeByHand(element, text, start = 0, speed = 1) {
         book.classList.add('terminado');
         return;
       }
-      // De una en una, con este orden de páginas: dos en un lado, una en el otro, una en el otro
-      // y dos en el otro (izq, izq, dcha, izq, dcha, dcha) y vuelta a empezar.
-      const pattern = [0, 0, 1, 0, 1, 1];
+      // De una en una, a ritmo constante, en una página al azar cada vez.
+      const beat = 650;
       let at = 400;
-      queue.forEach((photo, index) => {
-        timers.push(setTimeout(() => show(pages[pattern[index % pattern.length]], photo), at));
-        at += 560 + Math.random() * 220;
+      queue.forEach(photo => {
+        const side = Math.random() < .5 ? 0 : 1;
+        timers.push(setTimeout(() => show(pages[side], photo), at));
+        at += beat;
       });
       timers.push(setTimeout(() => book.classList.add('terminado'), at + 500));
     }
