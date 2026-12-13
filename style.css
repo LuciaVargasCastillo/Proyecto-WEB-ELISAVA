@@ -3507,3 +3507,50 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .libreta-hoja { transition: none; }
 }
+
+/* ===== Historias: libreta limpia y más pequeña en el centro; las fotos aparecen enteras, al azar a cada lado ===== */
+.album-cuerpo--libreta2 {
+  width: min(72vw, calc(68vh * 842 / 539));
+  width: min(72vw, calc(68svh * 842 / 539));
+  height: auto;
+  aspect-ratio: auto;
+  display: block;
+}
+
+.libreta2 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 842 / 539;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #00000026, 0 18px 44px #00000030;
+  animation: escena-entra .7s cubic-bezier(.2, .75, .2, 1);
+}
+
+.libreta2-fondo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.libreta2-pagina {
+  position: absolute;
+  top: 5.2%;
+  height: 89.6%;
+}
+
+.libreta2-pagina--izq {
+  left: 3%;
+  width: 39.6%;
+}
+
+.libreta2-pagina--dcha {
+  left: 58.2%;
+  width: 39.2%;
+}
+
+/* La foto se muestra entera, sin recortar. */
+.libreta2-pagina .escena-foto {
+  object-fit: contain;
+  transition: opacity .25s ease;
+}

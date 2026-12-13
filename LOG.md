@@ -433,3 +433,8 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 
 - **Plantilla.** Fotografía de una libreta de anillas abierta, sin el fondo y con las páginas en blanco (`fotos/plantilla-libreta.png`); las anillas se recortaron aparte para que queden por encima de las hojas (`fotos/plantilla-libreta-anillas.png`).
 - **Animación.** El efecto del vídeo de referencia de los calendarios, en horizontal y más lento: la hoja de la derecha gira sobre las anillas en 1,5 s, una cada 2,3 s, y aparece una foto nueva a cada lado. Cada foto sale una sola vez. Clic a la derecha o › avanza; a la izquierda o ‹ retrocede.
+
+### Historias · Libreta limpia en el centro
+
+- **Plantilla.** Vista más cercana y limpia de la libreta (`fotos/plantilla-libreta-2.jpg`), con las páginas en blanco, más pequeña y centrada con una sombra suave.
+- **Animación.** Como en el vídeo de referencia: las fotos aparecen una a una, cada 1,1 s, al azar en la página izquierda o derecha, sustituyendo a la anterior. Se muestran enteras, sin recortar.

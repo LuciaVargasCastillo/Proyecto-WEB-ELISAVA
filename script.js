@@ -922,81 +922,52 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias: libreta de anillas; las hojas giran despacio sobre las anillas y en cada lado
-// aparece una foto nueva. Al hacer clic o usar las flechas se pasan a mano.
+// Historias: libreta limpia en el centro; las fotos aparecen enteras, una a una,
+// al azar en la página izquierda o en la derecha, sustituyendo a la anterior.
 {
   const panel = document.querySelector('#ventana-historias');
-  const book = panel?.querySelector('.libreta');
+  const book = panel?.querySelector('.libreta2');
   if (book) {
-    const leaves = [...book.querySelectorAll('.libreta-hoja')];
     const controls = panel.querySelector('.album-controles');
-    const prev = panel.querySelector('.album-anterior');
-    const next = panel.querySelector('.album-siguiente');
-    const step = 2300;
-    let timer;
-    let auto = false;
+    const pages = [...book.querySelectorAll('.libreta2-pagina')];
+    const photos = book.dataset.fotos.split('|').map(item => {
+      const [src, style] = item.split('::');
+      return { src, style: (style || '').split(' ').filter(Boolean) };
+    });
+    const step = 1100;
+    let timers = [];
 
-    const turned = () => leaves.filter(leaf => leaf.classList.contains('pasada')).length;
-
-    function setLeaf(leaf, flipped, order) {
-      leaf.classList.add('girando');
-      leaf.classList.toggle('pasada', flipped);
-      leaf.style.zIndex = flipped ? 100 + order : 400 - order;
-      setTimeout(() => leaf.classList.remove('girando'), 1500);
-    }
-
-    function updateArrows() {
-      prev.disabled = turned() === 0;
-      next.disabled = turned() === leaves.length;
-    }
-
-    function go(direction) {
-      const count = turned();
-      if (direction > 0 && count < leaves.length) setLeaf(leaves[count], true, count);
-      if (direction < 0 && count > 0) setLeaf(leaves[count - 1], false, count - 1);
-      updateArrows();
-    }
-
-    function stop() {
-      auto = false;
-      clearTimeout(timer);
-    }
-
-    function tick() {
-      if (!auto) return;
-      if (turned() >= leaves.length - 1) return stop();
-      go(1);
-      timer = setTimeout(tick, step);
+    function show(page, photo) {
+      const [front, back] = [...page.querySelectorAll('.escena-foto')].sort((a, b) => b.classList.contains('visible') - a.classList.contains('visible'));
+      back.className = 'escena-foto ' + photo.style.join(' ');
+      back.src = photo.src;
+      back.classList.add('visible');
+      front.classList.remove('visible');
     }
 
     function reset() {
-      stop();
-      leaves.forEach((leaf, index) => {
-        leaf.classList.remove('pasada', 'girando');
-        leaf.style.zIndex = 400 - index;
-      });
-      updateArrows();
+      timers.forEach(clearTimeout);
+      timers = [];
+      for (const image of book.querySelectorAll('.escena-foto')) {
+        image.className = 'escena-foto';
+        image.removeAttribute('src');
+      }
+      if (controls) controls.hidden = true;
     }
 
     function play() {
       reset();
-      controls.hidden = false;
-      if (reducedMotion.matches) return;
-      auto = true;
-      timer = setTimeout(tick, 1400);
+      const order = [...photos].sort(() => Math.random() - .5);
+      show(pages[0], order[0]);
+      show(pages[1], order[1]);
+      let last = -1;
+      order.slice(2).forEach((photo, index) => {
+        let side = Math.random() < .5 ? 0 : 1;
+        if (side === last && Math.random() < .5) side = 1 - side;
+        last = side;
+        timers.push(setTimeout(() => show(pages[side], photo), reducedMotion.matches ? 0 : 1200 + index * step));
+      });
     }
-
-    book.addEventListener('click', event => {
-      stop();
-      const box = book.getBoundingClientRect();
-      go(event.clientX >= box.left + box.width / 2 ? 1 : -1);
-    });
-    prev.addEventListener('click', () => { stop(); go(-1); });
-    next.addEventListener('click', () => { stop(); go(1); });
-    panel.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight') { event.preventDefault(); stop(); go(1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); stop(); go(-1); }
-    });
 
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
       opener.addEventListener('click', () => requestAnimationFrame(play));
