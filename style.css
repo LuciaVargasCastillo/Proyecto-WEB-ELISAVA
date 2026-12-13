@@ -4796,3 +4796,7 @@ span.carta-flores-flor:hover {
   width: auto;
   margin: 0 auto;
 }
+
+.ovalo-marco { z-index: 1; }
+.ovalo-perlas { z-index: 2; }
+.ovalo-cerrar { z-index: 3; }

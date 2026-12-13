@@ -1214,13 +1214,20 @@ function writeByHand(element, text, start = 0, speed = 1) {
   const photo = panel?.querySelector('.ovalo-foto');
   const book = panel?.querySelector('.libreta2');
   if (photo && book) {
-    const sources = book.dataset.fotos.split('|').map(item => item.split('::')[0]);
-    sources.forEach(src => { const preload = new Image(); preload.src = src; });
+    const all = book.dataset.fotos.split('|').map(item => item.split('::')[0]);
+    // Solo se muestran fotos ya descodificadas, para que nunca se vea el hueco vacío.
+    const sources = [];
+    all.forEach(src => {
+      const preload = new Image();
+      preload.src = src;
+      preload.decode().then(() => sources.push(src)).catch(() => {});
+    });
     let timer = 0;
     let queue = [];
     let last = '';
 
     const next = () => {
+      if (!sources.length) return;
       if (!queue.length) queue = [...sources].sort(() => Math.random() - .5);
       let src = queue.shift();
       if (src === last && queue.length) { queue.push(src); src = queue.shift(); }
