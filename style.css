@@ -5349,3 +5349,10 @@ span.carta-flores-flor:hover {
   transform: scale(1.18);
   transform-origin: 50% 50%;
 }
+
+/* Con una flor de datos abierta, el jardín de detrás se ve borroso. */
+#postal-flor-rosa-c:has(.flor-lienzo:not([hidden]))::backdrop {
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  background: rgb(250 245 228 / .25);
+}
