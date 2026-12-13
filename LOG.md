@@ -529,3 +529,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Historias.** La flecha voltea el libro en vez de pasar página; los sellos se turnan arriba y abajo a un ritmo constante.
 - **Flores de Ana ordenadas.** Primero el girasol solo, después los dos girasoles y por último el nuevo de tres girasoles.
 - **Carta de Ana.** Añadido el texto de la carta («Hola, Anix…»).
+- **Sobres.** Vuelve el texto a la carta del sobre (sin la flor). La nota dice ahora «Solo para ti, X, con mucho amor.» en las cuatro postales.
