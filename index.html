@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=89">
+  <link rel="stylesheet" href="style.css?v=90">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -107,12 +107,20 @@
       </article>
       <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para mamá" hidden>
         <div class="carta-flores-fila">
-          <button type="button" class="carta-flores-flor" data-lienzo="fotos/flor-mama-puntos.png" aria-label="Ver la primera flor animada"><img src="fotos/flores-mama-1.jpg" alt="Una flor rosa de tallo largo" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-lienzo="fotos/flores-mama-2.jpg?v=2" aria-label="Ver la segunda flor animada"><img src="fotos/flores-mama-2.jpg?v=2" alt="Un lirio rosa abierto con capullos" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-lienzo="fotos/flores-mama-3.jpg" aria-label="Ver la tercera flor animada"><img src="fotos/flores-mama-3.jpg" alt="Una vara de lirios rosas con capullos" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-antes-puntos.json" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-mama-1.jpg" alt="Una flor rosa de tallo largo" decoding="async"></button>
+          <span class="carta-flores-flor"><img src="fotos/flores-mama-2.jpg?v=2" alt="Un lirio rosa abierto con capullos" decoding="async"></span>
+          <span class="carta-flores-flor"><img src="fotos/flores-mama-3.jpg" alt="Una vara de lirios rosas con capullos" decoding="async"></span>
         </div>
         <div class="flor-lienzo" hidden>
-          <canvas aria-label="Flor dibujada con letras que se mueven"></canvas>
+          <canvas aria-label="Flor de puntos rojos y negros que se va formando"></canvas>
+          <div class="flor-lienzo-cabecera">
+            <p class="flor-lienzo-titulo">ANTES</p>
+            <p class="flor-lienzo-subtitulo">Flor de datos antes del Kleine-Levin.</p>
+          </div>
+          <dl class="flor-lienzo-leyenda">
+            <div><dt><span class="flor-punto flor-punto--rojo"></span>Rojo</dt><dd>parte de la flor pintada según la cantidad de mensajes que me enviaba mi madre antes del Kleine-Levin.</dd></div>
+            <div><dt><span class="flor-punto flor-punto--negro"></span>Negro</dt><dd>parte pintada según los mensajes que le enviaba yo.</dd></div>
+          </dl>
           <button type="button" class="cerrar-x flor-lienzo-cerrar" aria-label="Volver a las tres flores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
         </div>
         <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
@@ -243,6 +251,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=89"></script>
+  <script src="script.js?v=90"></script>
 </body>
 </html>
