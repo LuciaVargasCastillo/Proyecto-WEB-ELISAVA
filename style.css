@@ -1628,7 +1628,7 @@ body {
   outline-color: #3d4128;
 }
 
-/* Postal rosa · opción C: sobre de hojas de ginkgo sobre el jardín desenfocado. */
+/* Postal rosa · opción C: sobre de mamá y carta con su foto, sobre el jardín desenfocado. */
 .postal-sobre::backdrop {
   background: rgb(240 230 226 / .25);
   -webkit-backdrop-filter: blur(10px) saturate(.9);
@@ -1637,81 +1637,156 @@ body {
 
 .sobre-caja {
   position: relative;
-  height: min(82vh, calc(88vw * 610 / 460));
-  height: min(82svh, calc(88vw * 610 / 460));
-  aspect-ratio: 460 / 610;
+  height: min(86vh, calc(90vw * 770 / 613));
+  height: min(86svh, calc(90vw * 770 / 613));
+  aspect-ratio: 613 / 770;
 }
 
-.sobre-capa {
+.sobre-foto {
   position: absolute;
   inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 16px 26px #1d261d30);
+  transition: transform .5s ease;
+}
+
+.sobre-foto img {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+}
+
+.sobre-foto:hover,
+.sobre-foto:focus-visible {
+  animation: balanceo 2.4s ease-in-out infinite;
+}
+
+.sobre-foto:focus-visible {
+  outline: 2px solid #8a7f70;
+  outline-offset: 6px;
+}
+
+@keyframes balanceo {
+  0%, 100% { transform: scale(1.04) rotate(0deg); }
+  25% { transform: scale(1.04) rotate(-2deg); }
+  75% { transform: scale(1.04) rotate(2deg); }
+}
+
+/* Carta con el texto a mano y la foto en un marco de encaje. */
+.carta {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 736 / 1024;
+  transform: translateX(-50%);
+  overflow: hidden;
+  container-type: inline-size;
+  background: #f4f2ed;
+  box-shadow: 0 20px 50px #1d261d40;
+  color: #1f1d1a;
+}
+
+.carta[hidden] {
+  display: none;
+}
+
+.carta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .34 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 
-.sobre-trasera {
-  fill: #f1ede6;
-}
-
-.ginkgo {
-  filter: url(#relieve-hoja);
-}
-
-.ginkgo-hoja {
-  fill: url(#nacar);
-  stroke: #e2dcd2;
-  stroke-width: 1;
-}
-
-.ginkgo-venas {
-  fill: none;
-  stroke: #d8d1c6;
-  stroke-width: .7;
-  opacity: .45;
-}
-
-/* La carta con la foto asoma entre las hojas y sube un poco al pasar el ratón. */
-.sobre-carta {
+.carta-texto {
   position: absolute;
-  left: 17%;
-  top: 33%;
-  width: 66%;
-  height: 44%;
-  z-index: 1;
-  padding: 2.2%;
-  border: 0;
-  background: #fdfcf9;
-  box-shadow: 0 4px 12px #1d261d24;
-  cursor: pointer;
-  transform: translateY(0) rotate(-1deg);
-  transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
+  top: 6%;
+  left: 5%;
+  width: 70%;
 }
 
-.sobre-carta img {
+.carta-texto p {
+  margin: 0 0 3.4cqw;
+  font: 400 3.15cqw/1.65 "Beth Ellen", cursive;
+}
+
+.carta .carta-flor {
+  left: auto;
+  right: 1%;
+  top: 18%;
+  width: 26%;
+  height: 32%;
+}
+
+.carta-marco {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 51%;
+  bottom: 2.5%;
+  box-sizing: border-box;
+  padding: 6.5cqw 7cqw;
+  background:
+    radial-gradient(circle, #e7e2d6 26%, transparent 30%) 0 0 / 1.7cqw 1.7cqw,
+    #fbf9f3;
+  box-shadow: inset 0 0 0 2.2cqw #fbf9f3, inset 0 0 0 2.5cqw #d5d9c6, inset 0 0 0 4.4cqw transparent, 0 .6cqw 1.6cqw #1d261d26;
+}
+
+.carta-marco::before {
+  content: "";
+  position: absolute;
+  inset: -1.2cqw;
+  z-index: -1;
+  background: radial-gradient(circle, #fbf9f3 64%, transparent 68%) 0 0 / 2.4cqw 2.4cqw;
+}
+
+.carta-marco img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 40% 24%;
+  object-position: 45% 30%;
+  outline: .5cqw solid #c9cfb3;
+  outline-offset: .6cqw;
 }
 
-.sobre-carta:hover,
-.sobre-carta:focus-visible {
-  transform: translateY(-14%) rotate(1.5deg);
-  box-shadow: 0 14px 28px #1d261d33;
+.carta-lazo {
+  position: absolute;
+  left: 17%;
+  top: 46%;
+  width: 46%;
+  overflow: visible;
+  filter: drop-shadow(0 .5cqw .6cqw #1d261d40);
 }
 
-.sobre-carta:focus-visible {
-  outline: 2px solid #8a7f70;
-  outline-offset: 4px;
+.carta-lazo-cinta path {
+  fill: none;
+  stroke: #9aa24c;
+  stroke-width: 6;
+  stroke-linecap: round;
 }
 
-.sobre-frente {
+.carta-volver {
+  position: absolute;
+  right: 4%;
+  top: 2%;
   z-index: 2;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: #1f1d1a;
+  font: italic 400 2.6cqw/1.2 "Instrument Serif", Georgia, serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sobre-carta { transition: none; }
+  .sobre-foto:hover,
+  .sobre-foto:focus-visible { animation: none; transform: scale(1.03); }
 }

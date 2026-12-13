@@ -993,3 +993,44 @@ function writeByHand(element, text, start = 0, speed = 1) {
     });
   }
 }
+
+// Postal rosa · opción C: el sobre se abre en la carta para mamá.
+{
+  const postcard = document.querySelector('#postal-flor-rosa-c');
+  if (postcard) {
+    const envelope = postcard.querySelector('.sobre-foto');
+    const letter = postcard.querySelector('.carta');
+    const paragraphs = [...letter.querySelectorAll('.carta-texto p')];
+    const texts = paragraphs.map(p => p.textContent);
+    const back = letter.querySelector('.carta-volver');
+
+    envelope.addEventListener('click', () => {
+      const show = () => {
+        envelope.hidden = true;
+        letter.hidden = false;
+        let delay = .5;
+        paragraphs.forEach((p, index) => {
+          if (reducedMotion.matches) p.textContent = texts[index];
+          else delay = writeByHand(p, texts[index], delay, 4.5) + .25;
+        });
+        if (!reducedMotion.matches) {
+          letter.animate([{ transform: 'translateX(-50%) scale(.6)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+        }
+        back.focus({ preventScroll: true });
+      };
+      if (reducedMotion.matches) return show();
+      envelope.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.25)', opacity: 0 }], { duration: 420, easing: 'ease-in' }).onfinish = show;
+    });
+
+    const reset = () => {
+      letter.hidden = true;
+      envelope.hidden = false;
+      paragraphs.forEach((p, index) => { p.textContent = texts[index]; });
+    };
+    back.addEventListener('click', () => {
+      reset();
+      envelope.focus({ preventScroll: true });
+    });
+    postcard.addEventListener('close', reset);
+  }
+}

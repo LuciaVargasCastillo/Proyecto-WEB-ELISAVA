@@ -325,3 +325,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 
 - **Cambio.** Retiré «Sobre el proyecto» y su ventana. Arriba a la derecha hay ahora dos enlaces iguales, pequeños, en cursiva y subrayados: «Historias» y «Kleine-Levin». Cada uno abre directamente su página sobre el jardín.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+### Postal de mamá · Sobre y carta
+
+- **Sobre.** La opción C usa ahora el sobre de hojas blancas que montó la autora con la foto de su madre, recortado sin fondo (`fotos/sobre-mama.png`). Al pasar el ratón se balancea con un pequeño zoom.
+- **Carta.** Al hacer clic, el sobre se abre en una carta de papel crema, inspirada en una referencia de diario, con el texto para mamá escrito a mano en Beth Ellen, la foto de la madre (`fotos/historias/madre-4.jpg`) en un marco de encaje con un lazo verde y, en lugar del trébol de la referencia, la flor rosa pixelada del jardín. «Volver al sobre», Esc o un clic fuera.
+- **Texto.** Versión cercana redactada con la autora el 12/12/2026.
+- **Archivos.** `index.html`, `style.css`, `script.js`, `fotos/sobre-mama.png` y `fotos/historias/madre-4.jpg`.
