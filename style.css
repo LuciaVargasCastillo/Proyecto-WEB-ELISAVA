@@ -4135,3 +4135,12 @@ body {
   top: 1.4%;
   right: 1.6%;
 }
+
+.carta-doblada-titulo {
+  left: 52%;
+  top: 23%;
+  -webkit-text-stroke: .24cqw #8f84c4;
+  font-size: 30cqw;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
