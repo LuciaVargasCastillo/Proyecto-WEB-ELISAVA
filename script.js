@@ -1011,7 +1011,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
         let delay = .5;
         paragraphs.forEach((p, index) => {
           if (reducedMotion.matches) p.textContent = texts[index];
-          else delay = writeByHand(p, texts[index], delay, 4.5) + .25;
+          else delay = writeByHand(p, texts[index], delay, 7) + .2;
         });
         if (!reducedMotion.matches) {
           letter.animate([{ transform: 'translateX(-50%) scale(.6)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2, .75, .2, 1)' });

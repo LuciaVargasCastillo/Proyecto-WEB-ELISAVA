@@ -1705,14 +1705,14 @@ body {
 
 .carta-texto {
   position: absolute;
-  top: 6%;
+  top: 5%;
   left: 5%;
-  width: 70%;
+  width: 68%;
 }
 
 .carta-texto p {
-  margin: 0 0 3.4cqw;
-  font: 400 3.15cqw/1.65 "Beth Ellen", cursive;
+  margin: 0 0 2.4cqw;
+  font: 400 2.75cqw/1.55 "Beth Ellen", cursive;
 }
 
 .carta .carta-flor {
@@ -1727,7 +1727,7 @@ body {
   position: absolute;
   left: 3%;
   right: 3%;
-  top: 51%;
+  top: 53%;
   bottom: 2.5%;
   box-sizing: border-box;
   padding: 6.5cqw 7cqw;
@@ -1758,7 +1758,7 @@ body {
 .carta-lazo {
   position: absolute;
   left: 17%;
-  top: 46%;
+  top: 48.5%;
   width: 46%;
   overflow: visible;
   filter: drop-shadow(0 .5cqw .6cqw #1d261d40);
