@@ -1065,6 +1065,24 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       'te he echado de menos', '¿salimos a comer?', 'te quiero mucho'];
     const afterMe = ['por fin ya estoy mejor', 'mamá, cuánto echaba de menos estar bien', 'ya estoy aquí', 'te quiero, mamá',
       'tengo ganas de hacer planes'];
+    // Palabras de cada persona (además de mamá). «otro» = sus mensajes; «yo» = los míos.
+    const people = {
+      'postal-flor-azul-c': {
+        antes: {
+          otro: ['¿cómo has dormido?', 'bien', 'te quiero mucho', 'hoy nos vemos', '¿cómo va el trabajo?', 'buenos días', 'un beso', '¿qué haces?'],
+          yo: ['bien', '¿cómo has dormido?', 'te quiero mucho', 'hoy nos vemos', '¿cómo va el trabajo?', 'buenos días', 'ya he salido']
+        },
+        durante: {
+          otro: ['¿cómo estás?', 'estoy aquí', 'te quiero', 'ya queda menos', 'descansa', 'te echo de menos', '¿necesitas algo?', 'pienso en ti'],
+          yo: ['te quiero', 'se me hace eterno', 'no me veo bien', 'estoy odiando esto', 'te echo de menos']
+        },
+        despues: {
+          otro: ['te amo', 'qué bien que ya estás a tope', 'hoy nos vemos', 'te he echado de menos'],
+          yo: ['te amo', 'por fin estoy bien', 'hoy nos vemos', 'qué ganas de verte']
+        }
+      }
+    };
+    const own = people[sheet.closest('dialog')?.id];
     let mode = 'antes';
     let axis = 0;
     let bounds = null;
@@ -1279,8 +1297,8 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       const size = Math.round(Math.max(11, canvas.clientWidth / 48) * (.85 + Math.random() * .4));
       // Las palabras salen a los lados de la flor (no encima), a la altura del ratón.
       const pick = list => list[Math.floor(Math.random() * list.length)];
-      const mom = near.color === colors[1];
-      const text = mode === 'durante' ? (mom ? pick(duringMom) : pick(duringMe))
+      const mom = palette ? near.color === palette[0] : near.color === colors[1];
+      const text = own ? pick(own[mode][mom ? 'otro' : 'yo']) : mode === 'durante' ? (mom ? pick(duringMom) : pick(duringMe))
         : mode === 'despues' ? (mom ? pick(afterMom) : pick(afterMe))
         : (Math.random() < .55 ? pick(love) : pick(phrases));
       let minX = Infinity, maxX = -Infinity;

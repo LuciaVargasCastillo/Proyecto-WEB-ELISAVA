@@ -534,3 +534,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flores de datos de Ana.** Las tres flores de Ana (antes, durante, después) se abren con la foto que se transforma en puntos amarillos (mensajes de Ana) y verdes (mensajes míos), con su leyenda y fechas.
 - **Flores de datos de Gonzalo.** Sus tres flores (antes, durante, después) se transforman en puntos azules (mensajes de Gonzalo) y verdes (míos), con leyenda y fechas.
 - **Rosas de papá, segundo arreglo.** Ahora solo se quita el fondo blanco puro, así los pétalos más claros quedan enteros.
+- **Palabras en las flores de Gonzalo.** Al pasar el ratón salen frases de cada momento: del día a día antes, «se me hace eterno», «te echo de menos»… durante, y «te amo», «por fin estoy bien»… después. Azul = Gonzalo, verde = yo.
