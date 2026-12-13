@@ -692,11 +692,17 @@ body {
   display: none;
 }
 
-.sobre-abrir {
+/* Historias y Kleine-Levin, arriba a la derecha sobre el jardín. */
+.jardin-menu {
   position: absolute;
   top: clamp(10px, 2vh, 20px);
   right: clamp(16px, 4.3vw, 72px);
   z-index: 5;
+  display: flex;
+  gap: 18px;
+}
+
+.sobre-abrir {
   padding: 6px 2px;
   border: 0;
   background: none;

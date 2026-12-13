@@ -320,3 +320,8 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Archivos.** `index.html`, `style.css` y `script.js`.
 
 - **Cambio de sobre.** Retiré el sobre de encaje. La opción C es ahora un sobre blanco nacarado hecho de hojas de ginkgo en relieve, a partir de una nueva referencia. Dentro hay una carta con una nueva foto de mamá (`fotos/historias/madre-3.jpg`) que asoma entre las hojas y sube un poco al pasar el ratón.
+
+### Menú del jardín
+
+- **Cambio.** Retiré «Sobre el proyecto» y su ventana. Arriba a la derecha hay ahora dos enlaces iguales, pequeños, en cursiva y subrayados: «Historias» y «Kleine-Levin». Cada uno abre directamente su página sobre el jardín.
+- **Archivos.** `index.html`, `style.css` y `script.js`.

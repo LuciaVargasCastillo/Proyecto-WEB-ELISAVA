@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -27,18 +27,11 @@
       <p class="flor-nombre" aria-hidden="true" hidden></p>
     </div>
   </section>
-  <button type="button" class="sobre-abrir" aria-haspopup="dialog" aria-controls="sobre-proyecto">Sobre el proyecto</button>
+  <nav class="jardin-menu" aria-label="Explorar el proyecto">
+    <button type="button" class="sobre-abrir" data-abrir="historias" aria-haspopup="dialog" aria-controls="ventana-historias">Historias</button>
+    <button type="button" class="sobre-abrir" data-abrir="kleine-levin" aria-haspopup="dialog" aria-controls="ventana-kleine-levin">Kleine-Levin</button>
+  </nav>
   </div>
-  <dialog class="sobre" id="sobre-proyecto" aria-labelledby="sobre-titulo">
-    <button type="button" class="sobre-cerrar">Cerrar</button>
-    <div class="sobre-contenido">
-      <h1 id="sobre-titulo">Una Flor de Regalo</h1>
-      <nav class="portada-navegacion" aria-label="Explorar el proyecto">
-        <button type="button" class="portada-enlace portada-enlace--flores" data-abrir="historias">Historias</button>
-        <button type="button" class="portada-enlace portada-enlace--flores" data-abrir="kleine-levin">Kleine-Levin</button>
-      </nav>
-    </div>
-  </dialog>
   <!-- Opción A de la postal rosa (collage con flor pixelada). Se ve añadiendo ?opcion=a a la dirección. -->
   <dialog class="postal-flor" id="postal-flor-rosa-a" data-flor="rosa" data-opcion="a" aria-label="Postal de la flor rosa, para mamá">
     <div class="postal-flor-composicion" style="--rosa: #c35d8a">
@@ -259,6 +252,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
 </body>
 </html>

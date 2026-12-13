@@ -737,23 +737,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
   scene.addEventListener('pointerdown', explore);
 }
 
-// «Sobre el proyecto»: ventana sobre el jardín con Historias y Kleine-Levin.
 {
-  const about = document.querySelector('#sobre-proyecto');
-  const open = document.querySelector('.sobre-abrir');
-  open.addEventListener('click', () => {
-    if (typeof about.showModal === 'function') about.showModal();
-    else about.setAttribute('open', '');
-  });
-  about.querySelector('.sobre-cerrar').addEventListener('click', () => about.close());
-  about.addEventListener('click', event => {
-    if (event.target === about) {
-      const box = about.getBoundingClientRect();
-      const inside = event.clientX >= box.left && event.clientX <= box.right &&
-        event.clientY >= box.top && event.clientY <= box.bottom;
-      if (!inside) about.close();
-    }
-  });
   // Las flores sin postal diseñada todavía no abren nada.
   for (const [flower, link] of flowerLinks) {
     if (!document.querySelector(`.postal-flor[data-flor="${flower}"]`)) {
@@ -764,11 +748,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
 // Historias y Kleine-Levin se abren en ventanas encima del jardín.
 {
-  const about = document.querySelector('#sobre-proyecto');
   const openWindow = name => {
     const target = document.querySelector('#ventana-' + name);
     if (!target) return;
-    if (about.open) about.close();
+    for (const other of document.querySelectorAll('dialog[open]')) other.close();
     target.scrollTop = 0;
     if (typeof target.showModal === 'function') target.showModal();
     else target.setAttribute('open', '');
