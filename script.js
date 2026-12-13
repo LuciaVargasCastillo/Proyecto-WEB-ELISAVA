@@ -1072,7 +1072,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       // La flor arranca en el borde de abajo de la hoja y deja sitio arriba para el título.
       const top = height * .16;
       const scale = Math.min(width * .86 / data.w, (height - top) / data.h);
-      const left = (width - data.w * scale) / 2 - width * .04;
+      const left = (width - data.w * scale) / 2 + width * .03;
       const base = height - data.h * scale;
       return data.p.map(([x, y, red, size, dark]) => {
         // La flor crece de abajo arriba, como una ola con ruido; los rosas (mamá) van un poco
@@ -1190,10 +1190,24 @@ function writeByHand(element, text, start = 0, speed = 1) {
       if (!near) return;
       lastWord = { x: mouse.x, y: mouse.y, t: now };
       const size = Math.round(Math.max(11, canvas.clientWidth / 48) * (.85 + Math.random() * .4));
+      // Las palabras salen a los lados de la flor (no encima), a la altura del ratón.
+      const text = Math.random() < .55 ? love[Math.floor(Math.random() * love.length)] : phrases[Math.floor(Math.random() * phrases.length)];
+      let minX = Infinity, maxX = -Infinity;
+      for (const p of dots) {
+        if (Math.abs(p.ty - mouse.y) < 26) { minX = Math.min(minX, p.tx); maxX = Math.max(maxX, p.tx); }
+      }
+      if (!isFinite(minX)) { minX = near.tx; maxX = near.tx; }
+      ctx.font = `400 ${size}px "Bodoni Moda", Didot, serif`;
+      const half = ctx.measureText(text).width / 2;
+      const gap = 14 + Math.random() * 18;
+      const width = canvas.clientWidth;
+      let x = mouse.x < (minX + maxX) / 2 ? minX - gap - half : maxX + gap + half;
+      if (x - half < 8) x = maxX + gap + half;
+      if (x + half > width - 8) x = minX - gap - half;
       words.push({
-        text: Math.random() < .55 ? love[Math.floor(Math.random() * love.length)] : phrases[Math.floor(Math.random() * phrases.length)],
-        x: mouse.x + (Math.random() - .5) * 30,
-        y: mouse.y + (Math.random() - .5) * 18,
+        text,
+        x,
+        y: mouse.y + (Math.random() - .5) * 10,
         color: near.color,
         font: `${Math.random() < .5 ? 'italic ' : ''}400 ${size}px "Bodoni Moda", Didot, serif`,
         born: now,

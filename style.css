@@ -5107,3 +5107,49 @@ span.carta-flores-flor:hover {
 }
 
 .flor-punto--rojo { background: #d65084; }
+
+/* Leyenda a 24 px, con los puntos de color enteros. */
+.flor-lienzo-leyenda {
+  right: 4%;
+  bottom: 3.5%;
+  width: 47%;
+  gap: .55em;
+  font-size: 24px;
+  line-height: 1.22;
+}
+
+.flor-lienzo-leyenda dt {
+  align-items: center;
+  width: auto;
+  font-size: .8em;
+}
+
+.flor-punto {
+  display: inline-block;
+  flex: none;
+  width: .7em;
+  height: .7em;
+  translate: none;
+}
+
+/* Foto original del lirio, abajo a la izquierda, sobre verde claro (como el póster de referencia). */
+.flor-lienzo-foto {
+  position: absolute;
+  left: 5%;
+  bottom: 3.5%;
+  width: 27%;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  background: #dfe6cc;
+  pointer-events: none;
+}
+
+.flor-lienzo-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  mix-blend-mode: multiply;
+}
