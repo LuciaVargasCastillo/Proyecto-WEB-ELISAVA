@@ -479,3 +479,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Tres flores más grandes.** En la hoja de flores nacen en el borde de abajo y ocupan el 72 % de la altura.
 - **Kleine-Levin del tamaño del álbum.** La ventana de Kleine-Levin tiene el mismo ancho y proporción que la libreta de Historias. Las tres flores de la hoja, más grandes.
 - **Cruz de la carta.** La cruz de la hoja abierta vuelve al sobre (antes, como la hoja es más grande que el sobre, el clic cerraba toda la postal).
+- **Prueba: tira de fotomatón.** Las tres flores, en una tira oscura vertical en el centro de la hoja, con el lema escalonado «Tres flores / para ti, / mamá» debajo.

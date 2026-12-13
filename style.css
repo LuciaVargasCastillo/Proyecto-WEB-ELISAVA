@@ -4608,3 +4608,66 @@ span.carta-flores-flor:hover {
   font-size: clamp(10.5px, 1.1cqw, 15px);
   line-height: 1.38;
 }
+
+/* Prueba: las tres flores como una tira de fotomatón en el centro de la hoja, con un lema
+   escalonado debajo (como la postal de referencia). */
+.carta-flores-fila {
+  inset: auto;
+  left: 50%;
+  top: 13%;
+  width: 23%;
+  height: auto;
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  gap: .9cqw;
+  padding: 1.1cqw;
+  background: #1f1b1c;
+  box-shadow: 0 .4cqw 1.2cqw #1d261d2e;
+  transform: translateX(-50%) rotate(.6deg);
+}
+
+.carta-flores-fila .carta-flores-flor {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  translate: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.4;
+  background: #fbf9f6;
+  overflow: hidden;
+}
+
+.carta-flores-fila .carta-flores-flor:nth-child(n) { left: auto; }
+
+.carta-flores-fila img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center 70%;
+  padding: 6% 6% 0;
+  box-sizing: border-box;
+}
+
+.carta-flores-fila .carta-flores-flor:hover,
+.carta-flores-fila .carta-flores-flor:focus-visible {
+  transform: none;
+  filter: brightness(1.04);
+}
+
+.carta-flores-lema {
+  position: absolute;
+  left: 30%;
+  top: 80%;
+  width: 46%;
+  margin: 0;
+  display: grid;
+  gap: .3em;
+  color: #2b2627;
+  font: 600 clamp(13px, 2.3cqw, 22px)/1 "Bodoni Moda", Didot, serif;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.carta-flores-lema span:nth-child(2) { margin-left: 38%; }
+.carta-flores-lema span:nth-child(3) { margin-left: 58%; margin-top: .9em; }
