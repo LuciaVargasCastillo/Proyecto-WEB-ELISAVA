@@ -1061,6 +1061,11 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
     const duringMom = ['ya llego', '¿cómo estás?', 'no te preocupes', 'poco a poco', 'te quiero', 'se está haciendo más largo',
       'estoy aquí', 'descansa', 'ya queda menos', 'te quiero mucho', 'tranquila', 'voy para allá', '¿has dormido?', 'un beso', 'aquí estoy'];
     const duringMe = ['ok', 'vale', 'lo siento'];
+    // Después: vuelve la conversación. Lo rosa es de mamá; lo verde, de Lucía.
+    const afterMom = ['Lucía, menos mal que has vuelto', 'ahora vamos a hacer planes', 'te quiero', 'qué alegría oírte',
+      'te he echado de menos', '¿salimos a comer?', 'te quiero mucho'];
+    const afterMe = ['por fin ya estoy mejor', 'mamá, cuánto echaba de menos estar bien', 'ya estoy aquí', 'te quiero, mamá',
+      'tengo ganas de hacer planes'];
     let mode = 'antes';
     let axis = 0;
     let bounds = null;
@@ -1241,7 +1246,7 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
         label('.flor-lienzo-subtitulo', button.dataset.subtitulo || '');
         label('.flor-lienzo-fecha', button.dataset.fecha || '');
         label('.flor-momento', button.dataset.momento || '');
-        mode = button.dataset.titulo === 'DURANTE' ? 'durante' : 'antes';
+        mode = { DURANTE: 'durante', 'DESPUÉS': 'despues' }[button.dataset.titulo] || 'antes';
         stage.querySelector('.flor-lienzo-fecha').hidden = !button.dataset.fecha;
         open(button.dataset.puntos, button.dataset.foto);
       });
@@ -1268,8 +1273,9 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
       const size = Math.round(Math.max(11, canvas.clientWidth / 48) * (.85 + Math.random() * .4));
       // Las palabras salen a los lados de la flor (no encima), a la altura del ratón.
       const pick = list => list[Math.floor(Math.random() * list.length)];
-      const text = mode === 'durante'
-        ? (near.color === colors[1] ? pick(duringMom) : pick(duringMe))
+      const mom = near.color === colors[1];
+      const text = mode === 'durante' ? (mom ? pick(duringMom) : pick(duringMe))
+        : mode === 'despues' ? (mom ? pick(afterMom) : pick(afterMe))
         : (Math.random() < .55 ? pick(love) : pick(phrases));
       let minX = Infinity, maxX = -Infinity;
       for (const p of dots) {
