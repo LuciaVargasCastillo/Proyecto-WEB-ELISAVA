@@ -1055,24 +1055,24 @@ function writeByHand(element, text, start = 0, speed = 1) {
     };
 
     function layout(data, width, height) {
-      // La flor ocupa el centro, dejando sitio arriba para el título y abajo para la leyenda.
-      const top = height * .17, bottom = height * .2;
-      const scale = Math.min(width * .8 / data.w, (height - top - bottom) / data.h);
-      const left = (width - data.w * scale) / 2;
-      const radius = Math.max(.7, scale * 1.9);
-      return data.p.map(([x, y, red, dark]) => {
+      // La flor arranca en el borde de abajo de la hoja y deja sitio arriba para el título.
+      const top = height * .16;
+      const scale = Math.min(width * .86 / data.w, (height - top) / data.h);
+      const left = (width - data.w * scale) / 2 - width * .04;
+      const base = height - data.h * scale;
+      return data.p.map(([x, y, red, size, dark]) => {
         const order = red ? Math.random() * 1500 : 1900 + Math.random() * 1500;
         const tx = left + x * scale;
-        const ty = top + y * scale;
+        const ty = base + y * scale;
         const angle = Math.random() * Math.PI * 2;
         const far = Math.max(width, height) * (.5 + Math.random() * .4);
         return {
           tx, ty,
           x: tx + Math.cos(angle) * far,
           y: ty + Math.sin(angle) * far,
-          r: radius * (.75 + dark / 18),
+          r: Math.max(.6, size * scale),
           color: colors[red],
-          alpha: .45 + dark / 16,
+          alpha: Math.min(1, .35 + dark * 1.1),
           delay: order,
           phase: Math.random() * Math.PI * 2,
           sway: Math.max(0, 1 - y / data.h)

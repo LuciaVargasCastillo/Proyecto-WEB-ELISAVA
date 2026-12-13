@@ -4433,3 +4433,16 @@ span.carta-flores-flor:hover {
 .flor-lienzo-cerrar {
   background: rgb(255 255 255 / .7);
 }
+
+/* La leyenda va abajo a la derecha para no tapar el tallo, que nace en el borde de la hoja. */
+.flor-lienzo-leyenda {
+  left: auto;
+  right: 5%;
+  bottom: 4%;
+  width: min(40%, 22em);
+}
+
+.flor-lienzo-leyenda div {
+  flex-direction: column;
+  gap: .15em;
+}
