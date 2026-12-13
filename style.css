@@ -2699,15 +2699,19 @@ body {
   z-index: 400;
   display: flex;
   justify-content: space-between;
-  transform: translateY(-50%);
+  transform: translateY(-50%) translateZ(60px);
   pointer-events: none;
 }
 
+.cal {
+  transform-style: preserve-3d;
+}
+
 .cal-anillas i {
-  width: 3.4cqw;
-  height: 8.5cqw;
+  width: 4cqw;
+  height: 10cqw;
   box-sizing: border-box;
-  border: .8cqw solid #c8c8c4;
+  border: 1cqw solid #b9b9b5;
   border-left-color: #efefec;
   border-right-color: #9b9b97;
   border-radius: 50%;
