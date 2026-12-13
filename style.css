@@ -2741,3 +2741,79 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cal-hoja { transition: none; }
 }
+
+/* ===== Un solo calendario con todas las fotos y toque vintage ===== */
+.album-cuerpo--uno {
+  width: auto;
+  height: min(82vh, 900px);
+  height: min(82svh, 900px);
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+}
+
+.album-cuerpo--uno .album-bandeja {
+  height: 100%;
+}
+
+.album-cuerpo--uno .cal {
+  width: auto;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Hoja con la historia escrita. */
+.cal-hoja--texto {
+  display: grid;
+  place-items: center;
+  padding: 7cqw 8cqw;
+  background: #f5f1e6;
+  color: #2a2724;
+  font: 400 clamp(12px, 3.6cqw, 22px)/1.5 "Lletra de Palo", cursive;
+  text-align: left;
+}
+
+.cal-hoja--texto > span {
+  backface-visibility: hidden;
+}
+
+.cal-hoja--texto::after {
+  background: #f1ede2;
+  padding: 0;
+}
+
+/* Toque vintage: blanco y negro, sepia, colores desvaídos, grano y destellos de luz. */
+.cal-hoja.bn img,
+.cal-hoja.bn::after { filter: grayscale(1) contrast(1.12) brightness(1.03); }
+.cal-hoja.sepia img,
+.cal-hoja.sepia::after { filter: sepia(.75) saturate(.8) contrast(.95) brightness(1.04); }
+.cal-hoja.desvaida img,
+.cal-hoja.desvaida::after { filter: saturate(.62) sepia(.22) contrast(.9) brightness(1.06); }
+.cal-hoja.calida img,
+.cal-hoja.calida::after { filter: sepia(.3) saturate(1.15) hue-rotate(-8deg) contrast(.96); }
+
+.cal-hoja:not(.cal-hoja--texto)::before {
+  content: "";
+  position: absolute;
+  inset: 2cqw;
+  z-index: 1;
+  border-radius: .6cqw;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27g%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.95%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23g)%27/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 55%, rgb(40 25 10 / .32));
+  mix-blend-mode: multiply;
+  opacity: .85;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.cal-hoja.destello:not(.cal-hoja--texto)::before {
+  background:
+    radial-gradient(60% 80% at 100% 10%, rgb(255 120 40 / .75), transparent 65%),
+    radial-gradient(30% 60% at 0% 90%, rgb(255 210 150 / .55), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27g%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.95%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23g)%27/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 55%, rgb(40 25 10 / .3));
+  mix-blend-mode: screen;
+  opacity: .9;
+}

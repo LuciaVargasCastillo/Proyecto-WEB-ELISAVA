@@ -389,3 +389,9 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Cambio.** La carpeta de piel se veía falsa. A partir de un vídeo de referencia de la autora, cada persona tiene ahora un calendario de sobremesa: dos tarjetas planas con borde blanco fino unidas por cuatro anillas metálicas. Las hojas giran hacia arriba sobre las anillas: abajo se ve la foto actual y arriba la que se acaba de pasar.
 - **Ritmo.** Más lento: una hoja cada 1,15 s y giro de 1,25 s. Al terminar queda quieta la foto de siempre.
 - **Hojear.** Clic en un calendario para verlo en grande; clic abajo o › para avanzar, clic arriba o ‹ para retroceder (también con el teclado). Después de la última foto aparece la historia. La cruz o Esc vuelven a los cuatro.
+
+### Historias · Un solo calendario vintage
+
+- **Cambio.** Todas las fotos van en un único calendario grande en el centro: mamá, Gonzalo, Ana y papá seguidos. Tras la foto de siempre de cada persona hay una hoja con su historia.
+- **Vintage.** Como en el vídeo de referencia: fotos en blanco y negro, sepia, desvaídas o cálidas, con grano, viñeteado y destellos de luz en algunas.
+- **Ritmo.** Las hojas pasan solas, una cada 1,7 s. En cuanto se hace clic o se usan las flechas, se detiene y se pasa a mano (clic abajo o › avanza, clic arriba o ‹ retrocede).
