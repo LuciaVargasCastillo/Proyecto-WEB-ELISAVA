@@ -4159,3 +4159,49 @@ body {
   font-size: 2.35cqw;
   line-height: 1.5;
 }
+
+/* Tira de fotomatón con las tres flores de mamá, en su color. */
+.cartas-fotomaton img,
+.cartas-fotomaton span:nth-child(2) img,
+.cartas-fotomaton span:nth-child(3) img {
+  filter: none;
+  transform: none;
+  object-position: center 35%;
+}
+
+.cartas-fotomaton span {
+  background: #fbf7f7;
+}
+
+/* Detrás de la carta: la misma hoja doblada, vista por el reverso, con las tres flores en fila. */
+.carta-flores {
+  background: none;
+}
+
+.carta-flores::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f0e8d6 url("fotos/carta-papel.jpg") center / 100% 100%;
+  transform: scaleX(-1);
+}
+
+.carta-flores-fila {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  transform: translateY(-50%);
+}
+
+.carta-flores-fila img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center 40%;
+  box-shadow: 0 .2cqw .5cqw #1d261d1f;
+}

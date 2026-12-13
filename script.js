@@ -880,43 +880,43 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Postal rosa · opción C: al pasar por la carta escrita, se abre la carta completa.
+// Postal rosa · opción C: la carta abre la hoja con el texto; la tira de fotomatón abre
+// el reverso de la hoja con las tres flores.
 {
   const postcard = document.querySelector('#postal-flor-rosa-c');
   if (postcard) {
     const closed = postcard.querySelector('.cartas');
     const letter = postcard.querySelector('.cartas-carta');
-    const opened = postcard.querySelector('.carta-abierta');
-    const back = opened.querySelector('.carta-abierta-volver');
-    let hoverTimer;
+    const strip = postcard.querySelector('.cartas-fotomaton');
+    const sheets = { carta: postcard.querySelector('.carta-doblada:not(.carta-flores)'), flores: postcard.querySelector('.carta-flores') };
 
-    const open = () => {
-      clearTimeout(hoverTimer);
-      if (!opened.hidden) return;
-      const show = () => {
-        closed.hidden = true;
-        opened.hidden = false;
-        if (!reducedMotion.matches) {
-          opened.animate([{ transform: 'scale(.55)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2, .75, .2, 1)' });
-        }
-        back.focus({ preventScroll: true });
-      };
-      if (reducedMotion.matches) return show();
-      closed.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in' }).onfinish = show;
+    const open = sheet => {
+      if (!closed.hidden) {
+        const show = () => {
+          closed.hidden = true;
+          sheet.hidden = false;
+          if (!reducedMotion.matches) {
+            sheet.animate([{ scale: '.55', opacity: 0 }, { scale: '1', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+          }
+          sheet.querySelector('.carta-abierta-volver').focus({ preventScroll: true });
+        };
+        if (reducedMotion.matches) return show();
+        closed.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in' }).onfinish = show;
+      }
     };
     const reset = () => {
-      clearTimeout(hoverTimer);
-      opened.hidden = true;
+      Object.values(sheets).forEach(sheet => { if (sheet) sheet.hidden = true; });
       closed.hidden = false;
     };
 
-    // Al pasar el ratón la carta y las flores solo se levantan; se abren al hacer clic.
-    letter.addEventListener('click', open);
-    postcard.querySelector('.cartas-fotomaton').addEventListener('click', open);
-    back.addEventListener('click', () => {
-      reset();
-      letter.focus({ preventScroll: true });
-    });
+    letter.addEventListener('click', () => open(sheets.carta));
+    strip.addEventListener('click', () => open(sheets.flores));
+    for (const [name, sheet] of Object.entries(sheets)) {
+      sheet?.querySelector('.carta-abierta-volver').addEventListener('click', () => {
+        reset();
+        (name === 'flores' ? strip : letter).focus({ preventScroll: true });
+      });
+    }
     postcard.querySelector('.sobre-cerrar')?.addEventListener('click', () => postcard.close());
     postcard.addEventListener('close', reset);
   }
