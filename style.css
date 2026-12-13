@@ -5153,3 +5153,19 @@ span.carta-flores-flor:hover {
   object-position: center 30%;
   mix-blend-mode: multiply;
 }
+
+/* Columna derecha: leyenda arriba y foto del lirio abajo. */
+.flor-lienzo-leyenda {
+  left: 62%;
+  right: 4%;
+  top: 22%;
+  bottom: auto;
+  width: auto;
+}
+
+.flor-lienzo-foto {
+  left: auto;
+  right: 4%;
+  bottom: 3.5%;
+  width: 34%;
+}
