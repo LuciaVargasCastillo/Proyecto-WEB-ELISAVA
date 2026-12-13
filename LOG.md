@@ -451,3 +451,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Historia abierta sin transparencias.** Al leer una historia, las otras fotos ya no se vuelven translúcidas.
 - **Historia sin cruz.** Se quita la cruz de la historia abierta; se cierra haciendo clic en la foto o fuera de ella.
 - **Historia abierta por encima.** La foto abierta queda siempre delante de las fotos de la otra página.
+- **Sobre más limpio.** Sin bordes negros del recorte y en el color del papel del álbum (#f1ecd9).
+- **Foto de mamá.** Sin marco plateado; la foto está editada con un efecto suave de película (halo en las luces, negros levantados, tonos verdes y crema, grano), como la referencia.
