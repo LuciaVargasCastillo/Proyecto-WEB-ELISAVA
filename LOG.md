@@ -462,3 +462,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flores de mamá.** La tira de fotomatón del sobre lleva las tres flores rosas (fotos/flores-mama-1..3.jpg). Al hacer clic en ella se abre el reverso de la hoja doblada con las tres flores en fila, en tres rectángulos.
 - **Carta de mamá a 24 px.** El texto pasa a 24 px; la hoja crece hasta casi toda la pantalla, el texto ocupa lo que necesita arriba y la foto llena el resto.
 - **Flor del medio cambiada.** Nueva imagen de lirio rosa en flores-mama-2.jpg.
+- **Flores sin recortar.** Las flores de la tira y de la hoja se ven enteras.

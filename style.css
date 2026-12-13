@@ -4238,3 +4238,17 @@ body {
   min-height: 0;
   height: auto;
 }
+
+/* Las flores se ven enteras, sin recortar (el fondo blanco de la foto rellena el hueco). */
+.cartas-fotomaton img,
+.cartas-fotomaton span:nth-child(2) img,
+.cartas-fotomaton span:nth-child(3) img,
+.carta-flores-fila img {
+  object-fit: contain;
+  object-position: center;
+  background: #fcfafa;
+}
+
+.cartas-fotomaton span {
+  background: #fcfafa;
+}
