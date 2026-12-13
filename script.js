@@ -1106,7 +1106,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
             x: Math.random() * width,
             y: Math.random() * height,
             amount,
-            color: sat > .22 ? light : ink,
+            color: (r - (g + b) / 2) / (255 - min + 1) > .28 ? light : ink,
             alpha: Math.min(1, .35 + amount * .9),
             delay: Math.random() * 700 + (1 - y / h) * 500,
             phase: Math.random() * Math.PI * 2,
