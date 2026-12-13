@@ -3355,7 +3355,7 @@ body {
   height: 100vh;
   height: 100svh;
   width: auto;
-  aspect-ratio: 625 / 823;
+  aspect-ratio: 605 / 823;
   transform: translateX(-50%);
   display: block;
 }
@@ -3363,7 +3363,7 @@ body {
 .caja {
   position: relative;
   height: 100%;
-  aspect-ratio: 625 / 823;
+  aspect-ratio: 605 / 823;
   box-shadow: 0 0 40px #0000001f;
   animation: escena-entra .7s cubic-bezier(.2, .75, .2, 1);
 }
@@ -3376,9 +3376,9 @@ body {
 
 .caja-pagina {
   position: absolute;
-  left: 9.3%;
+  left: 9.1%;
   top: 51%;
-  width: 83.5%;
+  width: 86.3%;
   height: 42%;
   overflow: hidden;
   background: #e9e8e4;
