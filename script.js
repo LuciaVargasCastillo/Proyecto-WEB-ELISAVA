@@ -1071,9 +1071,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
     function layout(data, width, height) {
       // La flor arranca en el borde de abajo de la hoja y deja sitio arriba para el título.
       const top = height * .16;
-      // La flor ocupa la columna izquierda; a la derecha quedan la leyenda y la foto.
-      const scale = Math.min(width * .58 / data.w, (height - top) / data.h);
-      const left = width * .03;
+      const scale = Math.min(width * .86 / data.w, (height - top) / data.h);
+      const left = (width - data.w * scale) / 2 - width * .04;
       const base = height - data.h * scale;
       return data.p.map(([x, y, red, size, dark]) => {
         // La flor crece de abajo arriba, como una ola con ruido; los rosas (mamá) van un poco

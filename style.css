@@ -5172,3 +5172,24 @@ span.carta-flores-flor:hover {
 
 .flor-lienzo-leyenda { top: 17%; }
 .flor-lienzo-foto { width: 28%; aspect-ratio: 4 / 5; }
+
+/* Leyenda otra vez pequeña, abajo a la derecha. */
+.flor-lienzo-leyenda {
+  left: auto;
+  right: 5%;
+  top: auto;
+  bottom: 4%;
+  width: min(40%, 22em);
+  gap: .5em;
+  font-size: clamp(11px, 1.7cqw, 14px);
+  line-height: 1.35;
+}
+
+.flor-lienzo-leyenda dt {
+  font-size: 1em;
+}
+
+.flor-punto {
+  width: .75em;
+  height: .75em;
+}

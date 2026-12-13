@@ -491,3 +491,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Rosa de la flor de puntos.** Los puntos de mamá pasan al rosa de las tres flores (#d65084).
 - **Nueva flor de puntos.** La flor «Antes» usa el nuevo dibujo de punteado (4.409 puntos); los colores se reparten como en la versión anterior (rosa a la izquierda, verde a la derecha y en el tallo), mezclados en la frontera.
 - **Flor «Antes»: palabras a los lados, leyenda a 24 px y foto del lirio.** Las palabras salen a los lados de la flor a la altura del ratón; la leyenda pasa a 24 px con los puntos de color enteros; abajo a la izquierda, la foto original del lirio sobre verde claro (fotos/lirio-antes.jpg).
+- **Flor «Antes» sin la foto del lirio.** Se quita la foto original; la leyenda vuelve a ser pequeña, abajo a la derecha, y la flor vuelve a ocupar el centro.
