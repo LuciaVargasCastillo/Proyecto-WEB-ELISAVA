@@ -1886,3 +1886,31 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cartas-carta { transition: none; }
 }
+
+/* Sin ancho máximo: el jardín ocupa toda la pantalla también en monitores anchos. */
+body {
+  max-width: none;
+}
+
+.inicio {
+  width: 100%;
+  margin-left: 0;
+}
+
+/* El fotomatón también se levanta al pasar el ratón y abre la carta al hacer clic. */
+.cartas-fotomaton {
+  border: 0;
+  cursor: pointer;
+  transition: transform .55s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
+}
+
+.cartas-fotomaton:hover,
+.cartas-fotomaton:focus-visible {
+  transform: translateY(-5%) rotate(5deg);
+  box-shadow: 0 14px 26px #1d261d33;
+}
+
+.cartas-fotomaton:focus-visible {
+  outline: 2px solid #8a7f70;
+  outline-offset: 4px;
+}

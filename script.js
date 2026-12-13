@@ -1024,13 +1024,9 @@ function writeByHand(element, text, start = 0, speed = 1) {
       closed.hidden = false;
     };
 
-    letter.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(open, 650);
-    });
-    letter.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    // Al pasar el ratón la carta y las flores solo se levantan; se abren al hacer clic.
     letter.addEventListener('click', open);
+    postcard.querySelector('.cartas-fotomaton').addEventListener('click', open);
     back.addEventListener('click', () => {
       reset();
       letter.focus({ preventScroll: true });

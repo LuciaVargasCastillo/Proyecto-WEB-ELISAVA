@@ -341,3 +341,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Tipografía.** Lletra de Palo (archivo de la autora, en `fonts/`) para los textos escritos a mano.
 - **Provisional.** El fotomatón muestra lirios en blanco y negro hasta recibir las fotos de flores de la autora.
 - **Archivos.** `index.html`, `style.css`, `script.js`, `fonts/LletraDePalo4.woff2` y `fotos/lirios.png`.
+- **Correcciones.** El jardín se cortaba por los lados en pantallas de más de 1440 px de ancho porque la página tenía un ancho máximo. Lo retiré y ahora ocupa toda la pantalla. La carta ya no se abre al pasar el ratón: la carta y el fotomatón se levantan al pasar por encima y la carta completa se abre al hacer clic en cualquiera de los dos.
