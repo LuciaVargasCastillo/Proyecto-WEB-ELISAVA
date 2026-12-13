@@ -1207,39 +1207,80 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias · prueba del óvalo: dentro de la ventana ovalada las fotos cambian muy rápido,
-// en orden aleatorio y sin repetir seguidas, mientras Historias está abierto.
+// Historias · óvalo: dentro de la ventana ovalada las fotos cambian rápido, en orden aleatorio,
+// con filtros vintage (algunas en blanco y negro). La flecha de abajo a la derecha pasa la
+// página y muestra a las cuatro personas; al pulsar una foto, va al centro y se da la vuelta.
 {
   const panel = document.querySelector('#ventana-historias');
   const photo = panel?.querySelector('.ovalo-foto');
   const book = panel?.querySelector('.libreta2');
-  if (photo && book) {
-    const all = book.dataset.fotos.split('|').map(item => item.split('::')[0]);
+  const album = panel?.querySelector('.ovalo-libro');
+  if (photo && book && album) {
+    const all = book.dataset.fotos.split('|').map(item => {
+      const [src, style] = item.split('::');
+      return { src, style: (style || '').split(' ').filter(word => ['bn', 'sepia', 'desvaida', 'calida'].includes(word)) };
+    });
     // Solo se muestran fotos ya descodificadas, para que nunca se vea el hueco vacío.
-    const sources = [];
-    all.forEach(src => {
+    const ready = [];
+    all.forEach(item => {
       const preload = new Image();
-      preload.src = src;
-      preload.decode().then(() => sources.push(src)).catch(() => {});
+      preload.src = item.src;
+      preload.decode().then(() => ready.push(item)).catch(() => {});
     });
     let timer = 0;
     let queue = [];
     let last = '';
 
     const next = () => {
-      if (!sources.length) return;
-      if (!queue.length) queue = [...sources].sort(() => Math.random() - .5);
-      let src = queue.shift();
-      if (src === last && queue.length) { queue.push(src); src = queue.shift(); }
-      last = src;
-      photo.src = src;
+      if (!ready.length) return;
+      if (!queue.length) queue = [...ready].sort(() => Math.random() - .5);
+      let item = queue.shift();
+      if (item.src === last && queue.length) { queue.push(item); item = queue.shift(); }
+      last = item.src;
+      photo.className = 'ovalo-foto ' + item.style.join(' ');
+      photo.src = item.src;
     };
     const start = () => {
       clearInterval(timer);
+      album.classList.remove('pasada');
+      closeCards();
       next();
-      if (!reducedMotion.matches) timer = setInterval(next, 260);
+      if (!reducedMotion.matches) timer = setInterval(next, 450);
     };
     const stop = () => clearInterval(timer);
+
+    const cards = [...album.querySelectorAll('.ovalo-carta')];
+    function closeCards() {
+      cards.forEach(card => card.setAttribute('aria-pressed', 'false'));
+    }
+    for (const card of cards) {
+      card.addEventListener('click', event => {
+        event.stopPropagation();
+        if (card.getAttribute('aria-pressed') === 'true') return closeCards();
+        closeCards();
+        card.style.transform = 'none';
+        const from = card.getBoundingClientRect();
+        card.style.transform = '';
+        const page = album.getBoundingClientRect();
+        card.style.setProperty('--dx', `${page.left + page.width / 2 - (from.left + from.width / 2)}px`);
+        card.style.setProperty('--dy', `${page.top + page.height / 2 - (from.top + from.height / 2)}px`);
+        card.setAttribute('aria-pressed', 'true');
+      });
+    }
+    album.querySelector('.ovalo-pagina2').addEventListener('click', event => {
+      if (!event.target.closest('.final-carta, .ovalo-flecha, .cerrar-x')) closeCards();
+    });
+
+    album.querySelector('.ovalo-flecha--siguiente').addEventListener('click', () => {
+      album.classList.add('pasada');
+      stop();
+    });
+    album.querySelector('.ovalo-flecha--anterior').addEventListener('click', () => {
+      closeCards();
+      album.classList.remove('pasada');
+      clearInterval(timer);
+      if (!reducedMotion.matches) timer = setInterval(next, 450);
+    });
 
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
       opener.addEventListener('click', () => requestAnimationFrame(start));
