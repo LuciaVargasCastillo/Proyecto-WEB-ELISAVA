@@ -443,3 +443,7 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Ritmo por parejas.** Cambia la foto de la izquierda y, 0,26 s después, la de la derecha; cada pareja dura 1,5 s.
 - **Final.** Al acabar el carrusel quedan las cuatro fotos de siempre, dos por página (mamá y Gonzalo a la izquierda, Ana y papá a la derecha). Al pasar el ratón se amplían; al hacer clic se dan la vuelta y muestran la historia de cada persona en Lletra de Palo.
 - **Postal de mamá con sobre real.** El sobre dibujado se cambia por la plantilla de sobre de papel (recortada en dos capas: el fondo con la solapa abierta y el bolsillo delantero). Dentro siguen la carta, la tira de fotomatón con flores y la nota. En el bolsillo, «Mamá» grabado en relieve en lugar del texto de la plantilla.
+- **Historias, ritmo del vídeo.** Cada página cambia de foto por su cuenta, con intervalos irregulares de 0,55 a 1,15 s, como en el vídeo de referencia.
+- **Cruz en la libreta.** La cruz para salir está en la esquina superior derecha de la libreta.
+- **Repetir.** Al terminar, un clic en la libreta (fuera de las fotos) vuelve a empezar la animación.
+- **Leer una historia.** Al hacer clic en una persona, su foto viaja al centro de la libreta, se amplía y se da la vuelta con el texto; aparece una cruz para cerrarla (también se cierra haciendo clic fuera).

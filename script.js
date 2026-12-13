@@ -922,9 +922,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias: libreta limpia en el centro. Las fotos aparecen por parejas: primero la izquierda
-// y enseguida la derecha. Al terminar quedan las cuatro fotos de siempre, dos por página;
-// al pasar el ratón se amplían y al hacer clic se dan la vuelta con la historia.
+// Historias: libreta limpia en el centro. Cada página cambia de foto a su propio ritmo,
+// irregular, como en el vídeo de referencia (entre 0,5 y 1,1 s). Al terminar quedan las cuatro
+// fotos de siempre; al pasar el ratón se amplían, al hacer clic viajan al centro y se dan la vuelta.
+// Un clic en la libreta (fuera de las fotos) vuelve a empezar la animación.
 {
   const panel = document.querySelector('#ventana-historias');
   const book = panel?.querySelector('.libreta2');
@@ -932,13 +933,13 @@ function writeByHand(element, text, start = 0, speed = 1) {
     const controls = panel.querySelector('.album-controles');
     const pages = [...book.querySelectorAll('.libreta2-pagina')];
     const cards = [...book.querySelectorAll('.final-carta')];
+    const closeStory = book.querySelector('.final-cerrar');
     const finals = new Set(cards.map(card => card.querySelector('img').getAttribute('src')));
     const photos = book.dataset.fotos.split('|').map(item => {
       const [src, style] = item.split('::');
       return { src, style: (style || '').split(' ').filter(Boolean) };
     }).filter(photo => !finals.has(photo.src));
-    const pairPause = 1500;
-    const sideGap = 260;
+    const randomGap = () => 550 + Math.random() * 600;
     let timers = [];
 
     function show(page, photo) {
@@ -949,11 +950,16 @@ function writeByHand(element, text, start = 0, speed = 1) {
       front.classList.remove('visible');
     }
 
+    function closeCard() {
+      book.classList.remove('leyendo');
+      cards.forEach(card => card.setAttribute('aria-pressed', 'false'));
+    }
+
     function reset() {
       timers.forEach(clearTimeout);
       timers = [];
       book.classList.remove('terminado');
-      cards.forEach(card => card.setAttribute('aria-pressed', 'false'));
+      closeCard();
       for (const image of book.querySelectorAll('.escena-foto')) {
         image.className = 'escena-foto';
         image.removeAttribute('src');
@@ -963,27 +969,56 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
     function play() {
       reset();
-      const order = [...photos].sort(() => Math.random() - .5);
+      const queue = [...photos].sort(() => Math.random() - .5);
       if (reducedMotion.matches) {
         book.classList.add('terminado');
         return;
       }
-      const pairs = Math.ceil(order.length / 2);
-      for (let pair = 0; pair < pairs; pair++) {
-        const at = 500 + pair * pairPause;
-        if (order[pair * 2]) timers.push(setTimeout(() => show(pages[0], order[pair * 2]), at));
-        if (order[pair * 2 + 1]) timers.push(setTimeout(() => show(pages[1], order[pair * 2 + 1]), at + sideGap));
-      }
-      timers.push(setTimeout(() => book.classList.add('terminado'), 500 + pairs * pairPause + 400));
+      let running = pages.length;
+      pages.forEach((page, side) => {
+        const step = () => {
+          const photo = queue.shift();
+          if (!photo) {
+            running -= 1;
+            if (!running) timers.push(setTimeout(() => book.classList.add('terminado'), 700));
+            return;
+          }
+          show(page, photo);
+          timers.push(setTimeout(step, randomGap()));
+        };
+        timers.push(setTimeout(step, 400 + side * (250 + Math.random() * 350)));
+      });
     }
 
     for (const card of cards) {
-      card.addEventListener('click', () => {
-        const turned = card.getAttribute('aria-pressed') !== 'true';
-        cards.forEach(other => other.setAttribute('aria-pressed', 'false'));
-        card.setAttribute('aria-pressed', String(turned));
+      card.addEventListener('click', event => {
+        event.stopPropagation();
+        if (card.getAttribute('aria-pressed') === 'true') {
+          closeCard();
+          return;
+        }
+        closeCard();
+        card.style.transform = 'none';
+        const from = card.getBoundingClientRect();
+        card.style.transform = '';
+        const box = book.getBoundingClientRect();
+        card.style.setProperty('--dx', `${box.left + box.width / 2 - (from.left + from.width / 2)}px`);
+        card.style.setProperty('--dy', `${box.top + box.height / 2 - (from.top + from.height / 2)}px`);
+        card.setAttribute('aria-pressed', 'true');
+        book.classList.add('leyendo');
       });
     }
+
+    closeStory?.addEventListener('click', event => {
+      event.stopPropagation();
+      closeCard();
+    });
+
+    book.addEventListener('click', event => {
+      if (event.target.closest('.final-carta, .cerrar-x')) return;
+      if (book.classList.contains('leyendo')) closeCard();
+      else if (book.classList.contains('terminado')) play();
+    });
 
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
       opener.addEventListener('click', () => requestAnimationFrame(play));
