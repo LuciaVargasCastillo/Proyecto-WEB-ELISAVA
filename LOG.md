@@ -538,3 +538,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Gonzalo: palabras más rápidas.** Salen nada más empezar la flor y casi al instante al mover el ratón; verde = mis mensajes, azul = los de Gonzalo.
 - **Palabras alrededor de la flor.** Cada palabra busca el hueco libre más cercano fuera de la flor (sin puntos ni otras palabras), así se leen bien.
 - **Sobre de Ana.** La carta que asoma del sobre ya lleva el texto de Ana.
+- **Palabras de mamá como las de Gonzalo.** En las flores de mamá las palabras también salen pronto, seguidas y alrededor de la flor; rosa = mamá, verde = yo.

@@ -1286,8 +1286,8 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       const moved = Math.hypot(mouse.x - lastWord.x, mouse.y - lastWord.y);
       // Una palabra cada medio segundo como mucho y, como máximo, tres a la vez.
       if (silent) return;
-      if (own ? (moved < 18 || now - lastWord.t < 220 || words.length >= 4 || now - start < 1200)
-        : (moved < 30 || now - lastWord.t < 520 || words.length >= 3 || now - start < settle - 1000)) return;
+      // Igual para todas las flores: salen pronto y seguidas.
+      if (moved < 18 || now - lastWord.t < 220 || words.length >= 4 || now - start < 1200) return;
       // Solo sobre la flor: busca el punto más cercano y usa su color.
       let near = null, best = 900;
       for (const p of dots) {
@@ -1347,7 +1347,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
         color: near.color,
         font: `${Math.random() < .5 ? 'italic ' : ''}400 ${size}px "Bodoni Moda", Didot, serif`,
         born: now,
-        quick: !!own,
+        quick: true,
         life: 1500 + Math.random() * 500
       });
       if (words.length > 140) words.shift();
