@@ -934,7 +934,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const [src, style] = item.split('::');
       return { src, style: (style || '').split(' ').filter(Boolean) };
     });
-    const step = 1100;
+    const step = 600;
     let timers = [];
 
     function show(page, photo) {
@@ -965,7 +965,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
         let side = Math.random() < .5 ? 0 : 1;
         if (side === last && Math.random() < .5) side = 1 - side;
         last = side;
-        timers.push(setTimeout(() => show(pages[side], photo), reducedMotion.matches ? 0 : 1200 + index * step));
+        timers.push(setTimeout(() => show(pages[side], photo), reducedMotion.matches ? 0 : 900 + index * step));
       });
     }
 

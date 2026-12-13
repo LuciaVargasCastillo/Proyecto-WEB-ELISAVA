@@ -3554,3 +3554,28 @@ body {
   object-fit: contain;
   transition: opacity .25s ease;
 }
+
+/* Todas las fotos ocupan siempre el mismo marco vertical, centrado en su página. */
+.libreta2-pagina {
+  top: 9%;
+  height: 82%;
+  width: auto;
+  aspect-ratio: 3 / 4;
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+.libreta2-pagina--izq {
+  left: 22.8%;
+  width: auto;
+}
+
+.libreta2-pagina--dcha {
+  left: 77.8%;
+  width: auto;
+}
+
+.libreta2-pagina .escena-foto {
+  object-fit: cover;
+  transition: opacity .15s ease;
+}

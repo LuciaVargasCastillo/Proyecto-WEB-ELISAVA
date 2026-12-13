@@ -438,3 +438,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 
 - **Plantilla.** Vista más cercana y limpia de la libreta (`fotos/plantilla-libreta-2.jpg`), con las páginas en blanco, más pequeña y centrada con una sombra suave.
 - **Animación.** Como en el vídeo de referencia: las fotos aparecen una a una, cada 1,1 s, al azar en la página izquierda o derecha, sustituyendo a la anterior. Se muestran enteras, sin recortar.
+- **Ajuste.** Las fotos pasan más rápido (una cada 0,6 s) y todas ocupan el mismo marco vertical 3:4, centrado en su página; para ello se recorta lo mínimo de cada foto.
