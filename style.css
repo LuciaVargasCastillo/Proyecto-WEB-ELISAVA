@@ -2817,3 +2817,16 @@ body {
   mix-blend-mode: screen;
   opacity: .9;
 }
+
+/* El calendario único tiene ancho fijo según su alto para quedar centrado. */
+.album-cuerpo--uno {
+  width: calc(min(82vh, 900px) * 4 / 6.15);
+  width: calc(min(82svh, 900px) * 4 / 6.15);
+  max-width: 92vw;
+}
+
+.album-cuerpo--uno .album-bandeja,
+.album-cuerpo--uno .cal {
+  width: 100%;
+  height: auto;
+}
