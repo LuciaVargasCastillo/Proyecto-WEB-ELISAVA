@@ -3937,18 +3937,18 @@ body {
   letter-spacing: .08em;
 }
 
-.postal-flor {
+.postal-monograma {
   width: 4.4cqw;
   height: 4.4cqw;
 }
 
-.postal-flor g {
+.postal-monograma g {
   fill: none;
   stroke: #4a4440;
   stroke-width: 1.4;
 }
 
-.postal-flor-centro {
+.postal-monograma-centro {
   fill: #4a4440;
 }
 
