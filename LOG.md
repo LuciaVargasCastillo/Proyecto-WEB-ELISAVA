@@ -508,3 +508,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flor de datos «Después».** La tercera flor abre el lienzo con el nuevo dibujo de puntos (fotos/flor-despues-puntos.json): 60 % verde (Lucía) y 40 % rosa (mamá). Con cualquier flor de datos abierta, el jardín de fondo se ve borroso.
 - **Fechas.** «Durante»: 10/05/2026 – 17/05/2026; «Después»: 17/05/2026 – 24/05/2026.
 - **Transformación de la flor «Antes».** Primero aparece la foto de la flor rosa; encima van saliendo los puntos en negro mientras la foto se desvanece; después los puntos se pintan de rosa y verde de abajo arriba, y luego empieza el movimiento.
+- **Transformación sin negro.** Los puntos de «Antes» salen poco a poco encima de la foto, directamente en rosa y verde, mientras la foto se desvanece.

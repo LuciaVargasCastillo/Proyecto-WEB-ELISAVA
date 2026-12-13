@@ -1123,7 +1123,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       // Transformación: primero la foto de la flor; encima van apareciendo los puntos (en negro)
       // mientras la foto se desvanece; después los puntos se pintan de rosa y verde.
       if (photo && bounds) {
-        const fade = t < 1400 ? Math.min(1, t / 600) : Math.max(0, 1 - (t - 1400) / 2200);
+        const fade = t < 1400 ? Math.min(1, t / 600) : Math.max(0, 1 - (t - 1400) / 3600);
         if (fade > 0) {
           ctx.save();
           ctx.globalAlpha = fade;
@@ -1136,7 +1136,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
         if (photo) {
           k = t >= p.appear ? 1 : 0;
           if (!k) continue;
-          ease = Math.min(1, (t - p.appear) / 350);
+          ease = Math.min(1, (t - p.appear) / 500);
           x = p.tx;
           y = p.ty;
           const paint = Math.min(1, Math.max(0, (t - p.paint) / 600));
@@ -1212,10 +1212,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
       dots = layout(data, width, height);
       if (photo) {
         dots.forEach(p => {
-          p.appear = 1100 + Math.random() * 2300;
-          p.paint = 3700 + (1 - p.grow) * 0 + p.grow * 1600 + Math.random() * 700;
+          // Los puntos salen poco a poco, ya con su color, encima de la foto.
+          p.appear = 1000 + Math.random() * 3600;
+          p.paint = 0;
         });
-        settle = 6600;
+        settle = 5600;
       } else {
         settle = 4200;
       }
