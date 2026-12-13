@@ -449,3 +449,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Leer una historia.** Al hacer clic en una persona, su foto viaja al centro de la libreta, se amplía y se da la vuelta con el texto; aparece una cruz para cerrarla (también se cierra haciendo clic fuera).
 - **Historias, orden de una en una.** Las fotos salen de una en una (cada 0,56–0,78 s) siguiendo el orden izquierda, izquierda, derecha, izquierda, derecha, derecha, que se repite.
 - **Historia abierta sin transparencias.** Al leer una historia, las otras fotos ya no se vuelven translúcidas.
+- **Historia sin cruz.** Se quita la cruz de la historia abierta; se cierra haciendo clic en la foto o fuera de ella.
