@@ -471,3 +471,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flor «Antes» en trama de puntos.** Se usa la nueva flor de puntos en retícula (cada punto con su tamaño y color); el tallo nace en el borde de abajo de la hoja y la leyenda pasa abajo a la derecha.
 - **Flores con fondo transparente.** Las tres flores pasan a PNG sin fondo (flores-mama-1..3.png). La flor «Antes» separa los puntos del tallo que se habían juntado.
 - **Flor «Antes», colores y ritmo.** Rosa (mensajes de mamá, el color de su flor en el jardín) y verde oliva oscuro (mensajes de Lucía) en lugar de rojo y negro. Los verdes empiezan a llegar cuando casi todos los rosas ya están colocados.
+- **Flor «Antes» mezclada.** En la zona donde se juntan los rosas y los verdes, los puntos se mezclan un poco en lugar de cortar de golpe.
