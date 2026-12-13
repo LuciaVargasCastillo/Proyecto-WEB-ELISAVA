@@ -475,3 +475,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Palabras de mamá.** En la flor «Antes», al pasar el ratón por encima aparecen palabras de una conversación normal con mamá («te quiero», «¿dónde nos vemos?», «sopa», «comprar»…) en el color del punto más cercano; suben un poco y se desvanecen.
 - **Bodoni.** Todos los textos que no están escritos a mano pasan a Bodoni Moda (Google Fonts).
 - **Aparición orgánica.** La flor crece de abajo arriba con ruido; los rosas van algo por delante de los verdes pero se solapan, sin corte.
+- **Ajustes flor «Antes».** Mensajes más breves (1,5–2 s), quietos y con más frases de cariño; la flor se mece más una vez formada; leyenda: porcentaje de mensajes de mamá / de Lucía una semana antes del Kleine-Levin.
+- **Tres flores más grandes.** En la hoja de flores nacen en el borde de abajo y ocupan el 72 % de la altura.

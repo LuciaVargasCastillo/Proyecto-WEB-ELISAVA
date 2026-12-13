@@ -1046,6 +1046,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
     let start = 0;
     let mouse = { x: -1e4, y: -1e4 };
     // Palabras de una conversación normal con mamá: aparecen donde pasa el ratón.
+    const love = ['te quiero', 'te quiero mucho', 'un beso', 'un abrazo', 'mi niña', 'cariño', 'te echo de menos',
+      'estoy contigo', 'qué orgullosa estoy', 'te quiero, mamá', 'besitos', 'mi vida', 'aquí estoy', 'te quiero muchísimo'];
     const phrases = ['te quiero', '¿dónde nos vemos?', '¿cuánto te queda?', 'para comer', 'sopa', 'comprar',
       '¿has comido?', 'ya voy', 'llámame', '¿cómo estás?', 'un beso', '¿qué cenamos?', 'avísame al llegar',
       'abrígate', 'te recojo', 'pan', 'fruta', '¿a qué hora?', 'buenas noches', 'descansa', 'voy de camino',
@@ -1104,8 +1106,9 @@ function writeByHand(element, text, start = 0, speed = 1) {
         let x = p.x + (p.tx - p.x) * ease;
         let y = p.y + (p.ty - p.y) * ease;
         if (k >= 1) {
-          x += Math.sin(t / 1100 + p.phase * .2 + p.ty / 90) * 2.4 * p.sway;
-          y += Math.cos(t / 1500 + p.phase) * .5 * p.sway;
+          // Ya formada, la flor se mece con el aire y cada punto respira un poco.
+          x += Math.sin(t / 1300 + p.ty / 110) * 7 * p.sway * p.sway + Math.sin(t / 700 + p.phase) * .9;
+          y += Math.cos(t / 1700 + p.tx / 140) * 1.6 * p.sway + Math.cos(t / 800 + p.phase) * .9;
           const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy;
           if (d2 < 3600) {
             const d = Math.sqrt(d2) || 1;
@@ -1125,10 +1128,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
       words = words.filter(word => now - word.born < word.life);
       for (const word of words) {
         const age = now - word.born;
-        const fade = Math.min(1, age / 350, (word.life - age) / 900);
+        const fade = Math.min(1, age / 200, (word.life - age) / 500);
         ctx.font = word.font;
         ctx.fillStyle = `rgba(${word.color[0]}, ${word.color[1]}, ${word.color[2]}, ${.9 * fade})`;
-        ctx.fillText(word.text, word.x, word.y - age / 400);
+        ctx.fillText(word.text, word.x, word.y);
       }
       ctx.restore();
       frame = requestAnimationFrame(draw);
@@ -1173,7 +1176,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       mouse = { x: event.clientX - box.left, y: event.clientY - box.top };
       const now = performance.now();
       const moved = Math.hypot(mouse.x - lastWord.x, mouse.y - lastWord.y);
-      if (moved < 26 || now - lastWord.t < 90 || now - start < 3000) return;
+      if (moved < 34 || now - lastWord.t < 140 || now - start < 3000) return;
       // Solo sobre la flor: busca el punto más cercano y usa su color.
       let near = null, best = 900;
       for (const p of dots) {
@@ -1184,13 +1187,13 @@ function writeByHand(element, text, start = 0, speed = 1) {
       lastWord = { x: mouse.x, y: mouse.y, t: now };
       const size = Math.round(Math.max(11, canvas.clientWidth / 48) * (.85 + Math.random() * .4));
       words.push({
-        text: phrases[Math.floor(Math.random() * phrases.length)],
-        x: mouse.x + (Math.random() - .5) * 70,
-        y: mouse.y + (Math.random() - .5) * 44,
+        text: Math.random() < .55 ? love[Math.floor(Math.random() * love.length)] : phrases[Math.floor(Math.random() * phrases.length)],
+        x: mouse.x + (Math.random() - .5) * 30,
+        y: mouse.y + (Math.random() - .5) * 18,
         color: near.color,
         font: `${Math.random() < .5 ? 'italic ' : ''}400 ${size}px "Bodoni Moda", Didot, serif`,
         born: now,
-        life: 3800 + Math.random() * 1800
+        life: 1500 + Math.random() * 500
       });
       if (words.length > 140) words.shift();
     });
