@@ -1206,3 +1206,37 @@ function writeByHand(element, text, start = 0, speed = 1) {
     new MutationObserver(() => { if (sheet.hidden) close(); }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
   }
 }
+
+// Historias · prueba del óvalo: dentro de la ventana ovalada las fotos cambian muy rápido,
+// en orden aleatorio y sin repetir seguidas, mientras Historias está abierto.
+{
+  const panel = document.querySelector('#ventana-historias');
+  const photo = panel?.querySelector('.ovalo-foto');
+  const book = panel?.querySelector('.libreta2');
+  if (photo && book) {
+    const sources = book.dataset.fotos.split('|').map(item => item.split('::')[0]);
+    sources.forEach(src => { const preload = new Image(); preload.src = src; });
+    let timer = 0;
+    let queue = [];
+    let last = '';
+
+    const next = () => {
+      if (!queue.length) queue = [...sources].sort(() => Math.random() - .5);
+      let src = queue.shift();
+      if (src === last && queue.length) { queue.push(src); src = queue.shift(); }
+      last = src;
+      photo.src = src;
+    };
+    const start = () => {
+      clearInterval(timer);
+      next();
+      if (!reducedMotion.matches) timer = setInterval(next, 260);
+    };
+    const stop = () => clearInterval(timer);
+
+    for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
+      opener.addEventListener('click', () => requestAnimationFrame(start));
+    }
+    panel.addEventListener('close', stop);
+  }
+}

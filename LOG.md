@@ -483,3 +483,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Tira sin texto ni negro.** Se quita el lema y las separaciones negras; las tres flores van seguidas, centradas en la hoja.
 - **Palabras más pausadas.** Como mucho una palabra cada medio segundo y tres a la vez; aparecen con un fundido más lento.
 - **Flor «Antes» con letra de Lucía.** «ANTES», «Flor de datos antes del Kleine-Levin.» y la fecha «4/05/2026 – 10/05/2026» en Lletra de Palo.
+- **Historias · prueba del óvalo.** Marco de cartón con ventana ovalada (fotos/plantilla-ovalo.png, a partir de la plantilla) con perlas alrededor; dentro, las fotos cambian cada 0,26 s en orden aleatorio, como en el vídeo. La libreta queda oculta (se puede recuperar).
