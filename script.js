@@ -1041,8 +1041,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
   if (stage) {
     const canvas = stage.querySelector('canvas');
     const ctx = canvas.getContext('2d');
-    // Rosa de la flor de mamá en el jardín y verde oliva oscuro de los nombres.
-    const colors = { 1: [196, 104, 124], 0: [84, 88, 48] };
+    // Rosa de las tres flores de mamá y verde oliva oscuro de los nombres.
+    const colors = { 1: [214, 80, 132], 0: [84, 88, 48] };
     const cache = new Map();
     let dots = [];
     let frame = 0;

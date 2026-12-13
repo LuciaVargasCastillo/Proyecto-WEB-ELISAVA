@@ -488,3 +488,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Historias: cartón #f1ecd9 y óvalo grande.** El cartón se dibuja sin plantilla, en el color elegido; el óvalo es más grande y la foto se ve entera, con la misma foto desenfocada detrás. Tira de las tres flores más grande.
 - **Tira de flores transparente.** Sin fondo blanco ni sombra: las flores van directamente sobre el papel.
 - **Historias: vuelve la plantilla en beige.** Cartón con el óvalo en relieve de la plantilla, recoloreado a beige (fotos/plantilla-ovalo-beige.png); la foto vuelve a llenar el óvalo.
+- **Rosa de la flor de puntos.** Los puntos de mamá pasan al rosa de las tres flores (#d65084).
