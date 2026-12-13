@@ -537,3 +537,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Palabras en las flores de Gonzalo.** Al pasar el ratón salen frases de cada momento: del día a día antes, «se me hace eterno», «te echo de menos»… durante, y «te amo», «por fin estoy bien»… después. Azul = Gonzalo, verde = yo.
 - **Gonzalo: palabras más rápidas.** Salen nada más empezar la flor y casi al instante al mover el ratón; verde = mis mensajes, azul = los de Gonzalo.
 - **Palabras alrededor de la flor.** Cada palabra busca el hueco libre más cercano fuera de la flor (sin puntos ni otras palabras), así se leen bien.
+- **Sobre de Ana.** La carta que asoma del sobre ya lleva el texto de Ana.
