@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -70,6 +70,35 @@
         <p><em>(Durante)</em><br>Yo casi no respondía · Tú seguías escribiendo<br>Cada mensaje era compañía</p>
         <p><em>(Después)</em><br>Volvimos a hablar · Te di las gracias<br>Esta flor es para ti</p>
       </div>
+    </div>
+  </dialog>
+  <!-- Opción C de la postal rosa (sobre de encaje con dos cartas). Es la que se abre por defecto. -->
+  <dialog class="postal-flor postal-sobre" id="postal-flor-rosa-c" data-flor="rosa" data-opcion="c" aria-label="Sobre para mamá, con dos cartas">
+    <div class="sobre-caja">
+      <svg class="sobre-capa sobre-fondo" viewBox="0 0 460 600" aria-hidden="true">
+        <defs>
+          <pattern id="encaje-puntos" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4.5" cy="4.5" r="1.6" fill="#d9cfbb"/>
+          </pattern>
+        </defs>
+        <path class="sobre-solapa" d="M8.0 250.0 Q-17.7 190.8 30.0 147.6 Q30.8 83.7 91.6 65.5 Q119.1 8.9 180.6 19.9 Q230.0 -18.0 279.4 19.9 Q340.9 8.9 368.4 65.5 Q429.2 83.7 430.0 147.6 Q477.7 190.8 452.0 250.0 Z"/>
+        <path class="sobre-encaje" d="M8.0 250.0 Q-17.7 190.8 30.0 147.6 Q30.8 83.7 91.6 65.5 Q119.1 8.9 180.6 19.9 Q230.0 -18.0 279.4 19.9 Q340.9 8.9 368.4 65.5 Q429.2 83.7 430.0 147.6 Q477.7 190.8 452.0 250.0 Z"/>
+        <path class="sobre-linea" d="M34.0 250.0 Q19.4 199.5 53.4 159.8 Q60.8 108.3 107.8 87.4 Q135.9 44.8 186.4 47.2 Q230.0 22.0 273.6 47.2 Q324.1 44.8 352.2 87.4 Q399.2 108.3 406.6 159.8 Q440.6 199.5 426.0 250.0"/>
+        <rect class="sobre-trasera" x="0" y="250" width="460" height="350"/>
+      </svg>
+      <button type="button" class="sobre-carta sobre-carta--foto" aria-label="Carta con la foto de mamá">
+        <img src="fotos/historias/madre-1.jpg" alt="Mi madre en el campo" decoding="async">
+      </button>
+      <button type="button" class="sobre-carta sobre-carta--flores" aria-label="Carta con las flores para mamá">
+        <span class="sobre-relieve" aria-hidden="true"></span>
+      </button>
+      <svg class="sobre-capa sobre-frente" viewBox="0 0 460 600" aria-hidden="true">
+        <path class="sobre-lado" d="M0 250 L222 420 L0 560 Z"/>
+        <path class="sobre-lado" d="M460 250 L238 420 L460 560 Z"/>
+        <path class="sobre-bolsillo" d="M0.0 520.0 Q-22.2 448.1 43.9 408.3 Q76.3 335.4 158.9 339.3 Q230.0 294.0 301.1 339.3 Q383.7 335.4 416.1 408.3 Q482.2 448.1 460.0 520.0 L460 600 L0 600 Z"/>
+        <path class="sobre-encaje" d="M0.0 520.0 Q-22.2 448.1 43.9 408.3 Q76.3 335.4 158.9 339.3 Q230.0 294.0 301.1 339.3 Q383.7 335.4 416.1 408.3 Q482.2 448.1 460.0 520.0 L460 600 L0 600 Z"/>
+        <path class="sobre-linea" d="M25.0 520.0 Q12.8 460.0 64.2 423.0 Q97.4 365.8 166.7 363.1 Q230.0 331.0 293.3 363.1 Q362.6 365.8 395.8 423.0 Q447.2 460.0 435.0 520.0"/>
+      </svg>
     </div>
   </dialog>
   <dialog class="ventana" id="ventana-historias" aria-label="Historias">
@@ -225,6 +254,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=25"></script>
 </body>
 </html>

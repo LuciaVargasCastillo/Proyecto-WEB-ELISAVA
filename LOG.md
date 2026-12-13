@@ -310,3 +310,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Opción B.** Al pulsar una foto de la carpeta, la foto se abre en grande con zoom, en blanco y negro con tono cálido, y lleva pegada una tira de papel blanco con texto escrito a mano en Beth Ellen, que se escribe letra a letra. Ahí irá la historia que me une a cada persona.
 - **Guardado.** La opción A (hoja verde) se ve añadiendo `?historia=a` a la dirección.
 - **Provisional.** El texto de la tira es un borrador para que la autora escriba el suyo.
+
+## 13/12/2026 · Postal rosa · Opción C: sobre de encaje
+
+- **Trabajo.** Al pulsar la flor rosa, el jardín se desenfoca y en el centro aparece un sobre crema semitransparente con la solapa y el bolsillo festoneados como encaje. Dentro hay dos cartas: la foto de mamá y una carta rosa con un óvalo en relieve donde irán sus flores. Al pasar el ratón, cada carta asoma un poco y se balancea con un rebote suave.
+- **Referente.** Una imagen de un sobre de encaje con una foto y una tarjeta rosa sobre un fondo de flores desenfocado. No se copian sus textos.
+- **Guardado.** Las opciones A y B siguen disponibles con `?opcion=a` y `?opcion=b`.
+- **Pendiente.** La imagen de las flores de la carta rosa, que enviará la autora.
+- **Archivos.** `index.html`, `style.css` y `script.js`.

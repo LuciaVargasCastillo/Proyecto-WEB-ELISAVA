@@ -871,11 +871,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
   const option = new URLSearchParams(location.search).get('opcion');
   for (const postcard of document.querySelectorAll('.postal-flor')) {
     const flower = postcard.dataset.flor;
-    if (postcard.dataset.opcion !== (option === 'a' ? 'a' : 'b')) continue;
+    if (postcard.dataset.opcion !== (['a', 'b'].includes(option) ? option : 'c')) continue;
     const link = flowerLinks.get(flower);
     const canvasFlower = postcard.querySelector('.postal-flor-flor');
     const scribble = postcard.querySelector('.postal-papel-trazo-lineas');
-    const sheet = postcard.querySelector('.postal-flor-composicion, .postal-papel-hoja');
+    const sheet = postcard.querySelector('.postal-flor-composicion, .postal-papel-hoja, .sobre-caja');
     const color = getComputedStyle(sheet).getPropertyValue('--rosa').trim() || '#c35d8a';
     let painted = false;
     link?.addEventListener('click', event => {
