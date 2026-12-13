@@ -318,3 +318,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Guardado.** Las opciones A y B siguen disponibles con `?opcion=a` y `?opcion=b`.
 - **Pendiente.** La imagen de las flores de la carta rosa, que enviará la autora.
 - **Archivos.** `index.html`, `style.css` y `script.js`.
+
+- **Cambio de sobre.** Retiré el sobre de encaje. La opción C es ahora un sobre blanco nacarado hecho de hojas de ginkgo en relieve, a partir de una nueva referencia. Dentro hay una carta con una nueva foto de mamá (`fotos/historias/madre-3.jpg`) que asoma entre las hojas y sube un poco al pasar el ratón.

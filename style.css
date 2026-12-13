@@ -1622,18 +1622,18 @@ body {
   outline-color: #3d4128;
 }
 
-/* Postal rosa · opción C: sobre de encaje con dos cartas sobre el jardín desenfocado. */
+/* Postal rosa · opción C: sobre de hojas de ginkgo sobre el jardín desenfocado. */
 .postal-sobre::backdrop {
-  background: rgb(240 226 228 / .28);
+  background: rgb(240 230 226 / .25);
   -webkit-backdrop-filter: blur(10px) saturate(.9);
   backdrop-filter: blur(10px) saturate(.9);
 }
 
 .sobre-caja {
   position: relative;
-  height: min(80vh, calc(88vw * 600 / 460));
-  height: min(80svh, calc(88vw * 600 / 460));
-  aspect-ratio: 460 / 600;
+  height: min(82vh, calc(88vw * 610 / 460));
+  height: min(82svh, calc(88vw * 610 / 460));
+  aspect-ratio: 460 / 610;
 }
 
 .sobre-capa {
@@ -1645,114 +1645,65 @@ body {
   pointer-events: none;
 }
 
-.sobre-fondo {
-  filter: drop-shadow(0 14px 28px #1d261d22);
-}
-
-.sobre-solapa,
 .sobre-trasera {
-  fill: rgb(247 242 231 / .72);
+  fill: #f1ede6;
 }
 
-.sobre-lado {
-  fill: rgb(247 242 231 / .55);
+.ginkgo {
+  filter: url(#relieve-hoja);
 }
 
-.sobre-bolsillo {
-  fill: rgb(247 242 231 / .66);
+.ginkgo-hoja {
+  fill: url(#nacar);
+  stroke: #e2dcd2;
+  stroke-width: 1;
 }
 
-.sobre-encaje {
-  fill: url(#encaje-puntos);
-  opacity: .45;
-}
-
-.sobre-linea {
+.ginkgo-venas {
   fill: none;
-  stroke: #fffdf7;
-  stroke-width: 2;
-  stroke-dasharray: 1 7;
-  stroke-linecap: round;
-  opacity: .9;
+  stroke: #d8d1c6;
+  stroke-width: .6;
+  opacity: .7;
 }
 
-/* Las dos cartas: asoman y se balancean al pasar el ratón. */
+/* La carta con la foto asoma entre las hojas y sube un poco al pasar el ratón. */
 .sobre-carta {
   position: absolute;
-  padding: 0;
+  left: 19%;
+  top: 39%;
+  width: 62%;
+  height: 40%;
+  z-index: 1;
+  padding: 2.2%;
   border: 0;
+  background: #fdfcf9;
+  box-shadow: 0 4px 12px #1d261d24;
   cursor: pointer;
-  transform: translate(0, 0) rotate(var(--giro));
-  transition: transform .55s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
-  box-shadow: 0 6px 16px #1d261d26;
+  transform: translateY(0) rotate(-1deg);
+  transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
 }
 
-.sobre-carta:hover,
-.sobre-carta:focus-visible {
-  transform: translate(var(--asoma-x, 0), -7%) rotate(var(--giro-hover));
-  box-shadow: 0 16px 30px #1d261d38;
-}
-
-.sobre-carta:focus-visible {
-  outline: 2px solid #8a5a6a;
-  outline-offset: 4px;
-}
-
-.sobre-carta--foto {
-  --giro: -9deg;
-  --giro-hover: -13deg;
-  --asoma-x: -3%;
-  left: -6%;
-  top: 22%;
-  width: 56%;
-  height: 34%;
-  z-index: 2;
-  background: #fbf8f1;
-}
-
-.sobre-carta--foto img {
+.sobre-carta img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 55% 35%;
-  filter: saturate(.85) contrast(1.02);
+  object-position: 40% 28%;
 }
 
-.sobre-carta--flores {
-  --giro: 3deg;
-  --giro-hover: 6deg;
-  --asoma-x: 3%;
-  left: 38%;
-  top: 34%;
-  width: 52%;
-  height: 46%;
-  z-index: 1;
-  background: #d9a1b1;
+.sobre-carta:hover,
+.sobre-carta:focus-visible {
+  transform: translateY(-14%) rotate(1.5deg);
+  box-shadow: 0 14px 28px #1d261d33;
 }
 
-.sobre-carta--flores::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .25 0 0 0 0 .3 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-/* Marco ovalado en relieve donde irán las flores. */
-.sobre-relieve {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 46%;
-  height: 52%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  box-shadow: inset 2px 2px 0 #c38a9b, inset -2px -2px 0 #ebbcc8, 2px 2px 0 #ebbcc8, -2px -2px 0 #c38a9b;
+.sobre-carta:focus-visible {
+  outline: 2px solid #8a7f70;
+  outline-offset: 4px;
 }
 
 .sobre-frente {
-  z-index: 3;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
