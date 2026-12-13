@@ -412,3 +412,8 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Prueba.** Al pulsar «Historias» entra desde la izquierda la plantilla de carpeta de anillas que envió la autora, pegada al borde izquierdo y a toda altura (`fotos/plantilla-album.jpg`, con los textos de la referencia borrados). No hay paso de página: sobre la página van apareciendo una a una las 27 fotos, como copias con borde blanco que se dejan encima, cada una un poco girada.
 - **Pendiente.** No se pudo ver el pin de Pinterest con la animación de referencia. Falta decidir dónde aparecen ahora las cartas.
 - **Menú.** «Historias» y «Kleine-Levin» pasan a Instrument Sans en mayúsculas espaciadas, para contrastar con la letra manuscrita, y quedan recortadas a la altura de las mayúsculas para que el margen superior y el derecho sean iguales.
+
+### Historias · Plantilla de dos páginas
+
+- **Plantilla.** Nueva plantilla de la autora: dos páginas con funda de plástico unidas por anillas en el centro (`fotos/plantilla-album-2.jpg`). Se borraron los textos de la referencia y la página de abajo se dejó vacía copiando la funda de arriba.
+- **Fotos.** Sin paso de página: las 27 fotos caen una a una, en orden y posición aleatorios, en las dos páginas, y se van superponiendo. Cambian cada vez que se abre Historias. Un brillo suave imita el plástico por encima.

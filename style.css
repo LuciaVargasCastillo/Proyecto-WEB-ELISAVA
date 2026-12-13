@@ -3216,3 +3216,55 @@ body {
 .jardin-menu {
   gap: 22px;
 }
+
+/* Plantilla de dos páginas con anillas en el centro: las fotos caen al azar en las dos y se superponen. */
+.plantilla {
+  aspect-ratio: 736 / 920;
+}
+
+.plantilla-fotos {
+  display: none;
+}
+
+.plantilla-pagina {
+  position: absolute;
+  left: 1.8%;
+  right: 1.6%;
+  overflow: hidden;
+}
+
+.plantilla-pagina--arriba {
+  top: 0;
+  height: 42.9%;
+}
+
+.plantilla-pagina--abajo {
+  top: 58%;
+  bottom: 0;
+}
+
+/* Brillo de la funda de plástico por encima de las fotos. */
+.plantilla-pagina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / .22) 0 6%, transparent 18% 55%, rgb(255 255 255 / .14) 62%, transparent 72%),
+    linear-gradient(200deg, transparent 40%, rgb(255 255 255 / .12) 48%, transparent 56%);
+  pointer-events: none;
+}
+
+.plantilla-pagina .copia {
+  width: var(--w, 36%);
+  padding: .7cqw;
+}
+
+.plantilla-pagina .copia img {
+  max-height: none;
+  aspect-ratio: var(--forma, 4 / 3);
+}
+
+.plantilla-pagina .copia.destello::after {
+  inset: .7cqw;
+}

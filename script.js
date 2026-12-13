@@ -922,14 +922,16 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias con la plantilla de carpeta: las fotos van apareciendo una a una sobre la página.
+// Historias con la plantilla de carpeta: las fotos caen al azar en las dos páginas y se superponen.
 {
   const panel = document.querySelector('#ventana-historias');
   const prints = [...(panel?.querySelectorAll('.copia') ?? [])];
-  if (prints.length) {
+  const pages = [...(panel?.querySelectorAll('.plantilla-pagina') ?? [])];
+  if (prints.length && pages.length) {
     const controls = panel.querySelector('.album-controles');
-    const step = 650;
+    const step = 600;
     let timers = [];
+    const between = (min, max) => min + Math.random() * (max - min);
 
     function reset() {
       timers.forEach(clearTimeout);
@@ -940,7 +942,18 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
     function play() {
       reset();
-      prints.forEach((print, index) => {
+      const order = [...prints].sort(() => Math.random() - .5);
+      order.forEach((print, index) => {
+        const page = pages[Math.random() < .5 ? 0 : 1];
+        const image = print.querySelector('img');
+        const tall = image.naturalHeight > image.naturalWidth;
+        page.append(print);
+        print.style.setProperty('--w', `${between(tall ? 22 : 32, tall ? 30 : 46).toFixed(1)}%`);
+        print.style.setProperty('--forma', tall ? '3 / 4' : '4 / 3');
+        print.style.setProperty('--x', `${between(18, 82).toFixed(1)}%`);
+        print.style.setProperty('--y', `${between(28, 72).toFixed(1)}%`);
+        print.style.setProperty('--r', `${between(-4, 4).toFixed(1)}deg`);
+        print.style.zIndex = index + 1;
         timers.push(setTimeout(() => print.classList.add('visible'), reducedMotion.matches ? 0 : 700 + index * step));
       });
     }
