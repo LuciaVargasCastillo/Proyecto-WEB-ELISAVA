@@ -132,7 +132,7 @@ body {
 }
 
 .cita-portada {
-  font: 400 16px/1.7 "Beth Ellen", cursive;
+  font: 400 16px/1.7 "Lletra de Palo", cursive;
   max-width: 42ch;
   margin-left: auto;
   text-align: right;
@@ -206,7 +206,7 @@ body {
   z-index: 3;
   margin: 0;
   color: #5f6336;
-  font: 400 16px/1.6 "Beth Ellen", cursive;
+  font: 400 16px/1.6 "Lletra de Palo", cursive;
   white-space: nowrap;
   text-shadow: 0 0 6px var(--crema-jardin), 0 0 14px var(--crema-jardin);
   pointer-events: none;
@@ -672,7 +672,7 @@ body {
 .bienvenida-texto {
   max-width: 1100px;
   margin: 0;
-  font: 400 clamp(32px, 5.4vw, 84px)/1.45 "Beth Ellen", cursive;
+  font: 400 clamp(32px, 5.4vw, 84px)/1.45 "Lletra de Palo", cursive;
   text-align: center;
   text-shadow: 0 1px 3px #1d261d80, 0 0 18px #1d261d40;
   text-wrap: balance;
@@ -994,7 +994,7 @@ body {
   left: 0;
   right: 0;
   margin: 0;
-  font: 400 clamp(14px, 2.6vh, 28px)/1.4 "Beth Ellen", cursive;
+  font: 400 clamp(14px, 2.6vh, 28px)/1.4 "Lletra de Palo", cursive;
   text-align: center;
   opacity: .92;
 }
@@ -1149,7 +1149,7 @@ body {
 }
 
 .carpeta-pie {
-  font: 400 1.25cqw/1.5 "Beth Ellen", cursive;
+  font: 400 1.25cqw/1.5 "Lletra de Palo", cursive;
   color: #3d4128;
   text-align: center;
 }
@@ -1255,7 +1255,7 @@ body {
 
 .carpeta-campos dd {
   margin: .4cqw 0 0 .6cqw;
-  font: 400 1.5cqw/1.6 "Beth Ellen", cursive;
+  font: 400 1.5cqw/1.6 "Lletra de Palo", cursive;
   color: #2b2f45;
 }
 
@@ -1507,7 +1507,7 @@ body {
   transform-origin: left bottom;
   transform: rotate(-90deg) translateY(100%);
   color: var(--oliva-hoja);
-  font: 400 min(26cqw, calc(118cqw / (var(--letras, 7) * .8)))/1.3 "Beth Ellen", cursive;
+  font: 400 min(26cqw, calc(118cqw / (var(--letras, 7) * .8)))/1.3 "Lletra de Palo", cursive;
   white-space: nowrap;
   text-shadow: -.25cqw -.25cqw 0 #9a9f5e, .25cqw .25cqw .2cqw #5d6131;
 }
@@ -1619,7 +1619,7 @@ body {
 .historia-tira-texto {
   margin: 0;
   color: #2a2622;
-  font: 400 clamp(11px, 1.35vw, 19px)/1.9 "Beth Ellen", cursive;
+  font: 400 clamp(11px, 1.35vw, 19px)/1.9 "Lletra de Palo", cursive;
 }
 
 .historia-grande-cerrar {
@@ -1758,7 +1758,7 @@ body {
 
 .cartas-carta-texto p {
   margin: 0 0 2.4cqw;
-  font: 400 3cqw/1.75 "Lletra de Palo", "Beth Ellen", cursive;
+  font: 400 3cqw/1.75 "Lletra de Palo", cursive;
 }
 
 .cartas-nota {
@@ -1774,7 +1774,7 @@ body {
   background-position: 0 2.6cqw;
   box-shadow: 0 3px 10px #1d261d26;
   color: #2a2724;
-  font: 400 3.1cqw/4.6cqw "Lletra de Palo", "Beth Ellen", cursive;
+  font: 400 3.1cqw/4.6cqw "Lletra de Palo", cursive;
   transform: rotate(-4deg);
   pointer-events: none;
 }
@@ -1822,7 +1822,7 @@ body {
 
 .carta-abierta-papel p {
   margin: 0 0 1.3cqw;
-  font: 400 2.65cqw/1.5 "Lletra de Palo", "Beth Ellen", cursive;
+  font: 400 2.65cqw/1.5 "Lletra de Palo", cursive;
 }
 
 .carta-abierta-foto {
@@ -1913,4 +1913,42 @@ body {
 .cartas-fotomaton:focus-visible {
   outline: 2px solid #8a7f70;
   outline-offset: 4px;
+}
+
+/* Margen común del jardín: misma distancia arriba que a los lados. */
+.inicio {
+  --margen-jardin: clamp(18px, 2.4vw, 32px);
+}
+
+.jardin-titulo {
+  position: absolute;
+  top: var(--margen-jardin);
+  left: var(--margen-jardin);
+  z-index: 5;
+  margin: 0;
+  color: #24212b;
+  font: 400 20px/1 "Lletra de Palo", cursive;
+}
+
+.jardin-menu {
+  top: var(--margen-jardin);
+  right: var(--margen-jardin);
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.jardin-menu .sobre-abrir {
+  padding: 0;
+  line-height: 1;
+}
+
+.jardin-cabecera {
+  padding: calc(var(--margen-jardin) + 34px) var(--margen-jardin) 0 !important;
+}
+
+/* La postal de mamá se abre sobre el jardín sin desenfocarlo. */
+.postal-sobre::backdrop {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }

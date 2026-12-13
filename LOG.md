@@ -342,3 +342,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Provisional.** El fotomatón muestra lirios en blanco y negro hasta recibir las fotos de flores de la autora.
 - **Archivos.** `index.html`, `style.css`, `script.js`, `fonts/LletraDePalo4.woff2` y `fotos/lirios.png`.
 - **Correcciones.** El jardín se cortaba por los lados en pantallas de más de 1440 px de ancho porque la página tenía un ancho máximo. Lo retiré y ahora ocupa toda la pantalla. La carta ya no se abre al pasar el ratón: la carta y el fotomatón se levantan al pasar por encima y la carta completa se abre al hacer clic en cualquiera de los dos.
+
+### Tipografía propia, título y márgenes
+
+- **Tipografía.** Lletra de Palo, la letra que escribió la autora, sustituye a Beth Ellen en todos los textos manuscritos: bienvenida, cita, nombres de las flores, carpeta y hojas de Historias, tira de papel y cartas.
+- **Título.** Arriba a la izquierda del jardín hay un título pequeño y fijo, «Una Flor de Regalo», que no desaparece al explorar.
+- **Márgenes.** El título, «Historias» y «Kleine-Levin» usan la misma distancia al borde superior y al lateral.
+- **Postal.** El jardín ya no se desenfoca al abrir la postal de mamá.
