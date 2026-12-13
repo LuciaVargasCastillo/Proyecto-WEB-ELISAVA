@@ -2101,9 +2101,9 @@ body {
   top: 4%;
   bottom: 4%;
   z-index: 1;
-  width: 46.5%;
+  width: 42%;
   background: var(--hoja);
-  box-shadow: 2px 0 0 #dcd7cb, 4px 0 0 #f7f5ef, 6px 0 0 #d6d1c4, 8px 0 0 #f4f1ea, 10px 0 0 #d1ccbe, 0 3px 6px #00000025;
+  box-shadow: 2.5px -0px 0 #d9d4c7, 5.0px 1px 0 #f8f6f0, 7.5px 0px 0 #cfc9bb, 10.0px -1px 0 #f3f0e8, 12.5px 0px 0 #d6d0c2, 15.0px 1px 0 #faf8f3, 17.5px -0px 0 #cbc5b6, 20.0px 1px 0 #f1eee6, 22.5px 0px 0 #d3cdbf, 25.0px -1px 0 #f7f5ef, 27.5px 0px 0 #c8c2b2, 0 4px 8px #00000030;
 }
 
 .album-relleno--dcha {
@@ -2112,7 +2112,7 @@ body {
 
 .album-relleno--izq {
   right: 50%;
-  box-shadow: -2px 0 0 #dcd7cb, -4px 0 0 #f7f5ef, -6px 0 0 #d6d1c4, -8px 0 0 #f4f1ea, -10px 0 0 #d1ccbe, 0 3px 6px #00000025;
+  box-shadow: -2.5px -0px 0 #d9d4c7, -5.0px 1px 0 #f8f6f0, -7.5px 0px 0 #cfc9bb, -10.0px -1px 0 #f3f0e8, -12.5px 0px 0 #d6d0c2, -15.0px 1px 0 #faf8f3, -17.5px -0px 0 #cbc5b6, -20.0px 1px 0 #f1eee6, -22.5px 0px 0 #d3cdbf, -25.0px -1px 0 #f7f5ef, -27.5px 0px 0 #c8c2b2, 0 4px 8px #00000030;
 }
 
 .album-historia,
@@ -2140,14 +2140,14 @@ body {
 
 /* Cada hoja es una funda de plástico con la foto dentro; las de abajo asoman un poco más. */
 .album-hoja {
-  --ancho: calc(36.5% + var(--i, 0) * 1.15%);
+  --ancho: calc(33% + var(--i, 0) * 1.7%);
   top: calc(6% + (6 - var(--i, 0)) * .35%);
   bottom: calc(6% + (6 - var(--i, 0)) * .35%);
   width: var(--ancho);
   padding: 2.2cqw 1.6cqw;
   background: rgb(250 249 245 / .92);
   border: 1px solid rgb(255 255 255 / .85);
-  box-shadow: 1px 0 0 #cfcabd, 0 2px 5px #00000030;
+  box-shadow: 1px 0 0 #cfcabd, 3px 0 0 rgb(255 255 255 / .6), 0 2px 6px #00000035;
   transform-origin: left center;
   transform-style: preserve-3d;
   transition: transform .42s cubic-bezier(.45, .05, .35, 1);
