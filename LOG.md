@@ -352,3 +352,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Familia completa.** Lletra de Palo se carga con sus cuatro estilos: regular, cursiva, negrita y negrita cursiva.
 - **Bienvenida.** La frase de entrada va en negrita cursiva y cambia a «Te doy la bienvenida a mi jardín de flores», sin marca de género y con tono cercano.
 - **Nombres de las flores.** Pasan a Lletra de Palo en negrita y a 24 px.
+
+### Historias · Fotos que pasan y se dan la vuelta
+
+- **Animación.** Al abrir Historias, las cuatro fotos aparecen en el centro y van cayendo una tras otra sobre un montón, como cuando se pasan copias de fotos. Después se reparten a su sitio en la carpeta, aparecen la carpeta y la ficha, y todo queda quieto. No se pudo ver el vídeo de referencia de Pinterest; la animación se basa en la descripción de la autora.
+- **Historias.** Al hacer clic en una foto, se da la vuelta y muestra por detrás la historia de esa persona en Lletra de Palo. Otro clic la devuelve a la foto. Textos: versiones cortas redactadas con la autora; en el caso de mamá, un fragmento de su carta.
+- **Guardado.** El zoom a la foto grande (opción B) y a la hoja verde (opción A) siguen con `?historia=b` y `?historia=a`.
+- **Archivos.** `index.html`, `style.css` y `script.js`.

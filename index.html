@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=38">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -128,20 +128,22 @@
         <svg class="carpeta-estrella carpeta-estrella--1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/></svg>
         <svg class="carpeta-estrella carpeta-estrella--2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/></svg>
         <svg class="carpeta-estrella carpeta-estrella--3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z"/></svg>
-        <button type="button" class="carpeta-pieza carpeta-pieza--ana" data-historia-nombre="Ana" data-tira="70%" data-historia-vinculo="Mi amiga" aria-haspopup="dialog" aria-label="Leer la historia de mi amiga, Ana" style="--encuadre: 50% 40%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--ana" data-historia-nombre="Ana" aria-pressed="false" data-tira="70%" data-historia-vinculo="Mi amiga" aria-label="Dar la vuelta a la foto y leer la historia de mi amiga, Ana" style="--encuadre: 50% 40%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-amiga-1">
               <img src="fotos/historias/amiga-1.jpg" alt="Mi amiga Ana" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi amiga</span>
             </span>
+            <span class="historia-foto-reverso carpeta-reverso" aria-hidden="true">Ana, te conozco desde hace dos años y este 2026 ha sido el primero en que has vivido mi enfermedad de cerca. En tan poco tiempo me has demostrado muchísimo: cómo te preocupas, cómo me cuidas, cómo me entiendes y cómo me ayudas.</span>
           </span>
         </button>
-        <button type="button" class="carpeta-pieza carpeta-pieza--gonzalo" data-historia-nombre="Gonzalo" data-tira="34%" data-historia-vinculo="Mi pareja" aria-haspopup="dialog" aria-label="Leer la historia de mi pareja, Gonzalo" style="--encuadre: 48% 50%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--gonzalo" data-historia-nombre="Gonzalo" aria-pressed="false" data-tira="34%" data-historia-vinculo="Mi pareja" aria-label="Dar la vuelta a la foto y leer la historia de mi pareja, Gonzalo" style="--encuadre: 48% 50%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-pareja-1">
               <img src="fotos/historias/pareja-1.jpg" alt="Mi pareja Gonzalo en una ventana" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi pareja</span>
             </span>
+            <span class="historia-foto-reverso carpeta-reverso" aria-hidden="true">Gonzalo, te conozco de toda la vida y hace dos años empezamos juntos. Este año has vivido todo esto de cerca y sé que no ha sido fácil. A veces no sabías cómo reaccionar, pero siempre estabas cuando te necesitaba.</span>
           </span>
         </button>
         <div class="carpeta-ficha">
@@ -155,21 +157,23 @@
             <div><dt>MI PADRE</dt><dd>Francisco</dd></div>
           </dl>
         </div>
-        <button type="button" class="carpeta-pieza carpeta-pieza--mama" data-historia-nombre="Susana" data-tira="66%" data-historia-vinculo="Mi madre" aria-haspopup="dialog" aria-label="Leer la historia de mi madre, Susana" style="--encuadre: 55% 35%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--mama" data-historia-nombre="Susana" aria-pressed="false" data-tira="66%" data-historia-vinculo="Mi madre" aria-label="Dar la vuelta a la foto y leer la historia de mi madre, Susana" style="--encuadre: 55% 35%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-madre-1">
               <svg class="carpeta-clip" viewBox="0 0 40 120" aria-hidden="true"><path d="M27 34 V92 a10 10 0 0 1 -20 0 V20 a13 13 0 0 1 26 0 V84 a5 5 0 0 1 -10 0 V34"/></svg>
               <img src="fotos/historias/madre-1.jpg" alt="Mi madre en el campo" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi madre</span>
             </span>
+            <span class="historia-foto-reverso carpeta-reverso" aria-hidden="true">Mamá, gracias por estar hasta cuando yo no puedo estar, por cuidarme y por acompañarme en mis días más difíciles. Saber que estás ahí me da mucha tranquilidad.</span>
           </span>
         </button>
-        <button type="button" class="carpeta-pieza carpeta-pieza--papa" data-historia-nombre="Francisco" data-tira="70%" data-historia-vinculo="Mi padre" aria-haspopup="dialog" aria-label="Leer la historia de mi padre, Francisco" style="--encuadre: 45% 40%">
+        <button type="button" class="carpeta-pieza carpeta-pieza--papa" data-historia-nombre="Francisco" aria-pressed="false" data-tira="70%" data-historia-vinculo="Mi padre" aria-label="Dar la vuelta a la foto y leer la historia de mi padre, Francisco" style="--encuadre: 45% 40%">
           <span class="historia-foto-interior">
             <span class="historia-foto-anverso carpeta-anverso" id="historia-anverso-padre-1">
               <img src="fotos/historias/padre-1.jpg" alt="Mi padre con un perro" loading="lazy" decoding="async">
               <span class="carpeta-pie">Mi padre</span>
             </span>
+            <span class="historia-foto-reverso carpeta-reverso" aria-hidden="true">Papá, te vino todo de golpe y te costaba creerlo. Sé que verme así te pone muy nervioso, pero nunca te has ido. Venías conmigo a todos los médicos, me defendías siempre y me has ayudado en todo.</span>
           </span>
         </button>
       </div>
@@ -270,6 +274,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=37"></script>
+  <script src="script.js?v=38"></script>
 </body>
 </html>

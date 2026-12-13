@@ -974,8 +974,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
       animation.onfinish = finish;
     }
 
-    for (const button of panel.querySelectorAll('[data-historia-nombre]')) {
-      button.addEventListener('click', () => openStory(button));
+    // El zoom solo se usa en las opciones guardadas (?historia=a o ?historia=b).
+    if (['a', 'b'].includes(new URLSearchParams(location.search).get('historia'))) {
+      for (const button of panel.querySelectorAll('[data-historia-nombre]')) {
+        button.addEventListener('click', () => openStory(button));
+      }
     }
     close.addEventListener('click', closeStory);
     zoom.addEventListener('click', event => {
@@ -1032,5 +1035,67 @@ function writeByHand(element, text, start = 0, speed = 1) {
       letter.focus({ preventScroll: true });
     });
     postcard.addEventListener('close', reset);
+  }
+}
+
+// Historias: las fotos pasan una tras otra sobre un montón, se reparten por la carpeta
+// y se quedan quietas; al hacer clic, cada una se da la vuelta y cuenta su historia.
+{
+  const panel = document.querySelector('#ventana-historias');
+  const savedZoom = ['a', 'b'].includes(new URLSearchParams(location.search).get('historia'));
+  if (panel && !savedZoom) {
+    const scene = panel.querySelector('.carpeta-escena');
+    const pieces = [...panel.querySelectorAll('.carpeta-pieza')];
+    const extras = [...panel.querySelectorAll('.carpeta-ficha, .carpeta-fondo, .carpeta-estrella')];
+    let running = [];
+
+    for (const piece of pieces) {
+      piece.addEventListener('click', () => {
+        const turned = piece.getAttribute('aria-pressed') !== 'true';
+        piece.setAttribute('aria-pressed', String(turned));
+        piece.querySelector('.historia-foto-anverso').setAttribute('aria-hidden', String(turned));
+        piece.querySelector('.historia-foto-reverso').setAttribute('aria-hidden', String(!turned));
+      });
+    }
+
+    function shuffleIn() {
+      running.forEach(animation => animation.cancel());
+      running = [];
+      for (const piece of pieces) piece.setAttribute('aria-pressed', 'false');
+      if (reducedMotion.matches) return;
+      const box = scene.getBoundingClientRect();
+      const centerX = box.left + box.width / 2;
+      const centerY = box.top + box.height / 2;
+      const total = 2600;
+      pieces.forEach((piece, index) => {
+        const rect = piece.getBoundingClientRect();
+        const style = getComputedStyle(piece);
+        const final = style.transform === 'none' ? 'none' : style.transform;
+        const dx = centerX - (rect.left + rect.width / 2);
+        const dy = centerY - (rect.top + rect.height / 2);
+        const tilt = [-7, 5, -3, 8][index % 4];
+        const pile = `translate(${dx}px, ${dy}px) rotate(${tilt}deg)`;
+        const lifted = `translate(${dx}px, ${dy - 26}px) rotate(${tilt / 2}deg) scale(1.06)`;
+        const turn = .14 + index * .13;
+        running.push(piece.animate([
+          { offset: 0, transform: pile, opacity: 0, zIndex: 10 },
+          { offset: turn - .05, transform: `translate(${dx}px, ${dy + 60}px) rotate(${tilt}deg)`, opacity: 0, zIndex: 20 + index },
+          { offset: turn, transform: lifted, opacity: 1, zIndex: 20 + index },
+          { offset: turn + .06, transform: pile, opacity: 1, zIndex: 20 + index },
+          { offset: .72, transform: pile, opacity: 1, zIndex: 20 + index },
+          { offset: 1, transform: final, opacity: 1, zIndex: Number(style.zIndex) || 1 },
+        ], { duration: total + index * 90, easing: 'ease-in-out' }));
+      });
+      for (const extra of extras) {
+        running.push(extra.animate([{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1 }], { duration: total, easing: 'ease-out' }));
+      }
+    }
+
+    for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
+      opener.addEventListener('click', () => requestAnimationFrame(shuffleIn));
+    }
+    panel.addEventListener('close', () => {
+      for (const piece of pieces) piece.setAttribute('aria-pressed', 'false');
+    });
   }
 }

@@ -1978,3 +1978,41 @@ body {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* Historias: cada foto se da la vuelta al hacer clic y muestra su historia. */
+.carpeta-pieza[aria-pressed="true"] {
+  z-index: 9;
+  transform: rotate(0deg) scale(1.06);
+}
+
+.carpeta-pieza[aria-pressed="true"] .historia-foto-interior {
+  transform: rotateY(180deg);
+}
+
+.carpeta-reverso {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 1.4cqw !important;
+  background: #fbf8f1;
+  color: #2a2724;
+  font: 400 1.12cqw/1.45 "Lletra de Palo", cursive !important;
+  text-align: left;
+  overflow: hidden;
+}
+
+.carpeta-pieza--ana .carpeta-reverso {
+  background: #dfe9f5;
+  font-size: 1.02cqw !important;
+}
+
+.carpeta-pieza--mama .carpeta-reverso {
+  background: #dbe7f3;
+  font-size: 1.25cqw !important;
+}
+
+.carpeta-pieza--papa .carpeta-reverso {
+  font-size: 1.02cqw !important;
+  box-shadow: inset 0 0 0 .7cqw #fbf8f1, inset 0 0 0 .8cqw #2a2622, 0 .6cqw 1.6cqw #1d261d38;
+  padding: 1.8cqw !important;
+}
