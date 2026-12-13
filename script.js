@@ -1045,6 +1045,14 @@ function writeByHand(element, text, start = 0, speed = 1) {
     let frame = 0;
     let start = 0;
     let mouse = { x: -1e4, y: -1e4 };
+    // Palabras de una conversación normal con mamá: aparecen donde pasa el ratón.
+    const phrases = ['te quiero', '¿dónde nos vemos?', '¿cuánto te queda?', 'para comer', 'sopa', 'comprar',
+      '¿has comido?', 'ya voy', 'llámame', '¿cómo estás?', 'un beso', '¿qué cenamos?', 'avísame al llegar',
+      'abrígate', 'te recojo', 'pan', 'fruta', '¿a qué hora?', 'buenas noches', 'descansa', 'voy de camino',
+      'vale', 'mañana', 'médico', 'cuídate', '¿necesitas algo?', 'estoy aquí', 'leche', 'ya he llegado',
+      'buenos días', 'mamá', 'la compra', '¿vienes?', 'a las dos', 'tortilla', 'un abrazo'];
+    let words = [];
+    let lastWord = { x: -1e4, y: -1e4, t: 0 };
 
     const load = src => {
       if (!cache.has(src)) {
@@ -1109,6 +1117,18 @@ function writeByHand(element, text, start = 0, speed = 1) {
         ctx.arc(x, y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      words = words.filter(word => now - word.born < word.life);
+      for (const word of words) {
+        const age = now - word.born;
+        const fade = Math.min(1, age / 350, (word.life - age) / 900);
+        ctx.font = word.font;
+        ctx.fillStyle = `rgba(${word.color[0]}, ${word.color[1]}, ${word.color[2]}, ${.9 * fade})`;
+        ctx.fillText(word.text, word.x, word.y - age / 400);
+      }
+      ctx.restore();
       frame = requestAnimationFrame(draw);
     }
 
@@ -1132,6 +1152,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
     function close() {
       cancelAnimationFrame(frame);
+      words = [];
       stage.hidden = true;
     }
 
@@ -1148,6 +1169,28 @@ function writeByHand(element, text, start = 0, speed = 1) {
     canvas.addEventListener('pointermove', event => {
       const box = canvas.getBoundingClientRect();
       mouse = { x: event.clientX - box.left, y: event.clientY - box.top };
+      const now = performance.now();
+      const moved = Math.hypot(mouse.x - lastWord.x, mouse.y - lastWord.y);
+      if (moved < 26 || now - lastWord.t < 90 || now - start < 3000) return;
+      // Solo sobre la flor: busca el punto más cercano y usa su color.
+      let near = null, best = 900;
+      for (const p of dots) {
+        const d = (p.tx - mouse.x) ** 2 + (p.ty - mouse.y) ** 2;
+        if (d < best) { best = d; near = p; }
+      }
+      if (!near) return;
+      lastWord = { x: mouse.x, y: mouse.y, t: now };
+      const size = Math.round(Math.max(11, canvas.clientWidth / 48) * (.85 + Math.random() * .4));
+      words.push({
+        text: phrases[Math.floor(Math.random() * phrases.length)],
+        x: mouse.x + (Math.random() - .5) * 70,
+        y: mouse.y + (Math.random() - .5) * 44,
+        color: near.color,
+        font: `${Math.random() < .5 ? 'italic ' : ''}400 ${size}px "Bodoni Moda", Didot, serif`,
+        born: now,
+        life: 3800 + Math.random() * 1800
+      });
+      if (words.length > 140) words.shift();
     });
     canvas.addEventListener('pointerleave', () => { mouse = { x: -1e4, y: -1e4 }; });
     sheet.closest('dialog')?.addEventListener('close', close);
