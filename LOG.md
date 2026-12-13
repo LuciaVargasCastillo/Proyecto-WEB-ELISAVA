@@ -474,3 +474,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flor «Antes» mezclada.** En la zona donde se juntan los rosas y los verdes, los puntos se mezclan un poco en lugar de cortar de golpe.
 - **Palabras de mamá.** En la flor «Antes», al pasar el ratón por encima aparecen palabras de una conversación normal con mamá («te quiero», «¿dónde nos vemos?», «sopa», «comprar»…) en el color del punto más cercano; suben un poco y se desvanecen.
 - **Bodoni.** Todos los textos que no están escritos a mano pasan a Bodoni Moda (Google Fonts).
+- **Aparición orgánica.** La flor crece de abajo arriba con ruido; los rosas van algo por delante de los verdes pero se solapan, sin corte.

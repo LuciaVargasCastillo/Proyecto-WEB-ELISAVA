@@ -1070,8 +1070,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const left = (width - data.w * scale) / 2 - width * .04;
       const base = height - data.h * scale;
       return data.p.map(([x, y, red, size, dark]) => {
-        // Los negros (Lucía) empiezan cuando casi todos los rojos (mamá) ya han llegado.
-        const order = red ? Math.random() * 1200 : 2100 + Math.random() * 1300;
+        // La flor crece de abajo arriba, como una ola con ruido; los rosas (mamá) van un poco
+        // por delante de los verdes (Lucía), pero se solapan para que no haya corte.
+        const grow = (1 - y / data.h) * 1900;
+        const order = grow + Math.random() * 900 + (red ? 0 : 550 + Math.random() * 500);
         const tx = left + x * scale;
         const ty = base + y * scale;
         const angle = Math.random() * Math.PI * 2;
