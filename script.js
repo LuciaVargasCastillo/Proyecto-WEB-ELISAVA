@@ -1028,3 +1028,148 @@ function writeByHand(element, text, start = 0, speed = 1) {
     reset();
   }
 }
+
+// Flores de mamá: al pulsar una flor se abre un lienzo donde la flor aparece hecha de letras
+// (como un póster ASCII). Las letras llegan desde todas partes, se colocan y luego titilan
+// y se mecen; el ratón las aparta un poco.
+{
+  const sheet = document.querySelector('.carta-flores');
+  const stage = sheet?.querySelector('.flor-lienzo');
+  if (stage) {
+    const canvas = stage.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const ramp = ' .\'`:-~=+*xo#%@';
+    const red = [184, 34, 43];
+    const ink = [34, 31, 32];
+    let particles = [];
+    let frame = 0;
+    let start = 0;
+    let mouse = { x: -1e4, y: -1e4 };
+    const cache = new Map();
+
+    const load = src => cache.get(src) || cache.set(src, new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.src = src;
+    })).get(src);
+
+    function build(image, width, height, cell) {
+      const cols = Math.floor(width / cell);
+      const rows = Math.floor(height / cell);
+      const scale = Math.min(cols / image.width, rows / image.height) * .9;
+      const w = Math.max(1, Math.round(image.width * scale));
+      const h = Math.max(1, Math.round(image.height * scale));
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const o = off.getContext('2d', { willReadFrequently: true });
+      o.drawImage(image, 0, 0, w, h);
+      const data = o.getImageData(0, 0, w, h).data;
+      const left = (cols - w) / 2;
+      const top = (rows - h) / 2;
+      const list = [];
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          const dark = 1 - (r * .3 + g * .59 + b * .11) / 255;
+          const sat = max ? (max - min) / max : 0;
+          const amount = Math.max(dark, sat * .9);
+          if (amount < .07) continue;
+          const tx = (left + x + .5) * cell;
+          const ty = (top + y + .5) * cell;
+          list.push({
+            tx, ty,
+            x: Math.random() * width,
+            y: Math.random() * height,
+            amount,
+            color: sat > .22 ? red : ink,
+            alpha: Math.min(1, .25 + amount * 1.3),
+            delay: Math.random() * 700 + (1 - y / h) * 500,
+            phase: Math.random() * Math.PI * 2,
+            sway: (1 - y / h),
+            char: ramp[Math.min(ramp.length - 1, 1 + Math.floor(amount * (ramp.length - 1)))]
+          });
+        }
+      }
+      return list;
+    }
+
+    function draw(now) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const t = now - start;
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        const k = Math.min(1, Math.max(0, (t - p.delay) / 1400));
+        const ease = 1 - Math.pow(1 - k, 3);
+        let x = p.x + (p.tx - p.x) * ease;
+        let y = p.y + (p.ty - p.y) * ease;
+        if (k >= 1) {
+          x += Math.sin(t / 900 + p.phase + p.ty / 60) * 2.2 * p.sway;
+          y += Math.cos(t / 1300 + p.phase) * .6 * p.sway;
+          const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < 3600) {
+            const push = (1 - d2 / 3600) * 14;
+            const d = Math.sqrt(d2) || 1;
+            x += dx / d * push;
+            y += dy / d * push;
+          }
+          if (Math.random() < .025) {
+            const step = Math.round((Math.random() - .5) * 4);
+            const base = ramp.indexOf(p.char);
+            p.char = ramp[Math.max(1, Math.min(ramp.length - 1, base + step))];
+          }
+        }
+        ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${p.alpha * (.35 + .65 * ease)})`;
+        ctx.fillText(p.char, x, y);
+      }
+      frame = requestAnimationFrame(draw);
+    }
+
+    async function open(src) {
+      stage.hidden = false;
+      const image = await load(src);
+      const ratio = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const cell = Math.max(5, Math.round(width / 95));
+      ctx.font = `${cell * 1.25}px "Courier New", ui-monospace, monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      particles = build(image, width, height, cell);
+      if (reducedMotion.matches) particles.forEach(p => { p.x = p.tx; p.y = p.ty; p.delay = 0; });
+      cancelAnimationFrame(frame);
+      start = performance.now() - (reducedMotion.matches ? 5000 : 0);
+      frame = requestAnimationFrame(draw);
+      stage.querySelector('.flor-lienzo-cerrar').focus({ preventScroll: true });
+    }
+
+    function close() {
+      cancelAnimationFrame(frame);
+      stage.hidden = true;
+    }
+
+    for (const button of sheet.querySelectorAll('.carta-flores-flor')) {
+      button.addEventListener('click', event => {
+        event.stopPropagation();
+        open(button.dataset.lienzo);
+      });
+    }
+    stage.querySelector('.flor-lienzo-cerrar').addEventListener('click', event => {
+      event.stopPropagation();
+      close();
+    });
+    canvas.addEventListener('pointermove', event => {
+      const box = canvas.getBoundingClientRect();
+      mouse = { x: event.clientX - box.left, y: event.clientY - box.top };
+    });
+    canvas.addEventListener('pointerleave', () => { mouse = { x: -1e4, y: -1e4 }; });
+    sheet.closest('dialog')?.addEventListener('close', close);
+    new MutationObserver(() => { if (sheet.hidden) close(); }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
+  }
+}

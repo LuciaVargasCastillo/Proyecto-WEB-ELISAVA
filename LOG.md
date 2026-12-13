@@ -463,3 +463,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Carta de mamá a 24 px.** El texto pasa a 24 px; la hoja crece hasta casi toda la pantalla, el texto ocupa lo que necesita arriba y la foto llena el resto.
 - **Flor del medio cambiada.** Nueva imagen de lirio rosa en flores-mama-2.jpg.
 - **Flores sin recortar.** Las flores de la tira y de la hoja se ven enteras.
+- **Flores animadas.** Al pulsar cada una de las tres flores se abre un lienzo (canvas) donde la flor aparece hecha de letras, como un póster ASCII: las letras llegan desde todas partes, se colocan, titilan y se mecen; el ratón las aparta. La primera usa la flor de puntos rojos y negros de Lucía (fotos/flor-mama-puntos.png).
