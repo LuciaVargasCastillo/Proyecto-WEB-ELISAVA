@@ -1130,6 +1130,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
           x: tx + Math.cos(angle) * far,
           y: ty + Math.sin(angle) * far,
           r: Math.max(.6, size * scale),
+          ci: red,
           color: palette ? palette[red] : colors[red],
           alpha: Math.min(1, .35 + dark * 1.1),
           delay: order,
@@ -1206,7 +1207,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       words = words.filter(word => now - word.born < word.life);
       for (const word of words) {
         const age = now - word.born;
-        const fade = Math.min(1, age / 450, (word.life - age) / 600);
+        const fade = Math.min(1, age / (word.quick ? 180 : 450), (word.life - age) / 600);
         ctx.font = word.font;
         ctx.fillStyle = `rgba(${word.color[0]}, ${word.color[1]}, ${word.color[2]}, ${.9 * fade})`;
         ctx.fillText(word.text, word.x, word.y);
@@ -1285,7 +1286,8 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       const moved = Math.hypot(mouse.x - lastWord.x, mouse.y - lastWord.y);
       // Una palabra cada medio segundo como mucho y, como máximo, tres a la vez.
       if (silent) return;
-      if (moved < 30 || now - lastWord.t < 520 || words.length >= 3 || now - start < settle - 1000) return;
+      if (own ? (moved < 18 || now - lastWord.t < 220 || words.length >= 4 || now - start < 1200)
+        : (moved < 30 || now - lastWord.t < 520 || words.length >= 3 || now - start < settle - 1000)) return;
       // Solo sobre la flor: busca el punto más cercano y usa su color.
       let near = null, best = 900;
       for (const p of dots) {
@@ -1297,7 +1299,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       const size = Math.round(Math.max(11, canvas.clientWidth / 48) * (.85 + Math.random() * .4));
       // Las palabras salen a los lados de la flor (no encima), a la altura del ratón.
       const pick = list => list[Math.floor(Math.random() * list.length)];
-      const mom = palette ? near.color === palette[0] : near.color === colors[1];
+      const mom = palette ? near.ci === 0 : near.ci === 1;
       const text = own ? pick(own[mode][mom ? 'otro' : 'yo']) : mode === 'durante' ? (mom ? pick(duringMom) : pick(duringMe))
         : mode === 'despues' ? (mom ? pick(afterMom) : pick(afterMe))
         : (Math.random() < .55 ? pick(love) : pick(phrases));
@@ -1322,6 +1324,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
         color: near.color,
         font: `${Math.random() < .5 ? 'italic ' : ''}400 ${size}px "Bodoni Moda", Didot, serif`,
         born: now,
+        quick: !!own,
         life: 1500 + Math.random() * 500
       });
       if (words.length > 140) words.shift();
