@@ -5356,3 +5356,13 @@ span.carta-flores-flor:hover {
   -webkit-backdrop-filter: blur(7px);
   background: rgb(250 245 228 / .25);
 }
+
+/* Título y leyenda siempre legibles aunque la flor pase por detrás. */
+.flor-lienzo-cabecera,
+.flor-lienzo-leyenda {
+  z-index: 2;
+  padding: .5em .7em;
+  margin: -.5em -.7em;
+  background: rgb(240 233 215 / .82);
+  border-radius: 2px;
+}
