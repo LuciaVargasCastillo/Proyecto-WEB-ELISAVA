@@ -922,42 +922,78 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias con la plantilla de carpeta: las fotos caen al azar en las dos páginas y se superponen.
+// Historias: álbum abierto inclinado en el centro. Las fotos aparecen una a una,
+// al azar en la página izquierda o en la derecha, encajadas en su perspectiva.
 {
   const panel = document.querySelector('#ventana-historias');
-  const prints = [...(panel?.querySelectorAll('.copia') ?? [])];
-  const pages = [...(panel?.querySelectorAll('.plantilla-pagina') ?? [])];
-  if (prints.length && pages.length) {
+  const scene = panel?.querySelector('.escena');
+  if (scene) {
     const controls = panel.querySelector('.album-controles');
-    const step = 600;
+    const pages = [...scene.querySelectorAll('.escena-pagina')];
+    const photos = scene.dataset.fotos.split('|').map(item => {
+      const [src, style] = item.split('::');
+      return { src, style: (style || '').split(' ').filter(Boolean) };
+    });
+    const step = 750;
+    const base = { width: 818, height: 646 };
     let timers = [];
-    const between = (min, max) => min + Math.random() * (max - min);
+
+    // Matriz que lleva un cuadrado de 100 × 100 a las cuatro esquinas de la página.
+    function quadMatrix(points) {
+      const [x0, y0, x1, y1, x2, y2, x3, y3] = points;
+      const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2;
+      const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+      const den = dx1 * dy2 - dx2 * dy1;
+      const g = (sx * dy2 - dx2 * sy) / den;
+      const h = (dx1 * sy - sx * dy1) / den;
+      const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, c = x0;
+      const d = y1 - y0 + g * y1, e = y3 - y0 + h * y3, f = y0;
+      const k = 100;
+      return `matrix3d(${a / k},${d / k},0,${g / k},${b / k},${e / k},0,${h / k},0,0,1,0,${c},${f},0,1)`;
+    }
+
+    function placePages() {
+      const scale = scene.clientWidth / base.width;
+      for (const page of pages) {
+        const points = page.dataset.quad.split(/[ ,]+/).map(Number).map(value => value * scale);
+        page.style.transform = quadMatrix(points);
+      }
+    }
+
+    function show(page, photo) {
+      const [front, back] = [...page.querySelectorAll('.escena-foto')].sort((a, b) => b.classList.contains('visible') - a.classList.contains('visible'));
+      back.className = 'escena-foto ' + photo.style.join(' ');
+      back.src = photo.src;
+      back.classList.add('visible');
+      front.classList.remove('visible');
+    }
 
     function reset() {
       timers.forEach(clearTimeout);
       timers = [];
-      prints.forEach(print => print.classList.remove('visible'));
+      for (const image of scene.querySelectorAll('.escena-foto')) {
+        image.className = 'escena-foto';
+        image.removeAttribute('src');
+      }
       if (controls) controls.hidden = true;
     }
 
     function play() {
       reset();
-      const order = [...prints].sort(() => Math.random() - .5);
-      order.forEach((print, index) => {
-        const page = pages[Math.random() < .5 ? 0 : 1];
-        const image = print.querySelector('img');
-        const tall = image.naturalHeight > image.naturalWidth;
-        page.append(print);
-        print.style.setProperty('--w', `${between(tall ? 22 : 32, tall ? 30 : 46).toFixed(1)}%`);
-        print.style.setProperty('--forma', tall ? '3 / 4' : '4 / 3');
-        print.style.setProperty('--x', `${between(18, 82).toFixed(1)}%`);
-        print.style.setProperty('--y', `${between(28, 72).toFixed(1)}%`);
-        print.style.setProperty('--r', `${between(-4, 4).toFixed(1)}deg`);
-        print.style.zIndex = index + 1;
-        timers.push(setTimeout(() => print.classList.add('visible'), reducedMotion.matches ? 0 : 700 + index * step));
+      placePages();
+      const order = [...photos].sort(() => Math.random() - .5);
+      show(pages[0], order[0]);
+      show(pages[1], order[1]);
+      let last = -1;
+      order.slice(2).forEach((photo, index) => {
+        let side = Math.random() < .5 ? 0 : 1;
+        if (side === last && Math.random() < .5) side = 1 - side;
+        last = side;
+        timers.push(setTimeout(() => show(pages[side], photo), reducedMotion.matches ? 0 : 900 + index * step));
       });
     }
 
+    addEventListener('resize', () => { if (panel.open) placePages(); });
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
       opener.addEventListener('click', () => requestAnimationFrame(play));
     }

@@ -417,3 +417,8 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 
 - **Plantilla.** Nueva plantilla de la autora: dos páginas con funda de plástico unidas por anillas en el centro (`fotos/plantilla-album-2.jpg`). Se borraron los textos de la referencia y la página de abajo se dejó vacía copiando la funda de arriba.
 - **Fotos.** Sin paso de página: las 27 fotos caen una a una, en orden y posición aleatorios, en las dos páginas, y se van superponiendo. Cambian cada vez que se abre Historias. Un brillo suave imita el plástico por encima.
+
+### Historias · Álbum abierto con fotos que cambian
+
+- **Plantilla.** Fotografía de un álbum de anillas abierto e inclinado (`fotos/plantilla-album-3.jpg`), centrada sobre el jardín.
+- **Animación.** Como en el vídeo de referencia: cada página muestra una foto a página completa, encajada en la perspectiva de la plantilla. Las 27 fotos aparecen una a una, cada 0,75 s, al azar en la página izquierda o en la derecha, sustituyendo a la anterior. El orden cambia cada vez.
