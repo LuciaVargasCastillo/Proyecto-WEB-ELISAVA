@@ -457,3 +457,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Sin recortar a nadie.** Las fotos horizontales se ven enteras dentro del marco; las verticales llenan el marco.
 - **Postal abierta con una sola cruz.** Se oculta la cruz de cerrar la postal cuando la carta está abierta.
 - **Carta de mamá como postal antigua.** Basada en la plantilla «POST CARD»: arriba la foto de mamá (con el efecto de película) y abajo el dorso con «POST ✿ CARD.», la carta a la izquierda, línea central, sello y «Para mamá». Papel nuevo en alta calidad (fotos/postal-papel.jpg).
+- **Carta de mamá como hoja doblada.** Se cambia la postal antigua por una hoja crema doblada en cuatro (fotos/carta-papel.jpg): arriba la carta escrita en Lletra de Palo, repartida en dos bloques, sobre «Mamá» grande en contorno lila; abajo la foto de mamá como fotocopia lila y negra (fotos/historias/madre-4-fotocopia.jpg) con adornos blancos en las esquinas y un candado de corazón.
