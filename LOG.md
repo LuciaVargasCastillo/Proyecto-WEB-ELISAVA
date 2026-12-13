@@ -442,3 +442,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Color.** Las páginas de la libreta toman el crema de la página de Kleine-Levin (#f1ecd9).
 - **Ritmo por parejas.** Cambia la foto de la izquierda y, 0,26 s después, la de la derecha; cada pareja dura 1,5 s.
 - **Final.** Al acabar el carrusel quedan las cuatro fotos de siempre, dos por página (mamá y Gonzalo a la izquierda, Ana y papá a la derecha). Al pasar el ratón se amplían; al hacer clic se dan la vuelta y muestran la historia de cada persona en Lletra de Palo.
+- **Postal de mamá con sobre real.** El sobre dibujado se cambia por la plantilla de sobre de papel (recortada en dos capas: el fondo con la solapa abierta y el bolsillo delantero). Dentro siguen la carta, la tira de fotomatón con flores y la nota. En el bolsillo, «Mamá» grabado en relieve en lugar del texto de la plantilla.

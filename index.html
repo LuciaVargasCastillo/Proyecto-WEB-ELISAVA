@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=68">
+  <link rel="stylesheet" href="style.css?v=69">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -71,9 +71,7 @@
     <div class="sobre-caja">
       <button type="button" class="cerrar-x sobre-cerrar" aria-label="Cerrar la postal y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       <div class="cartas" aria-label="Sobre con una carta para mamá y fotos de flores">
-        <svg class="cartas-sobre cartas-sobre--fondo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M2 50 L50 45 L98 50 L98 99 L2 99 Z"/>
-        </svg>
+        <img class="cartas-sobre cartas-sobre--fondo" src="fotos/sobre-mama-fondo.png?v=1" alt="" aria-hidden="true">
         <button type="button" class="cartas-fotomaton" aria-label="Abrir la carta para mamá desde la tira de fotomatón con flores">
           <span><img src="fotos/lirios.png" alt="" decoding="async"></span>
           <span><img src="fotos/lirios.png" alt="" decoding="async"></span>
@@ -89,11 +87,8 @@
           </span>
         </button>
         <p class="cartas-nota">Para ti, mamá,<br>con todo lo que no<br>siempre sé decirte.</p>
-        <svg class="cartas-sobre cartas-sobre--frente" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="cartas-lado" d="M2 57 L49 80 L2 99 Z"/>
-          <path class="cartas-lado" d="M98 57 L51 80 L98 99 Z"/>
-          <path class="cartas-base" d="M2 99 L50 71 L98 99 Z"/>
-        </svg>
+        <img class="cartas-sobre cartas-sobre--frente" src="fotos/sobre-mama-frente.png?v=1" alt="" aria-hidden="true">
+        <span class="cartas-relieve" aria-hidden="true">Mamá</span>
       </div>
       <article class="carta-abierta" aria-label="Carta para mamá" hidden>
         <div class="carta-abierta-lirios" aria-hidden="true">
@@ -238,6 +233,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=68"></script>
+  <script src="script.js?v=69"></script>
 </body>
 </html>

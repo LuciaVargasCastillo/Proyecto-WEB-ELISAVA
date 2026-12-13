@@ -3694,3 +3694,70 @@ body {
   text-align: left;
   transform: rotateY(180deg);
 }
+
+/* Postal de mamá: sobre de papel real (plantilla), con la carta, la tira de flores y la nota dentro,
+   y «Mamá» grabado en relieve en la parte delantera. */
+.cartas-sobre {
+  object-fit: fill;
+  filter: none;
+}
+
+.cartas-sobre--fondo {
+  z-index: 0;
+  filter: drop-shadow(0 1.6cqw 2.6cqw #1d261d30);
+}
+
+.cartas-sobre--frente {
+  z-index: 4;
+  filter: drop-shadow(0 -.3cqw .5cqw #1d261d1f);
+}
+
+.cartas-fotomaton {
+  left: 50%;
+  top: 15%;
+  width: 27%;
+  height: 50%;
+  z-index: 1;
+  transform: rotate(-5deg);
+}
+
+.cartas-fotomaton:hover,
+.cartas-fotomaton:focus-visible {
+  transform: translateY(-8%) rotate(-3deg);
+}
+
+.cartas-carta {
+  left: 16%;
+  top: 21%;
+  width: 46%;
+  height: 46%;
+  z-index: 2;
+  transform: rotate(-11deg);
+}
+
+.cartas-carta:hover,
+.cartas-carta:focus-visible {
+  transform: translateY(-8%) rotate(-12deg);
+}
+
+.cartas-nota {
+  left: 33%;
+  top: 41%;
+  width: 36%;
+  transform: rotate(-7deg);
+}
+
+.cartas-relieve {
+  position: absolute;
+  left: 52%;
+  top: 71.5%;
+  z-index: 5;
+  color: #d9d2c0;
+  font: 400 13cqw/1 "Instrument Serif", Georgia, serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: -.12cqw -.12cqw .1cqw #00000030, .14cqw .14cqw .12cqw #ffffffb0;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  pointer-events: none;
+  user-select: none;
+}
