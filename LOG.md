@@ -503,3 +503,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Sobre verde salvia.** El sobre de mamá pasa al verde salvia elegido (#b8c19c). Las flores de datos se dibujan algo más pequeñas y a la izquierda para no chocar con la leyenda.
 - **Palabras de «Durante».** Sobre la parte rosa salen mensajes de mamá («ya llego», «¿cómo estás?», «no te preocupes», «poco a poco», «te quiero», «se está haciendo más largo»…); sobre la verde, los de Lucía («ok», «vale», «lo siento»).
 - **Flores de datos más grandes.** Llegan casi arriba de la hoja.
+- **Sobre más grande.** El sobre con la carta, la nota y la tira se ve un 18 % más grande.

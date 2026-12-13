@@ -5343,3 +5343,9 @@ span.carta-flores-flor:hover {
   color: #b8c19c;
   text-shadow: -.12cqw -.12cqw .1cqw #00000033, .14cqw .14cqw .12cqw #ffffff66;
 }
+
+/* El sobre con sus cosas, un poco más grande (parecido al tamaño de las otras ventanas). */
+.cartas {
+  transform: scale(1.18);
+  transform-origin: 50% 50%;
+}
