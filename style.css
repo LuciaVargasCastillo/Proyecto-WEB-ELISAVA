@@ -4678,3 +4678,12 @@ span.carta-flores-flor:hover {
 
 .carta-flores-fila { top: 10%; width: 21%; }
 .carta-flores-lema { top: 84%; }
+
+/* Tira sin separaciones negras ni texto: las tres fotos seguidas. */
+.carta-flores-fila {
+  top: 50%;
+  gap: 0;
+  padding: 0;
+  background: #fbf9f6;
+  transform: translate(-50%, -50%) rotate(.6deg);
+}
