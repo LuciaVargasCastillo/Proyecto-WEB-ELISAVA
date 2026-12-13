@@ -4488,3 +4488,23 @@ span.carta-flores-flor:hover {
 .carta-flores-flor:focus-visible {
   transform: translateY(-1.5%);
 }
+
+/* Más grandes: cada flor toma la altura y puede pasar un poco al hueco de la vecina. */
+.carta-flores-fila {
+  height: 62%;
+  left: 0;
+  right: 0;
+  gap: 0;
+}
+
+.carta-flores-fila .carta-flores-flor {
+  justify-content: center;
+  overflow: visible;
+  min-width: 0;
+}
+
+.carta-flores-fila img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
