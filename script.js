@@ -1178,9 +1178,16 @@ function writeByHand(element, text, start = 0, speed = 1) {
       stage.hidden = true;
     }
 
+    // Cada flor (antes, durante…) rellena el título, la fecha y la leyenda con sus datos.
+    const label = (selector, text) => stage.querySelectorAll(selector).forEach(node => { node.textContent = text; });
     for (const button of sheet.querySelectorAll('button.carta-flores-flor[data-puntos]')) {
       button.addEventListener('click', event => {
         event.stopPropagation();
+        label('.flor-lienzo-titulo', button.dataset.titulo || '');
+        label('.flor-lienzo-subtitulo', button.dataset.subtitulo || '');
+        label('.flor-lienzo-fecha', button.dataset.fecha || '');
+        label('.flor-momento', button.dataset.momento || '');
+        stage.querySelector('.flor-lienzo-fecha').hidden = !button.dataset.fecha;
         open(button.dataset.puntos);
       });
     }

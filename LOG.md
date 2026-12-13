@@ -499,3 +499,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Pasar página limpio.** La página de los sellos gira hasta ponerse de canto y desaparece; ya no se ve volteada fuera del libro.
 - **Historias: flechas pequeñas y cruz sin fondo.**
 - **Cruces sin fondo.** Todas las cruces de la web son solo la cruz, sin círculo.
+- **Flor de datos «Durante».** La flor del medio abre el mismo lienzo con el nuevo dibujo de puntos (fotos/flor-durante-puntos.json, 5.761 puntos): título «DURANTE», «Flor de datos durante el Kleine-Levin.» y leyenda «durante el Kleine-Levin». El 90 % de la flor es rosa (mamá) y el 10 % verde, abajo, mezclado en la frontera. Falta la fecha.

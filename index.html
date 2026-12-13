@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=130">
+  <link rel="stylesheet" href="style.css?v=131">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -107,20 +107,20 @@
       </article>
       <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para mamá" hidden>
         <div class="carta-flores-fila">
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-antes-puntos.json?v=6" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-mama-1.png?v=4" alt="Una flor rosa de tallo largo" decoding="async"></button>
-          <span class="carta-flores-flor"><img src="fotos/flores-mama-2.png?v=4" alt="Un lirio rosa abierto con capullos" decoding="async"></span>
+          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-antes-puntos.json?v=6" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-mama-1.png?v=4" alt="Una flor rosa de tallo largo" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-durante-puntos.json?v=1" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="fotos/flores-mama-2.png?v=4" alt="Un lirio rosa abierto con capullos" decoding="async"></button>
           <span class="carta-flores-flor"><img src="fotos/flores-mama-3.png?v=4" alt="Una vara de lirios rosas con capullos" decoding="async"></span>
         </div>
         <div class="flor-lienzo" hidden>
-          <canvas aria-label="Flor de puntos rojos y negros que se va formando"></canvas>
+          <canvas aria-label="Flor de puntos rosas y verdes que se va formando"></canvas>
           <div class="flor-lienzo-cabecera">
             <p class="flor-lienzo-titulo">ANTES</p>
             <p class="flor-lienzo-subtitulo">Flor de datos antes del Kleine-Levin.</p>
             <p class="flor-lienzo-fecha">4/05/2026 – 10/05/2026</p>
           </div>
           <dl class="flor-lienzo-leyenda">
-            <div><dt><span class="flor-punto flor-punto--rojo"></span>Rosa</dt><dd>porcentaje de mensajes que me envía mi madre una semana antes del Kleine-Levin.</dd></div>
-            <div><dt><span class="flor-punto flor-punto--negro"></span>Verde</dt><dd>porcentaje de mensajes que le envío yo a mi madre una semana antes del Kleine-Levin.</dd></div>
+            <div><dt><span class="flor-punto flor-punto--rojo"></span>Rosa</dt><dd>porcentaje de mensajes que me envía mi madre <span class="flor-momento">una semana antes del Kleine-Levin</span>.</dd></div>
+            <div><dt><span class="flor-punto flor-punto--negro"></span>Verde</dt><dd>porcentaje de mensajes que le envío yo a mi madre <span class="flor-momento">una semana antes del Kleine-Levin</span>.</dd></div>
           </dl>
           <button type="button" class="cerrar-x flor-lienzo-cerrar" aria-label="Volver a las tres flores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
         </div>
@@ -294,6 +294,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=130"></script>
+  <script src="script.js?v=131"></script>
 </body>
 </html>
