@@ -1261,6 +1261,11 @@ function writeByHand(element, text, start = 0, speed = 1) {
     let queue = [];
     let last = '';
 
+    // Altura donde están las caras en cada foto, para que el recorte del sello no corte a nadie.
+    const focus = { 'papa-1': 55, 'ana-2': 40, 'mama-3': 35, 'mama-5': 35, 'madre-1': 40, 'gonzalo-2': 60,
+      'ana-4': 35, 'gonzalo-1': 35, 'gonzalo-4': 35, 'ana-1': 40, 'gonzalo-6': 38, 'pareja-1': 72, 'mama-4': 50,
+      'gonzalo-3': 65, 'ana-3': 35, 'mama-2': 40, 'amiga-1': 68 };
+    const focusOf = src => focus[src.split('/').pop().replace(/\.\w+$/, '')] ?? 45;
     // Cada vez cambia uno de los dos sellos, elegido al azar, con una foto al azar.
     const next = (target = stamps[Math.floor(Math.random() * stamps.length)]) => {
       if (!ready.length) return;
@@ -1268,6 +1273,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       let item = queue.shift();
       if (stamps.some(img => img.getAttribute('src') === item.src) && queue.length) { queue.push(item); item = queue.shift(); }
       last = item.src;
+      target.style.objectPosition = `center ${focusOf(item.src)}%`;
       target.src = item.src;
     };
     const start = () => {

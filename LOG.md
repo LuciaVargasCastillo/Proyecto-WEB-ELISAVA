@@ -495,3 +495,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Historias · sellos.** Fondo negro con dos sellos dentados (arriba en color desvaído, abajo en blanco y negro con grano); cada 0,45 s cambia la foto de uno de los dos, al azar. Sigue la flecha a las cuatro historias.
 - **Flor «Antes»: reintento.** Si la carga de los puntos falla (error del servidor), se reintenta.
 - **Movimiento de la flor como el vídeo.** Ya formada, la flor gira despacio sobre su eje y se inclina un poco; los puntos saltan de casilla en una rejilla fija, como la animación ASCII de referencia. El dibujo no cambia.
+- **Historias: sellos sobre beige.** Fondo beige de Kleine-Levin en las dos páginas; las cuatro fotos de la segunda página con el mismo borde dentado de sello; cada foto de los sellos se encuadra a la altura de las caras.

@@ -5263,3 +5263,36 @@ span.carta-flores-flor:hover {
 #ventana-historias .ovalo-cerrar {
   background: rgb(239 233 218 / .85);
 }
+
+/* Historias: fondo beige de Kleine-Levin en las dos páginas (siempre opaco). */
+#ventana-historias .ovalo,
+#ventana-historias .ovalo-pagina2 {
+  background: #f1ecd9;
+}
+
+#ventana-historias .ovalo-flecha {
+  color: #3d4128;
+}
+
+/* Las cuatro fotos de la segunda página con el mismo borde dentado que los sellos. */
+.ovalo-cartas .final-frente,
+.ovalo-cartas .final-dorso {
+  --r: .9cqw;
+  padding: 0;
+  box-shadow: none;
+  -webkit-mask:
+    radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  mask:
+    radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+}
+
+.ovalo-cartas .final-dorso {
+  padding: 3cqw;
+  background: #fbf8ef;
+}
+
+.ovalo-cartas .final-carta {
+  filter: drop-shadow(0 .3cqw .6cqw #00000030);
+}
