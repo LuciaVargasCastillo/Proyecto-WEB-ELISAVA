@@ -4009,3 +4009,23 @@ body {
   top: 0;
   right: 0;
 }
+
+/* Medidas fijas de las dos caras para que la foto no estire la postal. */
+.postal-frente,
+.postal-dorso {
+  flex: none;
+  width: 90cqw;
+  height: calc(90cqw * 886 / 1400);
+  aspect-ratio: auto;
+}
+
+.postal-frente {
+  padding: 0;
+}
+
+.postal-frente img {
+  position: absolute;
+  inset: 1.6cqw;
+  width: calc(100% - 3.2cqw);
+  height: calc(100% - 3.2cqw);
+}
