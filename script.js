@@ -1034,9 +1034,8 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
 // Flor de datos «Antes»: al pulsar la primera flor se abre un lienzo con la flor de puntos
 // de Lucía. Primero llegan los puntos rojos (mensajes de su madre) y después los negros
 // (los suyos). Ya formada, la flor se mece un poco y el ratón aparta los puntos.
-{
-  const sheet = document.querySelector('.carta-flores');
-  const stage = sheet?.querySelector('.flor-lienzo');
+for (const sheet of document.querySelectorAll('.carta-flores')) {
+  const stage = sheet.querySelector('.flor-lienzo');
   if (stage) {
     const canvas = stage.querySelector('canvas');
     const ctx = canvas.getContext('2d');
@@ -1085,7 +1084,10 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
       return cache.get(src);
     };
 
+    let palette = null;
+    let silent = false;
     function layout(data, width, height) {
+      palette = data.palette || null;
       // La flor arranca en el borde de abajo de la hoja y deja sitio arriba para el título.
       const top = height * .07;
       const scale = Math.min(width * 1.02 / data.w, (height - top) / data.h);
@@ -1109,7 +1111,7 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
           x: tx + Math.cos(angle) * far,
           y: ty + Math.sin(angle) * far,
           r: Math.max(.6, size * scale),
-          color: colors[red],
+          color: palette ? palette[red] : colors[red],
           alpha: Math.min(1, .35 + dark * 1.1),
           delay: order,
           phase: Math.random() * Math.PI * 2,
@@ -1247,6 +1249,7 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
         label('.flor-lienzo-fecha', button.dataset.fecha || '');
         label('.flor-momento', button.dataset.momento || '');
         mode = { DURANTE: 'durante', 'DESPUÉS': 'despues' }[button.dataset.titulo] || 'antes';
+        silent = button.dataset.palabras === 'no';
         stage.querySelector('.flor-lienzo-fecha').hidden = !button.dataset.fecha;
         open(button.dataset.puntos, button.dataset.foto);
       });
@@ -1261,6 +1264,7 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
       const now = performance.now();
       const moved = Math.hypot(mouse.x - lastWord.x, mouse.y - lastWord.y);
       // Una palabra cada medio segundo como mucho y, como máximo, tres a la vez.
+      if (silent) return;
       if (moved < 30 || now - lastWord.t < 520 || words.length >= 3 || now - start < settle - 1000) return;
       // Solo sobre la flor: busca el punto más cercano y usa su color.
       let near = null, best = 900;

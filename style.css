@@ -5456,3 +5456,10 @@ span.carta-flores-flor:hover {
 #postal-flor-verde-c .carta-doblada:not(.carta-flores) {
   justify-content: center;
 }
+
+#postal-flor-naranja-c:has(.flor-lienzo:not([hidden]))::backdrop,
+#postal-flor-verde-c:has(.flor-lienzo:not([hidden]))::backdrop {
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  background: rgb(250 245 228 / .25);
+}
