@@ -922,33 +922,45 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias como álbum: se abre, las fotos de cada persona pasan como hojas
-// y queda quieta la última; al hacer clic, la hoja gira y aparece su historia.
+// Historias como álbum de anillas: se abre, las fotos pasan despacio y se acumulan a la izquierda.
+// Al hacer clic en un álbum se agranda y se pueden pasar las páginas; detrás de la última foto está su historia.
 {
   const panel = document.querySelector('#ventana-historias');
   const body = panel?.querySelector('.album-cuerpo');
   if (body) {
     const cover = body.querySelector('.album-tapa');
     const books = [...body.querySelectorAll('.album-libro')];
+    const controls = panel.querySelector('.album-controles');
+    const prev = panel.querySelector('.album-anterior');
+    const next = panel.querySelector('.album-siguiente');
+    const shrink = panel.querySelector('.album-reducir');
+    const step = 380;
     let timers = [];
     let running = [];
+    let active;
 
-    const setPage = (page, flipped, order) => {
+    const pagesOf = book => [...book.querySelectorAll('.album-hoja')];
+    const countTurned = book => pagesOf(book).filter(page => page.classList.contains('pasada')).length;
+
+    function turn(page, flipped, order) {
+      page.classList.add('girando');
       page.classList.toggle('pasada', flipped);
-      page.style.zIndex = flipped ? 100 + order : '';
-    };
+      page.style.setProperty('--pila', order);
+      page.style.zIndex = flipped ? 100 + order : 60 - order;
+      setTimeout(() => page.classList.remove('girando'), 760);
+    }
 
     function reset() {
       timers.forEach(clearTimeout);
       running.forEach(animation => animation.cancel());
       timers = [];
       running = [];
+      shrinkBook(false);
       for (const book of books) {
-        book.setAttribute('aria-pressed', 'false');
         book.classList.remove('lista');
-        [...book.querySelectorAll('.album-hoja')].forEach((page, index, all) => {
-          page.style.zIndex = all.length - index + 10;
-          page.classList.remove('pasada');
+        pagesOf(book).forEach((page, index) => {
+          page.classList.remove('pasada', 'girando');
+          page.style.zIndex = 60 - index;
         });
       }
     }
@@ -968,25 +980,83 @@ function writeByHand(element, text, start = 0, speed = 1) {
         }
       }
       books.forEach((book, bookIndex) => {
-        const pages = [...book.querySelectorAll('.album-hoja')];
+        const pages = pagesOf(book);
         pages.slice(0, -1).forEach((page, index) => {
-          const at = quick ? 0 : 1300 + bookIndex * 140 + index * 210;
-          timers.push(setTimeout(() => setPage(page, true, index), at));
+          const at = quick ? 0 : 1300 + bookIndex * 160 + index * step;
+          timers.push(setTimeout(() => turn(page, true, index), at));
         });
-        timers.push(setTimeout(() => book.classList.add('lista'), quick ? 0 : 1300 + bookIndex * 140 + pages.length * 210));
+        timers.push(setTimeout(() => book.classList.add('lista'), quick ? 0 : 1300 + bookIndex * 160 + pages.length * step));
       });
     }
 
+    function updateArrows() {
+      if (!active) return;
+      const turned = countTurned(active);
+      prev.disabled = turned === 0;
+      next.disabled = turned === pagesOf(active).length;
+    }
+
+    function go(direction) {
+      if (!active) return;
+      const pages = pagesOf(active);
+      const turned = countTurned(active);
+      if (direction > 0 && turned < pages.length) turn(pages[turned], true, turned);
+      if (direction < 0 && turned > 0) turn(pages[turned - 1], false, turned - 1);
+      updateArrows();
+    }
+
+    function grow(book) {
+      const tray = book.closest('.album-bandeja');
+      const before = tray.getBoundingClientRect();
+      active = book;
+      body.classList.add('ampliado');
+      tray.classList.add('activa');
+      controls.hidden = false;
+      shrink.hidden = false;
+      updateArrows();
+      if (!reducedMotion.matches) {
+        const after = tray.getBoundingClientRect();
+        tray.animate([
+          { transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width})`, transformOrigin: 'top left' },
+          { transform: 'none', transformOrigin: 'top left' },
+        ], { duration: 550, easing: 'cubic-bezier(.2, .75, .2, 1)' });
+      }
+      next.focus({ preventScroll: true });
+    }
+
+    function shrinkBook(focus = true) {
+      if (!active) return;
+      const book = active;
+      active = undefined;
+      body.classList.remove('ampliado');
+      book.closest('.album-bandeja').classList.remove('activa');
+      controls.hidden = true;
+      shrink.hidden = true;
+      if (focus) book.focus({ preventScroll: true });
+    }
+
     for (const book of books) {
-      book.addEventListener('click', () => {
+      book.addEventListener('click', event => {
         if (!book.classList.contains('lista')) return;
-        const pages = [...book.querySelectorAll('.album-hoja')];
-        const last = pages[pages.length - 1];
-        const turned = book.getAttribute('aria-pressed') !== 'true';
-        book.setAttribute('aria-pressed', String(turned));
-        setPage(last, turned, pages.length);
+        if (active !== book) return grow(book);
+        const box = book.getBoundingClientRect();
+        go(event.clientX >= box.left + box.width / 2 ? 1 : -1);
       });
     }
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    shrink.addEventListener('click', () => shrinkBook());
+    panel.addEventListener('keydown', event => {
+      if (!active) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+    });
+    panel.addEventListener('cancel', event => {
+      if (active) {
+        event.preventDefault();
+        shrinkBook();
+      }
+    });
 
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
       opener.addEventListener('click', () => requestAnimationFrame(play));

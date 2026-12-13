@@ -375,3 +375,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Álbum.** Verde oliva, con canto y relieve en las tapas, pliegue marcado en el lomo y montones de hojas a cada lado con los cantos escalonados. Cada foto va en una funda de plástico con brillo, y las de abajo asoman un poco más, como en la referencia.
 - **Foto final.** Después de las seis fotos del carrusel se queda quieta la foto que tenía antes cada persona.
 - **Retirado.** El título «Historias» y los nombres sobre las bandejas.
+
+### Historias · Álbum de anillas que se puede hojear
+
+- **Montón.** Las hojas que pasan se acumulan a la izquierda, cada una un poco más afuera, y forman un montón con los cantos visibles. Las de debajo asoman a la derecha.
+- **Ritmo.** Pasan más despacio (una cada 0,38 s, giro de 0,75 s) y al girar se ve la sombra de la hoja.
+- **Hojear.** Al hacer clic en un álbum se agranda y ocupa la ventana. Se pasan las páginas con clic en la mitad derecha o izquierda, con las flechas ‹ › o con el teclado. Detrás de la última foto está la historia. La cruz o Esc vuelven a los cuatro álbumes.
+- **Estilo.** Carpeta de anillas a partir de una nueva referencia: tapa oliva con textura de tela, mecanismo metálico con cuatro anillas en el lomo y hojas perforadas.

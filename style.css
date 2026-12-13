@@ -2298,3 +2298,143 @@ body {
 .carta-abierta-foto::after {
   display: none;
 }
+
+/* Álbum de anillas: tapa de tela, anillas metálicas, hojas perforadas que se acumulan. */
+.album-libro {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, transparent 48.6%, #5b6033 49.4%, #a5aa6c 50.4%, transparent 51.4%),
+    linear-gradient(180deg, #8d9255, #7b8046);
+}
+
+.album-anillas {
+  position: absolute;
+  top: 3%;
+  bottom: 3%;
+  left: 50%;
+  z-index: 300;
+  width: 5.5%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8c8c88, #f1f1ee 30%, #b8b8b3 55%, #f7f7f4 72%, #8a8a86);
+  box-shadow: 0 1px 3px #00000055;
+  pointer-events: none;
+}
+
+.album-anillas i {
+  position: absolute;
+  left: -120%;
+  width: 340%;
+  height: 7%;
+  box-sizing: border-box;
+  border: max(2px, .55cqw) solid #d9d9d5;
+  border-bottom-color: transparent;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  filter: drop-shadow(0 1px 1px #00000060);
+}
+
+.album-anillas i::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border-top: 1px solid #ffffffcc;
+}
+
+.album-anillas i:nth-child(1) { top: 9%; }
+.album-anillas i:nth-child(2) { top: 33%; }
+.album-anillas i:nth-child(3) { top: 58%; }
+.album-anillas i:nth-child(4) { top: 82%; }
+
+/* Hojas iguales, perforadas junto a las anillas; las de debajo asoman a la derecha. */
+.album-hoja {
+  --ancho: 42%;
+  top: 6%;
+  bottom: 6%;
+  padding: 2.2cqw 1.6cqw 2.2cqw 3.6cqw;
+  background:
+    radial-gradient(circle at 1.5cqw 16%, #8d9255 .55cqw, transparent .6cqw),
+    radial-gradient(circle at 1.5cqw 40%, #8d9255 .55cqw, transparent .6cqw),
+    radial-gradient(circle at 1.5cqw 64%, #8d9255 .55cqw, transparent .6cqw),
+    radial-gradient(circle at 1.5cqw 88%, #8d9255 .55cqw, transparent .6cqw),
+    rgb(250 249 245 / .95);
+  transform: translateX(calc(var(--i, 0) * .45cqw));
+  transition: transform .75s cubic-bezier(.45, .05, .3, 1), box-shadow .75s ease;
+}
+
+/* Al pasar, cada hoja cae sobre el montón de la izquierda un poco más afuera. */
+.album-hoja.pasada {
+  transform: translateX(calc(var(--pila, 0) * -.5cqw)) rotateY(-180deg);
+}
+
+.album-hoja.girando {
+  box-shadow: 0 0 0 1px #cfcabd, -8px 6px 18px #00000045;
+}
+
+.album-hoja.girando::before {
+  background:
+    linear-gradient(90deg, #00000055, transparent 40%),
+    linear-gradient(118deg, rgb(255 255 255 / .5) 0 8%, transparent 22% 58%, rgb(255 255 255 / .28) 66%, transparent 76%);
+}
+
+.album-libro.lista:hover .album-hoja:last-of-type:not(.pasada),
+.album-libro.lista:focus-visible .album-hoja:last-of-type:not(.pasada) {
+  transform: translateX(calc(var(--i, 0) * .45cqw));
+}
+
+/* Álbum en grande. */
+.album-cuerpo.ampliado .album-bandeja:not(.activa) {
+  visibility: hidden;
+}
+
+.album-cuerpo.ampliado .album-bandeja.activa {
+  grid-area: 1 / 1 / 3 / 3;
+  z-index: 6;
+}
+
+.album-cuerpo.ampliado .album-libro {
+  cursor: pointer;
+}
+
+.album-reducir {
+  top: 10px;
+  right: calc(clamp(12px, 3vw, 40px) + 40px);
+}
+
+.album-reducir[hidden],
+.album-controles[hidden] {
+  display: none;
+}
+
+.album-controles {
+  position: absolute;
+  inset: 50% 0 auto;
+  z-index: 12;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(2px, 1vw, 14px);
+  pointer-events: none;
+}
+
+.album-flecha {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(250 245 228 / .85);
+  color: #24212b;
+  font: 400 26px/1 "Instrument Serif", Georgia, serif;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+
+.album-flecha:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.album-flecha:focus-visible {
+  outline: 2px solid #3d4128;
+  outline-offset: 2px;
+}
