@@ -351,3 +351,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Postal.** El jardín ya no se desenfoca al abrir la postal de mamá.
 - **Familia completa.** Lletra de Palo se carga con sus cuatro estilos: regular, cursiva, negrita y negrita cursiva.
 - **Bienvenida.** La frase de entrada va en negrita cursiva y cambia a «Te doy la bienvenida a mi jardín de flores», sin marca de género y con tono cercano.
+- **Nombres de las flores.** Pasan a Lletra de Palo en negrita y a 24 px.
