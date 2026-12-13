@@ -5169,3 +5169,6 @@ span.carta-flores-flor:hover {
   bottom: 3.5%;
   width: 34%;
 }
+
+.flor-lienzo-leyenda { top: 17%; }
+.flor-lienzo-foto { width: 28%; aspect-ratio: 4 / 5; }
