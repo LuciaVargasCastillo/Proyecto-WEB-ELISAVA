@@ -922,19 +922,23 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias: libreta limpia en el centro; las fotos aparecen enteras, una a una,
-// al azar en la página izquierda o en la derecha, sustituyendo a la anterior.
+// Historias: libreta limpia en el centro. Las fotos aparecen por parejas: primero la izquierda
+// y enseguida la derecha. Al terminar quedan las cuatro fotos de siempre, dos por página;
+// al pasar el ratón se amplían y al hacer clic se dan la vuelta con la historia.
 {
   const panel = document.querySelector('#ventana-historias');
   const book = panel?.querySelector('.libreta2');
   if (book) {
     const controls = panel.querySelector('.album-controles');
     const pages = [...book.querySelectorAll('.libreta2-pagina')];
+    const cards = [...book.querySelectorAll('.final-carta')];
+    const finals = new Set(cards.map(card => card.querySelector('img').getAttribute('src')));
     const photos = book.dataset.fotos.split('|').map(item => {
       const [src, style] = item.split('::');
       return { src, style: (style || '').split(' ').filter(Boolean) };
-    });
-    const step = 600;
+    }).filter(photo => !finals.has(photo.src));
+    const pairPause = 1500;
+    const sideGap = 260;
     let timers = [];
 
     function show(page, photo) {
@@ -948,6 +952,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
     function reset() {
       timers.forEach(clearTimeout);
       timers = [];
+      book.classList.remove('terminado');
+      cards.forEach(card => card.setAttribute('aria-pressed', 'false'));
       for (const image of book.querySelectorAll('.escena-foto')) {
         image.className = 'escena-foto';
         image.removeAttribute('src');
@@ -958,14 +964,24 @@ function writeByHand(element, text, start = 0, speed = 1) {
     function play() {
       reset();
       const order = [...photos].sort(() => Math.random() - .5);
-      show(pages[0], order[0]);
-      show(pages[1], order[1]);
-      let last = -1;
-      order.slice(2).forEach((photo, index) => {
-        let side = Math.random() < .5 ? 0 : 1;
-        if (side === last && Math.random() < .5) side = 1 - side;
-        last = side;
-        timers.push(setTimeout(() => show(pages[side], photo), reducedMotion.matches ? 0 : 900 + index * step));
+      if (reducedMotion.matches) {
+        book.classList.add('terminado');
+        return;
+      }
+      const pairs = Math.ceil(order.length / 2);
+      for (let pair = 0; pair < pairs; pair++) {
+        const at = 500 + pair * pairPause;
+        if (order[pair * 2]) timers.push(setTimeout(() => show(pages[0], order[pair * 2]), at));
+        if (order[pair * 2 + 1]) timers.push(setTimeout(() => show(pages[1], order[pair * 2 + 1]), at + sideGap));
+      }
+      timers.push(setTimeout(() => book.classList.add('terminado'), 500 + pairs * pairPause + 400));
+    }
+
+    for (const card of cards) {
+      card.addEventListener('click', () => {
+        const turned = card.getAttribute('aria-pressed') !== 'true';
+        cards.forEach(other => other.setAttribute('aria-pressed', 'false'));
+        card.setAttribute('aria-pressed', String(turned));
       });
     }
 

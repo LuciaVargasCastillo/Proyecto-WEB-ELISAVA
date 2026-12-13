@@ -440,3 +440,5 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Animación.** Como en el vídeo de referencia: las fotos aparecen una a una, cada 1,1 s, al azar en la página izquierda o derecha, sustituyendo a la anterior. Se muestran enteras, sin recortar.
 - **Ajuste.** Las fotos pasan más rápido (una cada 0,6 s) y todas ocupan el mismo marco vertical 3:4, centrado en su página; para ello se recorta lo mínimo de cada foto.
 - **Color.** Las páginas de la libreta toman el crema de la página de Kleine-Levin (#f1ecd9).
+- **Ritmo por parejas.** Cambia la foto de la izquierda y, 0,26 s después, la de la derecha; cada pareja dura 1,5 s.
+- **Final.** Al acabar el carrusel quedan las cuatro fotos de siempre, dos por página (mamá y Gonzalo a la izquierda, Ana y papá a la derecha). Al pasar el ratón se amplían; al hacer clic se dan la vuelta y muestran la historia de cada persona en Lletra de Palo.
