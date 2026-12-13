@@ -5296,3 +5296,18 @@ span.carta-flores-flor:hover {
 .ovalo-cartas .final-carta {
   filter: drop-shadow(0 .3cqw .6cqw #00000030);
 }
+
+/* Pasar página: la hoja gira hasta ponerse de canto y desaparece (no queda volteada fuera del libro). */
+#ventana-historias .ovalo {
+  transition: transform .7s cubic-bezier(.5, 0, .7, .4), visibility 0s;
+}
+
+#ventana-historias .ovalo-libro.pasada .ovalo {
+  transform: rotateY(-90deg);
+  visibility: hidden;
+  transition: transform .7s cubic-bezier(.5, 0, .7, .4), visibility 0s .7s;
+}
+
+#ventana-historias .ovalo-libro:not(.pasada) .ovalo {
+  transition: transform .7s cubic-bezier(.3, .6, .5, 1), visibility 0s;
+}
