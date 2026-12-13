@@ -477,3 +477,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Aparición orgánica.** La flor crece de abajo arriba con ruido; los rosas van algo por delante de los verdes pero se solapan, sin corte.
 - **Ajustes flor «Antes».** Mensajes más breves (1,5–2 s), quietos y con más frases de cariño; la flor se mece más una vez formada; leyenda: porcentaje de mensajes de mamá / de Lucía una semana antes del Kleine-Levin.
 - **Tres flores más grandes.** En la hoja de flores nacen en el borde de abajo y ocupan el 72 % de la altura.
+- **Kleine-Levin del tamaño del álbum.** La ventana de Kleine-Levin tiene el mismo ancho y proporción que la libreta de Historias. Las tres flores de la hoja, más grandes.

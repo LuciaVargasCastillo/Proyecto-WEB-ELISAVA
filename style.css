@@ -4536,3 +4536,39 @@ span.carta-flores-flor:hover {
   object-fit: contain;
   object-position: center bottom;
 }
+
+/* Tres flores aún más grandes: pueden solaparse un poco porque no tienen fondo. */
+.carta-flores-fila .carta-flores-flor {
+  width: 52%;
+}
+
+.carta-flores-fila .carta-flores-flor:nth-child(1) { left: 21%; }
+.carta-flores-fila .carta-flores-flor:nth-child(3) { left: 79%; }
+
+/* Kleine-Levin con el mismo tamaño que la libreta de Historias. */
+#ventana-kleine-levin {
+  width: min(72vw, calc(68svh * 842 / 539));
+  height: calc(min(72vw, calc(68svh * 842 / 539)) * 539 / 842);
+  container-type: inline-size;
+}
+
+#ventana-kleine-levin .klein-pliego {
+  min-height: 100%;
+  height: 100%;
+}
+
+#ventana-kleine-levin .klein-explicacion,
+#ventana-kleine-levin .klein-relato {
+  padding: 5cqw 3.6cqw;
+}
+
+#ventana-kleine-levin .klein-texto h2,
+#ventana-kleine-levin .klein-gracias h2 {
+  font-size: clamp(18px, 2.6cqw, 34px);
+}
+
+#ventana-kleine-levin .klein-texto p,
+#ventana-kleine-levin .klein-gracias p {
+  font-size: clamp(11px, 1.25cqw, 16px);
+  line-height: 1.45;
+}
