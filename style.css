@@ -4687,3 +4687,19 @@ span.carta-flores-flor:hover {
   background: #fbf9f6;
   transform: translate(-50%, -50%) rotate(.6deg);
 }
+
+/* Título, subtítulo y fecha de la flor de datos con la letra de Lucía. */
+.flor-lienzo-titulo {
+  font: 700 clamp(40px, 10cqw, 92px)/.9 "Lletra de Palo", cursive;
+  letter-spacing: 0;
+}
+
+.flor-lienzo-subtitulo,
+.flor-lienzo-fecha {
+  font: 400 clamp(15px, 2.4cqw, 22px)/1.25 "Lletra de Palo", cursive;
+}
+
+.flor-lienzo-fecha {
+  margin: .2em 0 0;
+  color: #5a5354;
+}
