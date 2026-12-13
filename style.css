@@ -5057,3 +5057,51 @@ span.carta-flores-flor:hover {
   background: none;
   box-shadow: none;
 }
+
+/* Historias: vuelve la plantilla del cartón con el óvalo en relieve, ahora en beige;
+   la foto llena el óvalo como en el vídeo. */
+#ventana-historias .ovalo {
+  background: none;
+}
+
+#ventana-historias .ovalo-marco {
+  display: block;
+}
+
+#ventana-historias .ovalo-ventana {
+  left: 26.2%;
+  top: 24.3%;
+  width: 49.4%;
+  height: 52.8%;
+  box-shadow: none;
+}
+
+#ventana-historias .ovalo-fondo {
+  display: none;
+}
+
+#ventana-historias .ovalo-foto {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: none;
+  box-shadow: none;
+}
+
+#ventana-historias .ovalo-perlas {
+  left: 26.41%;
+  top: 24.47%;
+  width: 49.06%;
+  height: 52.42%;
+}
+
+#ventana-historias .ovalo-relieve,
+#ventana-historias .ovalo-bisel {
+  display: none;
+}
+
+.ovalo-pagina2 {
+  background-color: #f1ecd9;
+}
