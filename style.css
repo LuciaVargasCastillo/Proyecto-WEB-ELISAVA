@@ -3789,7 +3789,6 @@ body {
 .libreta2.leyendo .final-pagina { z-index: 6; }
 
 .libreta2.leyendo .final-carta:not([aria-pressed="true"]) {
-  opacity: .35;
   pointer-events: none;
 }
 

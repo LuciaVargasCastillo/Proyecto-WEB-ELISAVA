@@ -939,7 +939,6 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const [src, style] = item.split('::');
       return { src, style: (style || '').split(' ').filter(Boolean) };
     }).filter(photo => !finals.has(photo.src));
-    const randomGap = () => 550 + Math.random() * 600;
     let timers = [];
 
     function show(page, photo) {
@@ -974,20 +973,15 @@ function writeByHand(element, text, start = 0, speed = 1) {
         book.classList.add('terminado');
         return;
       }
-      let running = pages.length;
-      pages.forEach((page, side) => {
-        const step = () => {
-          const photo = queue.shift();
-          if (!photo) {
-            running -= 1;
-            if (!running) timers.push(setTimeout(() => book.classList.add('terminado'), 700));
-            return;
-          }
-          show(page, photo);
-          timers.push(setTimeout(step, randomGap()));
-        };
-        timers.push(setTimeout(step, 400 + side * (250 + Math.random() * 350)));
+      // De una en una, con este orden de páginas: dos en un lado, una en el otro, una en el otro
+      // y dos en el otro (izq, izq, dcha, izq, dcha, dcha) y vuelta a empezar.
+      const pattern = [0, 0, 1, 0, 1, 1];
+      let at = 400;
+      queue.forEach((photo, index) => {
+        timers.push(setTimeout(() => show(pages[pattern[index % pattern.length]], photo), at));
+        at += 560 + Math.random() * 220;
       });
+      timers.push(setTimeout(() => book.classList.add('terminado'), at + 500));
     }
 
     for (const card of cards) {
