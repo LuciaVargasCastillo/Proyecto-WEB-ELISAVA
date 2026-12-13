@@ -4446,3 +4446,9 @@ span.carta-flores-flor:hover {
   flex-direction: column;
   gap: .15em;
 }
+
+/* Flores con fondo transparente (PNG): sin fundido. */
+.carta-flores-fila img,
+.cartas-fotomaton img {
+  mix-blend-mode: normal;
+}
