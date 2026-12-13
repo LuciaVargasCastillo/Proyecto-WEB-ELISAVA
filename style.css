@@ -5420,3 +5420,39 @@ span.carta-flores-flor:hover {
   transform: scale(1.12);
   filter: drop-shadow(0 .4cqw .8cqw #1d261d26);
 }
+
+/* Las fotos nuevas de las cartas ya traen sus adornos: se ven enteras y sin los adornos dibujados. */
+.carta-doblada .carta-esquina,
+.carta-doblada .carta-candado {
+  display: none;
+}
+
+.carta-doblada:not(.carta-flores) .carta-doblada-foto img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Sobre de papá: recto. Sobre de Ana: un poco girado. */
+#postal-flor-naranja-c .cartas {
+  transform: scale(1.18) rotate(8.8deg);
+}
+
+#postal-flor-verde-c .cartas {
+  transform: scale(1.18) rotate(4deg);
+}
+
+/* Sin texto en la carta todavía: la foto ocupa la hoja. */
+#postal-flor-naranja-c .carta-doblada-texto--todo:empty,
+#postal-flor-verde-c .carta-doblada-texto--todo:empty {
+  display: none;
+}
+
+#postal-flor-naranja-c .carta-doblada-foto,
+#postal-flor-verde-c .carta-doblada-foto {
+  justify-content: center;
+}
+
+#postal-flor-naranja-c .carta-doblada:not(.carta-flores),
+#postal-flor-verde-c .carta-doblada:not(.carta-flores) {
+  justify-content: center;
+}

@@ -912,7 +912,7 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
     };
 
     letter.addEventListener('click', () => open(sheets.carta));
-    strip.addEventListener('click', () => open(sheets.flores));
+    strip?.addEventListener('click', () => open(sheets.flores));
     for (const [name, sheet] of Object.entries(sheets)) {
       sheet?.querySelector('.carta-abierta-volver').addEventListener('click', () => {
         reset();
