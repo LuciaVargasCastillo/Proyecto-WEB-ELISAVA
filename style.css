@@ -5500,3 +5500,12 @@ span.carta-flores-flor:hover {
 .flor-punto--ana-yo { background: rgb(40 125 50); }
 .flor-punto--gonzalo { background: rgb(30 170 230); }
 .flor-punto--gonzalo-yo { background: rgb(25 90 45); }
+
+/* El tamaño de la letra de la carta lo ajusta script.js según la pantalla (máximo 24 px). */
+.carta-doblada-texto--todo p {
+  font-size: var(--carta-letra, min(24px, 2.4svh));
+}
+
+.carta-doblada:not(.carta-flores) .carta-doblada-foto {
+  min-height: 30%;
+}

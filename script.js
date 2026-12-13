@@ -1455,3 +1455,21 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
     panel.addEventListener('close', stop);
   }
 }
+
+// Cartas abiertas: el texto se ajusta al tamaño de la pantalla para que la foto siempre quepa debajo.
+{
+  const fit = sheet => {
+    const text = sheet.querySelector('.carta-doblada-texto--todo');
+    if (!text || !sheet.clientHeight || !text.textContent.trim()) return;
+    const limit = sheet.clientHeight * .56;
+    let size = 24;
+    text.style.setProperty('--carta-letra', size + 'px');
+    while (size > 10 && text.offsetHeight > limit) {
+      size -= .5;
+      text.style.setProperty('--carta-letra', size + 'px');
+    }
+  };
+  const watch = new ResizeObserver(entries => entries.forEach(entry => fit(entry.target)));
+  document.querySelectorAll('.carta-doblada:not(.carta-flores)').forEach(sheet => watch.observe(sheet));
+  document.fonts?.ready.then(() => document.querySelectorAll('.carta-doblada:not(.carta-flores)').forEach(fit));
+}

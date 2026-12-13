@@ -539,3 +539,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Palabras alrededor de la flor.** Cada palabra busca el hueco libre más cercano fuera de la flor (sin puntos ni otras palabras), así se leen bien.
 - **Sobre de Ana.** La carta que asoma del sobre ya lleva el texto de Ana.
 - **Palabras de mamá como las de Gonzalo.** En las flores de mamá las palabras también salen pronto, seguidas y alrededor de la flor; rosa = mamá, verde = yo.
+- **Cartas en cualquier pantalla.** La letra de la carta abierta se ajusta sola al tamaño de la pantalla (hasta 24 px) para que la foto siempre se vea debajo.
