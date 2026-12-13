@@ -3093,3 +3093,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hoja, .libro-portada, .libro { transition: none; }
 }
+
+/* Al cerrarse, el lado izquierdo desaparece y el álbum queda solo con la portada. */
+.libro-base,
+.libro-pila--izq {
+  transition: clip-path .85s cubic-bezier(.45, .05, .25, 1), opacity .5s ease .35s;
+}
+
+.libro.cerrado .libro-base {
+  clip-path: inset(0 0 0 50%);
+}
+
+.libro.cerrado .libro-pila--izq {
+  opacity: 0;
+}

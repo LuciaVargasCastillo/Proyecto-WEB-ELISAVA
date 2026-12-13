@@ -946,6 +946,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
     }
 
     function close() {
+      leaves.forEach((leaf, index) => setLeaf(leaf, false, index));
       book.classList.add('cerrado');
       controls.hidden = true;
     }
@@ -975,7 +976,10 @@ function writeByHand(element, text, start = 0, speed = 1) {
     function go(direction) {
       const count = turned();
       if (book.classList.contains('cerrado')) {
-        if (direction < 0) open();
+        if (direction < 0) {
+          open();
+          leaves.forEach((leaf, index) => setLeaf(leaf, true, index));
+        }
         return;
       }
       if (direction > 0) {
