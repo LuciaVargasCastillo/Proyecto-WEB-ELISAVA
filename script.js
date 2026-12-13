@@ -1057,6 +1057,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
       'vale', 'mañana', 'médico', 'cuídate', '¿necesitas algo?', 'estoy aquí', 'leche', 'ya he llegado',
       'buenos días', 'mamá', 'la compra', '¿vienes?', 'a las dos', 'tortilla', 'un abrazo'];
     let words = [];
+    let axis = 0;
+    let grid = 4;
     let lastWord = { x: -1e4, y: -1e4, t: 0 };
 
     const load = src => {
@@ -1076,6 +1078,9 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const scale = Math.min(width * .86 / data.w, (height - top) / data.h);
       const left = (width - data.w * scale) / 2 - width * .04;
       const base = height - data.h * scale;
+      // Eje de giro: el centro de la flor. Rejilla: el paso entre puntos del dibujo.
+      axis = left + data.w * .5 * scale;
+      grid = Math.max(3, data.p[0][3] * scale * 3.1);
       return data.p.map(([x, y, red, size, dark]) => {
         // La flor crece de abajo arriba, como una ola con ruido; los rosas (mamá) van un poco
         // por delante de los verdes (Lucía), pero se solapan para que no haya corte.
@@ -1111,9 +1116,16 @@ function writeByHand(element, text, start = 0, speed = 1) {
         let x = p.x + (p.tx - p.x) * ease;
         let y = p.y + (p.ty - p.y) * ease;
         if (k >= 1) {
-          // Ya formada, la flor se mece con el aire y cada punto respira un poco.
-          x += Math.sin(t / 1300 + p.ty / 110) * 7 * p.sway * p.sway + Math.sin(t / 700 + p.phase) * .9;
-          y += Math.cos(t / 1700 + p.tx / 140) * 1.6 * p.sway + Math.cos(t / 800 + p.phase) * .9;
+          // Ya formada, la flor gira despacio sobre sí misma, como en el vídeo de referencia:
+          // la forma se mueve pero los puntos saltan de casilla en una rejilla fija.
+          const life = t - 4200;
+          const turn = Math.sin(life / 2600) * .55 * Math.min(1, life / 1500);
+          const lean = Math.sin(life / 3400 + 1) * .05 * Math.min(1, life / 1500);
+          const lift = 1 - p.sway;
+          x = axis + (x - axis) * Math.cos(turn * (.35 + .65 * p.sway)) + lean * (lift - 1) * -height * .25 * p.sway;
+          y += Math.sin(turn) * (x - axis) * .06 * p.sway;
+          x = Math.round(x / grid) * grid;
+          y = Math.round(y / grid) * grid;
           const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy;
           if (d2 < 3600) {
             const d = Math.sqrt(d2) || 1;

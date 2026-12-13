@@ -494,3 +494,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flor «Antes» sin la foto del lirio.** Se quita la foto original; la leyenda vuelve a ser pequeña, abajo a la derecha, y la flor vuelve a ocupar el centro.
 - **Historias · sellos.** Fondo negro con dos sellos dentados (arriba en color desvaído, abajo en blanco y negro con grano); cada 0,45 s cambia la foto de uno de los dos, al azar. Sigue la flecha a las cuatro historias.
 - **Flor «Antes»: reintento.** Si la carga de los puntos falla (error del servidor), se reintenta.
+- **Movimiento de la flor como el vídeo.** Ya formada, la flor gira despacio sobre su eje y se inclina un poco; los puntos saltan de casilla en una rejilla fija, como la animación ASCII de referencia. El dibujo no cambia.
