@@ -5050,3 +5050,10 @@ span.carta-flores-flor:hover {
 .carta-flores-fila {
   width: 31%;
 }
+
+/* Tira de flores sin fondo blanco: las flores directamente sobre el papel. */
+.carta-flores-fila,
+.carta-flores-fila .carta-flores-flor {
+  background: none;
+  box-shadow: none;
+}
