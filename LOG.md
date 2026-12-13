@@ -513,3 +513,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Nuevas rosas de Gonzalo.** Se sustituyen por las nuevas versiones verde y mostaza, sin fondo.
 - **Flores de Gonzalo, azules.** Se sustituyen las rosas por orquídea, magnolia y rama de flores azules con verde lima, sin fondo.
 - **Carta de Gonzalo.** Se pone la carta completa que escribió Lucía.
+- **Fotos nuevas en las cartas.** Mamá: fotos/historias/madre-postal.jpg; Gonzalo: fotos/historias/gonzalo-postal.jpg (las editó Lucía).
