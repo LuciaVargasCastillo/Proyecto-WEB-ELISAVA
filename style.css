@@ -4671,3 +4671,7 @@ span.carta-flores-flor:hover {
 
 .carta-flores-lema span:nth-child(2) { margin-left: 38%; }
 .carta-flores-lema span:nth-child(3) { margin-left: 58%; margin-top: .9em; }
+
+.carta-flores-fila {
+  grid-template-columns: 1fr;
+}
