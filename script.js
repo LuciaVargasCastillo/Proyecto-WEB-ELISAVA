@@ -1038,7 +1038,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
   if (stage) {
     const canvas = stage.querySelector('canvas');
     const ctx = canvas.getContext('2d');
-    const colors = { 1: [192, 38, 45], 0: [31, 27, 28] };
+    // Rosa de la flor de mamá en el jardín y verde oliva oscuro de los nombres.
+    const colors = { 1: [196, 104, 124], 0: [84, 88, 48] };
     const cache = new Map();
     let dots = [];
     let frame = 0;
@@ -1061,7 +1062,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const left = (width - data.w * scale) / 2 - width * .04;
       const base = height - data.h * scale;
       return data.p.map(([x, y, red, size, dark]) => {
-        const order = red ? Math.random() * 1500 : 1900 + Math.random() * 1500;
+        // Los negros (Lucía) empiezan cuando casi todos los rojos (mamá) ya han llegado.
+        const order = red ? Math.random() * 1200 : 2100 + Math.random() * 1300;
         const tx = left + x * scale;
         const ty = base + y * scale;
         const angle = Math.random() * Math.PI * 2;

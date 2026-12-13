@@ -4452,3 +4452,7 @@ span.carta-flores-flor:hover {
 .cartas-fotomaton img {
   mix-blend-mode: normal;
 }
+
+/* Colores más suaves para la flor de datos: rosa para mamá, verde oliva para Lucía. */
+.flor-punto--rojo { background: #c4687c; }
+.flor-punto--negro { background: #545830; }
