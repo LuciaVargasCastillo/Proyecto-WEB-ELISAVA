@@ -516,3 +516,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Fotos nuevas en las cartas.** Mamá: fotos/historias/madre-postal.jpg; Gonzalo: fotos/historias/gonzalo-postal.jpg (las editó Lucía).
 - **Transformación en las tres flores.** «Durante» y «Después» también empiezan con su foto y los puntos van apareciendo encima con su color.
 - **Palabras de «Después».** Mamá (rosa): «Lucía, menos mal que has vuelto», «ahora vamos a hacer planes», «te quiero»…; Lucía (verde): «por fin ya estoy mejor», «mamá, cuánto echaba de menos estar bien»…
+- **Zoom al pasar por las flores.** Las tres flores que se pueden pulsar crecen un poco al pasar el ratón.

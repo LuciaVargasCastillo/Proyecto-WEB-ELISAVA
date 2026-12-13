@@ -5406,3 +5406,17 @@ span.carta-flores-flor:hover {
 #postal-flor-azul-c:has(.flor-lienzo:not([hidden]))::backdrop {
   backdrop-filter: blur(7px);
 }
+
+/* Las flores que se pueden pulsar hacen un pequeño zoom al pasar el ratón. */
+.carta-flores-fila button.carta-flores-flor {
+  position: relative;
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), filter .35s ease;
+  cursor: pointer;
+}
+
+.carta-flores-fila button.carta-flores-flor:hover,
+.carta-flores-fila button.carta-flores-flor:focus-visible {
+  z-index: 2;
+  transform: scale(1.12);
+  filter: drop-shadow(0 .4cqw .8cqw #1d261d26);
+}
