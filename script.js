@@ -922,131 +922,28 @@ function writeByHand(element, text, start = 0, speed = 1) {
   }
 }
 
-// Historias como álbum de anillas: las hojas pasan solas y, al terminar, el álbum se cierra
-// y en la portada aparecen las cartas. Al hacer clic en la portada, se amplía para leerlas.
+// Historias con la plantilla de carpeta: las fotos van apareciendo una a una sobre la página.
 {
   const panel = document.querySelector('#ventana-historias');
-  const book = panel?.querySelector('.libro');
-  if (book) {
-    const leaves = [...book.querySelectorAll('.hoja')];
-    const cover = book.querySelector('.libro-portada');
+  const prints = [...(panel?.querySelectorAll('.copia') ?? [])];
+  if (prints.length) {
     const controls = panel.querySelector('.album-controles');
-    const prev = panel.querySelector('.album-anterior');
-    const next = panel.querySelector('.album-siguiente');
-    const shrink = panel.querySelector('.album-reducir');
-    const step = 850;
-    let timer;
-    let auto = false;
-
-    const turned = () => leaves.filter(leaf => leaf.classList.contains('pasada')).length;
-
-    function setLeaf(leaf, flipped, order) {
-      leaf.classList.toggle('pasada', flipped);
-      leaf.style.zIndex = flipped ? 100 + order : 400 - order;
-    }
-
-    function close() {
-      leaves.forEach((leaf, index) => setLeaf(leaf, false, index));
-      book.classList.add('cerrado');
-      controls.hidden = true;
-    }
-
-    function open() {
-      zoom(false);
-      book.classList.remove('cerrado');
-      controls.hidden = false;
-    }
-
-    function zoom(on) {
-      book.classList.toggle('ampliado', on);
-      shrink.hidden = !on;
-      if (!on) return;
-      book.style.setProperty('--zs', 1);
-      const box = cover.getBoundingClientRect();
-      const scale = Math.min(innerWidth * .9 / box.width, innerHeight * .88 / box.height);
-      const bookBox = book.getBoundingClientRect();
-      const coverCenterX = box.left + box.width / 2;
-      const coverCenterY = box.top + box.height / 2;
-      book.style.setProperty('--zs', scale.toFixed(3));
-      book.style.setProperty('--zx', `calc(-25% + ${(innerWidth / 2 - coverCenterX).toFixed(1)}px)`);
-      book.style.setProperty('--zy', `${(innerHeight / 2 - coverCenterY).toFixed(1)}px`);
-      book.style.transformOrigin = `${coverCenterX - bookBox.left + bookBox.width * .25}px ${coverCenterY - bookBox.top}px`;
-    }
-
-    function go(direction) {
-      const count = turned();
-      if (book.classList.contains('cerrado')) {
-        if (direction < 0) {
-          open();
-          leaves.forEach((leaf, index) => setLeaf(leaf, true, index));
-        }
-        return;
-      }
-      if (direction > 0) {
-        if (count < leaves.length) setLeaf(leaves[count], true, count);
-        else close();
-      } else if (count > 0) {
-        setLeaf(leaves[count - 1], false, count - 1);
-      }
-      prev.disabled = turned() === 0;
-    }
-
-    function stop() {
-      auto = false;
-      clearTimeout(timer);
-    }
-
-    function tick() {
-      if (!auto) return;
-      if (turned() >= leaves.length) {
-        stop();
-        timer = setTimeout(close, 700);
-        return;
-      }
-      go(1);
-      timer = setTimeout(tick, step);
-    }
+    const step = 650;
+    let timers = [];
 
     function reset() {
-      stop();
-      zoom(false);
-      book.classList.remove('cerrado');
-      book.style.transformOrigin = '';
-      leaves.forEach((leaf, index) => setLeaf(leaf, false, index));
-      prev.disabled = true;
-      controls.hidden = false;
+      timers.forEach(clearTimeout);
+      timers = [];
+      prints.forEach(print => print.classList.remove('visible'));
+      if (controls) controls.hidden = true;
     }
 
     function play() {
       reset();
-      if (reducedMotion.matches) return;
-      auto = true;
-      timer = setTimeout(tick, 1000);
+      prints.forEach((print, index) => {
+        timers.push(setTimeout(() => print.classList.add('visible'), reducedMotion.matches ? 0 : 700 + index * step));
+      });
     }
-
-    cover.addEventListener('click', () => {
-      if (!book.classList.contains('cerrado')) return;
-      zoom(!book.classList.contains('ampliado'));
-    });
-    shrink.addEventListener('click', () => zoom(false));
-    book.addEventListener('click', event => {
-      if (book.classList.contains('cerrado') || event.target.closest('.libro-portada')) return;
-      stop();
-      const box = book.getBoundingClientRect();
-      go(event.clientX >= box.left + box.width / 2 ? 1 : -1);
-    });
-    prev.addEventListener('click', () => { stop(); go(-1); });
-    next.addEventListener('click', () => { stop(); go(1); });
-    panel.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight') { event.preventDefault(); stop(); go(1); }
-      if (event.key === 'ArrowLeft') { event.preventDefault(); stop(); go(-1); }
-    });
-    panel.addEventListener('cancel', event => {
-      if (book.classList.contains('ampliado')) {
-        event.preventDefault();
-        zoom(false);
-      }
-    });
 
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
       opener.addEventListener('click', () => requestAnimationFrame(play));

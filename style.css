@@ -3107,3 +3107,91 @@ body {
 .libro.cerrado .libro-pila--izq {
   opacity: 0;
 }
+
+/* ===== Historias con la plantilla de carpeta pegada a la izquierda; las fotos van apareciendo ===== */
+#ventana-historias[open] {
+  animation: none;
+}
+
+.album-cuerpo--plantilla {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: 100vh;
+  height: 100svh;
+  aspect-ratio: auto;
+  display: block;
+}
+
+.plantilla {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 720 / 900;
+  container-type: inline-size;
+  box-shadow: 10px 0 40px #00000026;
+  animation: plantilla-entra .7s cubic-bezier(.2, .75, .2, 1);
+}
+
+@keyframes plantilla-entra {
+  from { transform: translateX(-100%); }
+}
+
+.plantilla-fondo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plantilla-fotos {
+  position: absolute;
+  inset: 0;
+}
+
+/* Cada foto es una copia con borde blanco que aparece encima de las anteriores. */
+.copia {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 34%;
+  padding: 1cqw 1cqw 3.4cqw;
+  background: #fbfaf6;
+  box-shadow: 0 .2cqw .4cqw #00000033, 0 1.2cqw 2.4cqw #00000026;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(1.12);
+  transition: opacity .5s ease, transform .7s cubic-bezier(.2, .8, .25, 1);
+}
+
+.copia.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(1);
+}
+
+.copia img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 46cqw;
+  object-fit: cover;
+}
+
+.copia.bn img { filter: grayscale(1) contrast(1.12) brightness(1.03); }
+.copia.sepia img { filter: sepia(.75) saturate(.8) contrast(.95) brightness(1.04); }
+.copia.desvaida img { filter: saturate(.62) sepia(.22) contrast(.9) brightness(1.06); }
+.copia.calida img { filter: sepia(.3) saturate(1.15) hue-rotate(-8deg) contrast(.96); }
+
+.copia.destello::after {
+  content: "";
+  position: absolute;
+  inset: 1cqw 1cqw 3.4cqw;
+  background:
+    radial-gradient(60% 80% at 100% 10%, rgb(255 120 40 / .55), transparent 65%),
+    radial-gradient(30% 60% at 0% 90%, rgb(255 210 150 / .4), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plantilla { animation: none; }
+  .copia { transition: none; }
+}

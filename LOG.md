@@ -406,3 +406,8 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Sin repeticiones.** Cada hoja tiene una foto delante y otra distinta detrás, y cada una de las 27 fotos aparece una sola vez.
 - **Ritmo.** Una hoja cada 0,85 s. Clic en la mitad derecha o › avanza; izquierda o ‹ retrocede.
 - **Final.** Al pasar la última hoja, la portada se cierra sobre el álbum y muestra escritas las cuatro cartas en Lletra de Palo. Clic en la portada la amplía para leerlas; otro clic, la cruz o Esc la reducen. Se retiran las hojas de texto del interior.
+
+### Historias · Plantilla de carpeta con fotos que aparecen
+
+- **Prueba.** Al pulsar «Historias» entra desde la izquierda la plantilla de carpeta de anillas que envió la autora, pegada al borde izquierdo y a toda altura (`fotos/plantilla-album.jpg`, con los textos de la referencia borrados). No hay paso de página: sobre la página van apareciendo una a una las 27 fotos, como copias con borde blanco que se dejan encima, cada una un poco girada.
+- **Pendiente.** No se pudo ver el pin de Pinterest con la animación de referencia. Falta decidir dónde aparecen ahora las cartas.
