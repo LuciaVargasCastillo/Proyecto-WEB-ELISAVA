@@ -4675,3 +4675,6 @@ span.carta-flores-flor:hover {
 .carta-flores-fila {
   grid-template-columns: 1fr;
 }
+
+.carta-flores-fila { top: 10%; width: 21%; }
+.carta-flores-lema { top: 84%; }
