@@ -3579,3 +3579,18 @@ body {
   object-fit: cover;
   transition: opacity .15s ease;
 }
+
+/* Páginas de la libreta en el mismo crema que la página de Kleine-Levin. */
+.libreta2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #f1ecd9;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.libreta2-pagina {
+  z-index: 2;
+}
