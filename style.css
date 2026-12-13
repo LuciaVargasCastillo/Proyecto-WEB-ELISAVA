@@ -3294,9 +3294,6 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 4px;
-  -webkit-mask: radial-gradient(120% 120% at 50% 50%, #000 70%, transparent 100%);
-  mask: radial-gradient(120% 120% at 50% 50%, #000 70%, transparent 100%);
 }
 
 /* Cada página es un plano que se deforma con la perspectiva de la plantilla. */
