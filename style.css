@@ -4774,3 +4774,13 @@ span.carta-flores-flor:hover {
   right: 3%;
   left: auto;
 }
+
+.album-cuerpo--ovalo {
+  width: 100%;
+  justify-self: center;
+}
+
+.ovalo {
+  height: min(80svh, calc(88vw * 805 / 640));
+  margin-inline: auto;
+}
