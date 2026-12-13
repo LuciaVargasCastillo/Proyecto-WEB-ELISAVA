@@ -1047,11 +1047,23 @@ function writeByHand(element, text, start = 0, speed = 1) {
     let mouse = { x: -1e4, y: -1e4 };
     const cache = new Map();
 
-    const load = src => cache.get(src) || cache.set(src, new Promise(resolve => {
-      const image = new Image();
-      image.onload = () => resolve(image);
-      image.src = src;
-    })).get(src);
+    // Carga la imagen; si falla, lo reintenta una vez y no guarda el fallo.
+    const load = src => {
+      if (cache.has(src)) return cache.get(src);
+      const promise = new Promise((resolve, reject) => {
+        const image = new Image();
+        let tries = 0;
+        image.onload = () => resolve(image);
+        image.onerror = () => {
+          tries += 1;
+          if (tries < 2) image.src = src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now();
+          else { cache.delete(src); reject(new Error('No se pudo cargar ' + src)); }
+        };
+        image.src = src;
+      });
+      cache.set(src, promise);
+      return promise;
+    };
 
     function build(image, width, height, cell) {
       const cols = Math.floor(width / cell);
@@ -1130,7 +1142,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
     async function open(src) {
       stage.hidden = false;
-      const image = await load(src);
+      let image;
+      try { image = await load(src); } catch { stage.hidden = true; return; }
       const ratio = window.devicePixelRatio || 1;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
