@@ -398,3 +398,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Mezcla.** Las fotos de las cuatro personas están mezcladas, sin dos seguidas de la misma persona. La foto de siempre de cada una, seguida de su historia, aparece repartida a lo largo del calendario.
 - **Arriba, otra foto.** Al pasar la hoja de abajo, arriba aparece una foto distinta, no la misma que se acaba de pasar.
 - **Base.** El calendario descansa sobre una carpeta de tono salvia claro, con el pliegue del lomo y una tira de plástico perforada en las anillas, a partir de una referencia de álbum con fundas.
+
+### Historias · Álbum de anillas que se cierra con las cartas
+
+- **Referencia.** Un álbum de anillas abierto, con páginas blancas y foto montada.
+- **Trabajo.** Historias es ahora un álbum abierto en horizontal: base de cartón claro, montones de páginas con cantos, sombra de la curva junto al lomo y un mecanismo de seis anillas. Cada página lleva una foto montada con margen blanco y el toque vintage.
+- **Sin repeticiones.** Cada hoja tiene una foto delante y otra distinta detrás, y cada una de las 27 fotos aparece una sola vez.
+- **Ritmo.** Una hoja cada 0,85 s. Clic en la mitad derecha o › avanza; izquierda o ‹ retrocede.
+- **Final.** Al pasar la última hoja, la portada se cierra sobre el álbum y muestra escritas las cuatro cartas en Lletra de Palo. Clic en la portada la amplía para leerlas; otro clic, la cruz o Esc la reducen. Se retiran las hojas de texto del interior.
