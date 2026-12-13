@@ -522,3 +522,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flores de datos de papá.** Sus tres rosas abren el lienzo con las flores de puntos de papá (antes: dos rosas; durante: rosa sola; después: tres rosas), con sus propios colores (naranja, verde azulado y azul marino) y la misma animación (foto → puntos → movimiento). De momento sin leyenda ni palabras.
 - **Antes de papá con más verde.** La mitad de los puntos pasan a verde azulado, creciendo desde las zonas verdes que ya había.
 - **«Durante» de papá.** Nuevo dibujo de puntos de la rosa amarilla con hojas, y la animación parte de esa misma foto.
+- **Después de papá con más naranja.** Casi dos tercios de los puntos pasan a naranja, creciendo desde las zonas naranjas.
