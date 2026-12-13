@@ -506,3 +506,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Sobre más grande.** El sobre con la carta, la nota y la tira se ve un 18 % más grande.
 - **Flores de datos con más movimiento.** Giro más amplio y más rápido, más inclinación y una ola de viento en los pétalos; las palabras salen junto al ratón, hacia el lado por el que pasa.
 - **Flor de datos «Después».** La tercera flor abre el lienzo con el nuevo dibujo de puntos (fotos/flor-despues-puntos.json): 60 % verde (Lucía) y 40 % rosa (mamá). Con cualquier flor de datos abierta, el jardín de fondo se ve borroso.
+- **Fechas.** «Durante»: 10/05/2026 – 17/05/2026; «Después»: 17/05/2026 – 24/05/2026.
