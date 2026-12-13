@@ -1215,6 +1215,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
   const photo = panel?.querySelector('.ovalo-foto');
   const book = panel?.querySelector('.libreta2');
   const album = panel?.querySelector('.ovalo-libro');
+  const backdrop = panel?.querySelector('.ovalo-fondo');
   if (photo && book && album) {
     const all = book.dataset.fotos.split('|').map(item => {
       const [src, style] = item.split('::');
@@ -1239,6 +1240,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
       last = item.src;
       photo.className = 'ovalo-foto ' + item.style.join(' ');
       photo.src = item.src;
+      backdrop.className = 'ovalo-fondo ' + item.style.join(' ');
+      backdrop.src = item.src;
     };
     const start = () => {
       clearInterval(timer);
