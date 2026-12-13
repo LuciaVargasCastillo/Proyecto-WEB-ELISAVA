@@ -5337,3 +5337,9 @@ span.carta-flores-flor:hover {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* «MAMÁ» en relieve a juego con el sobre verde salvia. */
+.cartas-relieve {
+  color: #b8c19c;
+  text-shadow: -.12cqw -.12cqw .1cqw #00000033, .14cqw .14cqw .12cqw #ffffff66;
+}

@@ -1075,8 +1075,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
     function layout(data, width, height) {
       // La flor arranca en el borde de abajo de la hoja y deja sitio arriba para el título.
       const top = height * .16;
-      const scale = Math.min(width * .86 / data.w, (height - top) / data.h);
-      const left = (width - data.w * scale) / 2 - width * .04;
+      const scale = Math.min(width * .78 / data.w, (height - top) / data.h);
+      const left = (width - data.w * scale) / 2 - width * .07;
       const base = height - data.h * scale;
       // Eje de giro: el centro de la flor. Rejilla: el paso entre puntos del dibujo.
       axis = left + data.w * .5 * scale;
