@@ -4508,3 +4508,31 @@ span.carta-flores-flor:hover {
   max-width: none;
   height: 100%;
 }
+
+/* Colocación fija: cada flor nace en el borde de abajo, con el 60 % de la altura de la hoja. */
+.carta-flores-fila {
+  display: block;
+  inset: 0;
+  height: auto;
+}
+
+.carta-flores-fila .carta-flores-flor {
+  position: absolute;
+  bottom: 0;
+  height: 60%;
+  width: 34%;
+  display: block;
+  translate: -50% 0;
+}
+
+.carta-flores-fila .carta-flores-flor:nth-child(1) { left: 19%; }
+.carta-flores-fila .carta-flores-flor:nth-child(2) { left: 50%; }
+.carta-flores-fila .carta-flores-flor:nth-child(3) { left: 81%; }
+
+.carta-flores-fila img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
