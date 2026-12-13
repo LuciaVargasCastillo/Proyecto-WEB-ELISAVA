@@ -5366,3 +5366,43 @@ span.carta-flores-flor:hover {
   background: rgb(240 233 215 / .82);
   border-radius: 2px;
 }
+
+/* Sobre de Gonzalo: como el de mamá, pero girado hacia la derecha (en espejo). */
+#postal-flor-azul-c .cartas-sobre {
+  transform: scaleX(-1);
+}
+
+#postal-flor-azul-c .cartas-carta {
+  left: 38%;
+  transform: rotate(11deg);
+}
+
+#postal-flor-azul-c .cartas-carta:hover,
+#postal-flor-azul-c .cartas-carta:focus-visible {
+  transform: translateY(-8%) rotate(12deg);
+}
+
+#postal-flor-azul-c .cartas-fotomaton {
+  left: 23%;
+  transform: rotate(5deg);
+}
+
+#postal-flor-azul-c .cartas-fotomaton:hover,
+#postal-flor-azul-c .cartas-fotomaton:focus-visible {
+  transform: translateY(-8%) rotate(3deg);
+}
+
+#postal-flor-azul-c .cartas-nota {
+  left: 31%;
+  transform: rotate(7deg);
+}
+
+#postal-flor-azul-c .cartas-relieve {
+  left: 48%;
+  transform: translate(-50%, -50%) rotate(9deg);
+  font-size: 10cqw;
+}
+
+#postal-flor-azul-c:has(.flor-lienzo:not([hidden]))::backdrop {
+  backdrop-filter: blur(7px);
+}

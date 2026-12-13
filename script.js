@@ -885,9 +885,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
 
 // Postal rosa · opción C: la carta abre la hoja con el texto; la tira de fotomatón abre
 // el reverso de la hoja con las tres flores.
-{
-  const postcard = document.querySelector('#postal-flor-rosa-c');
-  if (postcard) {
+for (const postcard of document.querySelectorAll('.postal-sobre')) {
+  {
     const closed = postcard.querySelector('.cartas');
     const letter = postcard.querySelector('.cartas-carta');
     const strip = postcard.querySelector('.cartas-fotomaton');

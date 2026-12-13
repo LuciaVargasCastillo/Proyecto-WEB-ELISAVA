@@ -509,3 +509,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Fechas.** «Durante»: 10/05/2026 – 17/05/2026; «Después»: 17/05/2026 – 24/05/2026.
 - **Transformación de la flor «Antes».** Primero aparece la foto de la flor rosa; encima van saliendo los puntos en negro mientras la foto se desvanece; después los puntos se pintan de rosa y verde de abajo arriba, y luego empieza el movimiento.
 - **Transformación sin negro.** Los puntos de «Antes» salen poco a poco encima de la foto, directamente en rosa y verde, mientras la foto se desvanece.
+- **Sobre de Gonzalo.** La flor azul abre un sobre como el de mamá, en espejo (girado a la derecha), con «GONZALO» en relieve, su texto, su foto en fotocopia verde azulada (fotos/historias/gonzalo-fotocopia.jpg) y sus tres rosas (fotos/flores-gonzalo-1..3.png) en la tira y en la hoja de detrás.
