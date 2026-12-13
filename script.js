@@ -1043,6 +1043,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
     const ctx = canvas.getContext('2d');
     // Rosa de las tres flores de mamá y verde oliva oscuro de los nombres.
     const colors = { 1: [214, 80, 132], 0: [84, 88, 48] };
+    const ink = [38, 34, 36];
     const cache = new Map();
     let dots = [];
     let frame = 0;
@@ -1063,6 +1064,9 @@ function writeByHand(element, text, start = 0, speed = 1) {
     const duringMe = ['ok', 'vale', 'lo siento'];
     let mode = 'antes';
     let axis = 0;
+    let bounds = null;
+    let photo = null;
+    let settle = 4200;
     let grid = 4;
     let lastWord = { x: -1e4, y: -1e4, t: 0 };
 
@@ -1085,6 +1089,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const base = height - data.h * scale;
       // Eje de giro: el centro de la flor. Rejilla: el paso entre puntos del dibujo.
       axis = left + data.w * .5 * scale;
+      bounds = { left, top: base, width: data.w * scale, height: data.h * scale };
       grid = Math.max(3, data.p[0][3] * scale * 3.1);
       return data.p.map(([x, y, red, size, dark]) => {
         // La flor crece de abajo arriba, como una ola con ruido; los rosas (mamá) van un poco
@@ -1104,7 +1109,8 @@ function writeByHand(element, text, start = 0, speed = 1) {
           alpha: Math.min(1, .35 + dark * 1.1),
           delay: order,
           phase: Math.random() * Math.PI * 2,
-          sway: Math.max(0, 1 - y / data.h)
+          sway: Math.max(0, 1 - y / data.h),
+          grow: 1 - y / data.h
         };
       });
     }
@@ -1114,16 +1120,38 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const height = canvas.clientHeight;
       const t = now - start;
       ctx.clearRect(0, 0, width, height);
+      // Transformación: primero la foto de la flor; encima van apareciendo los puntos (en negro)
+      // mientras la foto se desvanece; después los puntos se pintan de rosa y verde.
+      if (photo && bounds) {
+        const fade = t < 1400 ? Math.min(1, t / 600) : Math.max(0, 1 - (t - 1400) / 2200);
+        if (fade > 0) {
+          ctx.save();
+          ctx.globalAlpha = fade;
+          ctx.drawImage(photo, bounds.left, bounds.top, bounds.width, bounds.height);
+          ctx.restore();
+        }
+      }
       for (const p of dots) {
-        const k = Math.min(1, Math.max(0, (t - p.delay) / 1300));
-        if (k <= 0) continue;
-        const ease = 1 - Math.pow(1 - k, 3);
-        let x = p.x + (p.tx - p.x) * ease;
-        let y = p.y + (p.ty - p.y) * ease;
-        if (k >= 1) {
+        let k, ease, x, y, color = p.color;
+        if (photo) {
+          k = t >= p.appear ? 1 : 0;
+          if (!k) continue;
+          ease = Math.min(1, (t - p.appear) / 350);
+          x = p.tx;
+          y = p.ty;
+          const paint = Math.min(1, Math.max(0, (t - p.paint) / 600));
+          color = [0, 1, 2].map(i => Math.round(ink[i] + (p.color[i] - ink[i]) * paint));
+        } else {
+          k = Math.min(1, Math.max(0, (t - p.delay) / 1300));
+          if (k <= 0) continue;
+          ease = 1 - Math.pow(1 - k, 3);
+          x = p.x + (p.tx - p.x) * ease;
+          y = p.y + (p.ty - p.y) * ease;
+        }
+        if (k >= 1 && t > settle - 300) {
           // Ya formada, la flor gira despacio sobre sí misma, como en el vídeo de referencia:
           // la forma se mueve pero los puntos saltan de casilla en una rejilla fija.
-          const life = t - 4200;
+          const life = t - settle;
           const turn = Math.sin(life / 1800) * .85 * Math.min(1, life / 1500);
           const lean = Math.sin(life / 2300 + 1) * .12 * Math.min(1, life / 1500);
           const lift = 1 - p.sway;
@@ -1142,7 +1170,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
             y += dy / d * push;
           }
         }
-        ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${p.alpha * ease})`;
+        ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${p.alpha * ease})`;
         ctx.beginPath();
         ctx.arc(x, y, p.r, 0, Math.PI * 2);
         ctx.fill();
@@ -1162,10 +1190,19 @@ function writeByHand(element, text, start = 0, speed = 1) {
       frame = requestAnimationFrame(draw);
     }
 
-    async function open(src) {
+    async function open(src, photoSrc) {
       stage.hidden = false;
       let data;
       try { data = await load(src); } catch { stage.hidden = true; return; }
+      photo = null;
+      if (photoSrc && !reducedMotion.matches) {
+        photo = await new Promise(resolve => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => resolve(null);
+          image.src = photoSrc;
+        });
+      }
       const ratio = window.devicePixelRatio || 1;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
@@ -1173,6 +1210,15 @@ function writeByHand(element, text, start = 0, speed = 1) {
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       dots = layout(data, width, height);
+      if (photo) {
+        dots.forEach(p => {
+          p.appear = 1100 + Math.random() * 2300;
+          p.paint = 3700 + (1 - p.grow) * 0 + p.grow * 1600 + Math.random() * 700;
+        });
+        settle = 6600;
+      } else {
+        settle = 4200;
+      }
       if (reducedMotion.matches) dots.forEach(p => { p.delay = 0; p.x = p.tx; p.y = p.ty; });
       cancelAnimationFrame(frame);
       start = performance.now() - (reducedMotion.matches ? 9000 : 0);
@@ -1197,7 +1243,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
         label('.flor-momento', button.dataset.momento || '');
         mode = button.dataset.titulo === 'DURANTE' ? 'durante' : 'antes';
         stage.querySelector('.flor-lienzo-fecha').hidden = !button.dataset.fecha;
-        open(button.dataset.puntos);
+        open(button.dataset.puntos, button.dataset.foto);
       });
     }
     stage.querySelector('.flor-lienzo-cerrar').addEventListener('click', event => {
@@ -1210,7 +1256,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       const now = performance.now();
       const moved = Math.hypot(mouse.x - lastWord.x, mouse.y - lastWord.y);
       // Una palabra cada medio segundo como mucho y, como máximo, tres a la vez.
-      if (moved < 30 || now - lastWord.t < 520 || words.length >= 3 || now - start < 3000) return;
+      if (moved < 30 || now - lastWord.t < 520 || words.length >= 3 || now - start < settle - 1000) return;
       // Solo sobre la flor: busca el punto más cercano y usa su color.
       let near = null, best = 900;
       for (const p of dots) {
