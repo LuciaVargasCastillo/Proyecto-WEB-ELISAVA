@@ -5329,3 +5329,11 @@ span.carta-flores-flor:hover {
   box-shadow: none;
   color: #3d4128;
 }
+
+/* Todas las cruces: solo la cruz, sin círculo de fondo. */
+.cerrar-x,
+.cerrar-x:hover,
+.cerrar-x:focus-visible {
+  background: none !important;
+  box-shadow: none !important;
+}

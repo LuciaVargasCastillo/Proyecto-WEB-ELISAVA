@@ -498,3 +498,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Historias: sellos sobre beige.** Fondo beige de Kleine-Levin en las dos páginas; las cuatro fotos de la segunda página con el mismo borde dentado de sello; cada foto de los sellos se encuadra a la altura de las caras.
 - **Pasar página limpio.** La página de los sellos gira hasta ponerse de canto y desaparece; ya no se ve volteada fuera del libro.
 - **Historias: flechas pequeñas y cruz sin fondo.**
+- **Cruces sin fondo.** Todas las cruces de la web son solo la cruz, sin círculo.
