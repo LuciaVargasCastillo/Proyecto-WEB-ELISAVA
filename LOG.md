@@ -523,3 +523,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Antes de papá con más verde.** La mitad de los puntos pasan a verde azulado, creciendo desde las zonas verdes que ya había.
 - **«Durante» de papá.** Nuevo dibujo de puntos de la rosa amarilla con hojas, y la animación parte de esa misma foto.
 - **Después de papá con más naranja.** Casi dos tercios de los puntos pasan a naranja, creciendo desde las zonas naranjas.
+- **Carta de papá.** Se pone la carta de Lucía para su padre.
