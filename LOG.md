@@ -527,3 +527,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flores de papá.** Los puntos aparecen más rápido (en unos 2 s) y hay leyenda como en las de mamá: naranja = mensajes de papá, verde = los de Lucía.
 - **Sobres con la flor de cada persona.** La carta que asoma del sobre muestra la flor de esa persona (lirio, magnolia, rosa roja y girasol) en lugar del texto.
 - **Historias.** La flecha voltea el libro en vez de pasar página; los sellos se turnan arriba y abajo a un ritmo constante.
+- **Flores de Ana ordenadas.** Primero el girasol solo, después los dos girasoles y por último el nuevo de tres girasoles.
