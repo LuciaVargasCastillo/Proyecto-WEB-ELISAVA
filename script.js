@@ -917,6 +917,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
       reset();
       letter.focus({ preventScroll: true });
     });
+    postcard.querySelector('.sobre-cerrar')?.addEventListener('click', () => postcard.close());
     postcard.addEventListener('close', reset);
   }
 }

@@ -367,3 +367,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Fotos.** 24 fotos optimizadas en `fotos/carrusel/` (mama, gonzalo, ana y papa, de 1 a 6).
 - **Retirado.** La carpeta verde y el zoom a la foto grande, que quedan en el historial de GitHub.
 - **Archivos.** `index.html`, `style.css`, `script.js` y `fotos/carrusel/`.
+
+### Cruces, marco plateado y álbum oliva
+
+- **Cruces.** Los enlaces «Volver…» de cada ventana pasan a ser una cruz pequeña: en la carta de mamá vuelve al sobre, en el sobre cierra la postal, y en Historias y Kleine-Levin cierra la ventana.
+- **Marco.** La foto de mamá en la carta completa va dentro del marco plateado con florituras que envió la autora (`fotos/marco-plata.png`, sin fondo).
+- **Álbum.** Verde oliva, con canto y relieve en las tapas, pliegue marcado en el lomo y montones de hojas a cada lado con los cantos escalonados. Cada foto va en una funda de plástico con brillo, y las de abajo asoman un poco más, como en la referencia.
+- **Foto final.** Después de las seis fotos del carrusel se queda quieta la foto que tenía antes cada persona.
+- **Retirado.** El título «Historias» y los nombres sobre las bandejas.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@500;600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=41">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -69,6 +69,7 @@
   <!-- Opción C de la postal rosa: sobre con la carta y el fotomatón. Al pasar por la carta se abre la carta completa. -->
   <dialog class="postal-flor postal-sobre" id="postal-flor-rosa-c" data-flor="rosa" data-opcion="c" aria-label="Carta para mamá">
     <div class="sobre-caja">
+      <button type="button" class="cerrar-x sobre-cerrar" aria-label="Cerrar la postal y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       <div class="cartas" aria-label="Sobre con una carta para mamá y fotos de flores">
         <svg class="cartas-sobre cartas-sobre--fondo" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M2 50 L50 45 L98 50 L98 99 L2 99 Z"/>
@@ -106,69 +107,76 @@
             <p>Te quiero mucho, mamá.</p>
         </div>
         <div class="carta-abierta-foto">
-          <svg class="carta-abierta-marco" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M40 20 H560 C580 20 580 40 590 40 C600 40 580 60 580 80 V340 C580 360 600 380 590 380 C580 380 580 400 560 400 H40 C20 400 20 380 10 380 C0 380 20 360 20 340 V80 C20 60 0 40 10 40 C20 40 20 20 40 20 Z"/>
-            <path d="M52 34 H548 C562 34 566 48 566 62 V358 C566 372 562 386 548 386 H52 C38 386 34 372 34 358 V62 C34 48 38 34 52 34 Z"/>
-            <path d="M10 40 C-6 20 14 2 30 14 M590 40 C606 20 586 2 570 14 M10 380 C-6 400 14 418 30 406 M590 380 C606 400 586 418 570 406"/>
-          </svg>
-          <img src="fotos/historias/madre-4.jpg" alt="Mi madre sonriendo en una terraza, con gafas de sol" decoding="async">
+          <img class="carta-abierta-retrato" src="fotos/historias/madre-4.jpg" alt="Mi madre sonriendo en una terraza, con gafas de sol" decoding="async">
+          <img class="carta-abierta-plata" src="fotos/marco-plata.png" alt="" aria-hidden="true" decoding="async">
         </div>
-        <button type="button" class="carta-abierta-volver">Volver al sobre</button>
+        <button type="button" class="cerrar-x carta-abierta-volver" aria-label="Volver al sobre"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>
       </article>
     </div>
   </dialog>
   <dialog class="ventana" id="ventana-historias" aria-label="Historias">
-    <section class="album" aria-labelledby="titulo-historias">
-      <a class="carpeta-volver" href="#flores-jardin" data-cerrar-ventana>Volver al jardín</a>
-      <h2 class="album-titulo" id="titulo-historias">Historias</h2>
+    <section class="album" aria-label="Historias">
+      <a class="cerrar-x album-cerrar" href="#flores-jardin" data-cerrar-ventana aria-label="Cerrar Historias y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></a>
       <div class="album-cuerpo">
         <span class="album-tapa" aria-hidden="true"></span>
         <div class="album-bandeja">
-          <p class="album-nombre">Mamá</p>
           <button type="button" class="album-libro" aria-pressed="false" aria-label="Dar la vuelta a la foto y leer la historia de mi madre, Mamá">
+            <span class="album-relleno album-relleno--dcha" aria-hidden="true"></span>
+            <span class="album-relleno album-relleno--izq" aria-hidden="true"></span>
+            <span class="album-lomo" aria-hidden="true"></span>
             <span class="album-historia">Mamá, gracias por estar hasta cuando yo no puedo estar, por cuidarme y por acompañarme en mis días más difíciles. Saber que estás ahí me da mucha tranquilidad.</span>
-              <span class="album-hoja"><img src="fotos/carrusel/mama-1.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/mama-2.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/mama-3.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/mama-4.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/mama-5.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/mama-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 0"><img src="fotos/carrusel/mama-1.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 1"><img src="fotos/carrusel/mama-2.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 2"><img src="fotos/carrusel/mama-3.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 3"><img src="fotos/carrusel/mama-4.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 4"><img src="fotos/carrusel/mama-5.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 5"><img src="fotos/carrusel/mama-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 6"><img src="fotos/historias/madre-1.jpg" alt="" loading="lazy" decoding="async"></span>
           </button>
         </div>
         <div class="album-bandeja">
-          <p class="album-nombre">Gonzalo</p>
           <button type="button" class="album-libro" aria-pressed="false" aria-label="Dar la vuelta a la foto y leer la historia de mi pareja, Gonzalo">
+            <span class="album-relleno album-relleno--dcha" aria-hidden="true"></span>
+            <span class="album-relleno album-relleno--izq" aria-hidden="true"></span>
+            <span class="album-lomo" aria-hidden="true"></span>
             <span class="album-historia">Gonzalo, te conozco de toda la vida y hace dos años empezamos juntos. Este año has vivido todo esto de cerca y sé que no ha sido fácil. A veces no sabías cómo reaccionar, pero siempre estabas cuando te necesitaba.</span>
-              <span class="album-hoja"><img src="fotos/carrusel/gonzalo-1.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/gonzalo-2.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/gonzalo-3.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/gonzalo-4.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/gonzalo-5.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/gonzalo-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 0"><img src="fotos/carrusel/gonzalo-1.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 1"><img src="fotos/carrusel/gonzalo-2.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 2"><img src="fotos/carrusel/gonzalo-3.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 3"><img src="fotos/carrusel/gonzalo-4.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 4"><img src="fotos/carrusel/gonzalo-5.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 5"><img src="fotos/carrusel/gonzalo-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 6"><img src="fotos/historias/pareja-1.jpg" alt="" loading="lazy" decoding="async"></span>
           </button>
         </div>
         <div class="album-bandeja">
-          <p class="album-nombre">Ana</p>
           <button type="button" class="album-libro" aria-pressed="false" aria-label="Dar la vuelta a la foto y leer la historia de mi amiga, Ana">
+            <span class="album-relleno album-relleno--dcha" aria-hidden="true"></span>
+            <span class="album-relleno album-relleno--izq" aria-hidden="true"></span>
+            <span class="album-lomo" aria-hidden="true"></span>
             <span class="album-historia">Ana, te conozco desde hace dos años y este 2026 ha sido el primero en que has vivido mi enfermedad de cerca. En tan poco tiempo me has demostrado muchísimo: cómo te preocupas, cómo me cuidas, cómo me entiendes y cómo me ayudas.</span>
-              <span class="album-hoja"><img src="fotos/carrusel/ana-1.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/ana-2.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/ana-3.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/ana-4.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/ana-5.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/ana-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 0"><img src="fotos/carrusel/ana-1.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 1"><img src="fotos/carrusel/ana-2.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 2"><img src="fotos/carrusel/ana-3.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 3"><img src="fotos/carrusel/ana-4.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 4"><img src="fotos/carrusel/ana-5.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 5"><img src="fotos/carrusel/ana-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 6"><img src="fotos/historias/amiga-1.jpg" alt="" loading="lazy" decoding="async"></span>
           </button>
         </div>
         <div class="album-bandeja">
-          <p class="album-nombre">Papá</p>
           <button type="button" class="album-libro" aria-pressed="false" aria-label="Dar la vuelta a la foto y leer la historia de mi padre, Papá">
+            <span class="album-relleno album-relleno--dcha" aria-hidden="true"></span>
+            <span class="album-relleno album-relleno--izq" aria-hidden="true"></span>
+            <span class="album-lomo" aria-hidden="true"></span>
             <span class="album-historia">Papá, te vino todo de golpe y te costaba creerlo. Sé que verme así te pone muy nervioso, pero nunca te has ido. Venías conmigo a todos los médicos, me defendías siempre y me has ayudado en todo.</span>
-              <span class="album-hoja"><img src="fotos/carrusel/papa-1.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/papa-2.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/papa-3.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/papa-4.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/papa-5.jpg" alt="" loading="lazy" decoding="async"></span>
-              <span class="album-hoja"><img src="fotos/carrusel/papa-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 0"><img src="fotos/carrusel/papa-1.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 1"><img src="fotos/carrusel/papa-2.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 2"><img src="fotos/carrusel/papa-3.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 3"><img src="fotos/carrusel/papa-4.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 4"><img src="fotos/carrusel/papa-5.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 5"><img src="fotos/carrusel/papa-6.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="album-hoja" style="--i: 6"><img src="fotos/historias/padre-1.jpg" alt="" loading="lazy" decoding="async"></span>
           </button>
         </div>
       </div>
@@ -178,7 +186,7 @@
       <section id="kleine-levin" class="klein-pliego" aria-label="Síndrome de Kleine-Levin" style="--klein-jardin: url('fotos/prado-kleine-levin.jpg')">
         <section class="klein-explicacion" aria-labelledby="klein-titulo">
           <div class="klein-marca" aria-hidden="true">Kleine<br>Levin</div>
-          <a class="klein-volver" href="#flores-jardin" data-cerrar-ventana>Volver al jardín</a>
+          <a class="cerrar-x klein-cerrar" href="#flores-jardin" data-cerrar-ventana aria-label="Cerrar Kleine-Levin y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></a>
           <div class="klein-texto">
             <h2 id="klein-titulo">Síndrome de Kleine-Levin</h2>
             <p>El síndrome de Kleine-Levin es un trastorno poco frecuente. Se manifiesta en episodios en los que la persona duerme mucho más de lo habitual. También pueden aparecer desorientación y cambios en la forma de pensar o comportarse.</p>
@@ -253,6 +261,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=40"></script>
+  <script src="script.js?v=41"></script>
 </body>
 </html>
