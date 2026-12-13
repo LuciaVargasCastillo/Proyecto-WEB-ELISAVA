@@ -1314,13 +1314,36 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       const width = canvas.clientWidth;
       // Junto al ratón, hacia el lado por el que pasa (fuera del centro de la flor).
       const outward = mouse.x < (minX + maxX) / 2 ? -1 : 1;
-      let x = mouse.x + outward * (gap + half);
-      if (x - half < 8) x = 8 + half;
-      if (x + half > width - 8) x = width - 8 - half;
+      // Busca el hueco libre (sin puntos ni otras palabras) más cercano al ratón, hacia fuera de la flor.
+      const height = canvas.clientHeight;
+      const free = (cx, cy) => {
+        if (cx - half < 8 || cx + half > width - 8 || cy - size < 8 || cy + size > height - 8) return false;
+        for (const p of dots) {
+          if (Math.abs(p.tx - cx) < half + 6 && Math.abs(p.ty - cy) < size * .75 + 4) return false;
+        }
+        for (const w of words) {
+          if (Math.abs(w.y - cy) < size * 1.2 && Math.abs(w.x - cx) < half + (w.half || 60) + 8) return false;
+        }
+        return true;
+      };
+      let x = outward < 0 ? minX - gap - half : maxX + gap + half;
+      let y = mouse.y;
+      if (!free(x, y)) {
+        let found = false;
+        for (let r = 30; r < 420 && !found; r += 24) {
+          for (let k = 0; k < 16 && !found; k++) {
+            const ang = (outward < 0 ? Math.PI : 0) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 8;
+            const cx = mouse.x + Math.cos(ang) * (r + half), cy = mouse.y + Math.sin(ang) * r * .8;
+            if (free(cx, cy)) { x = cx; y = cy; found = true; }
+          }
+        }
+        if (!found) return;
+      }
       words.push({
         text,
         x,
-        y: mouse.y + (Math.random() - .5) * 10,
+        y,
+        half,
         color: near.color,
         font: `${Math.random() < .5 ? 'italic ' : ''}400 ${size}px "Bodoni Moda", Didot, serif`,
         born: now,
