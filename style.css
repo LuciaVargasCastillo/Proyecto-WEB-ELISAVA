@@ -5509,3 +5509,8 @@ span.carta-flores-flor:hover {
 .carta-doblada:not(.carta-flores) .carta-doblada-foto {
   min-height: 30%;
 }
+
+/* Menú Historias / Kleine-Levin a 16 px. */
+.jardin-menu .sobre-abrir {
+  font-size: 16px;
+}
