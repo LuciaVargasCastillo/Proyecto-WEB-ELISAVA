@@ -541,3 +541,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Palabras de mamá como las de Gonzalo.** En las flores de mamá las palabras también salen pronto, seguidas y alrededor de la flor; rosa = mamá, verde = yo.
 - **Cartas en cualquier pantalla.** La letra de la carta abierta se ajusta sola al tamaño de la pantalla (hasta 24 px) para que la foto siempre se vea debajo.
 - **Menú a 16 px.** Historias y Kleine-Levin pasan de 11 px a 16 px.
+- **Menú a 8 px.** Historias y Kleine-Levin pasan de 16 px a 8 px.
