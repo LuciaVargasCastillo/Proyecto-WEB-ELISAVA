@@ -542,3 +542,4 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Cartas en cualquier pantalla.** La letra de la carta abierta se ajusta sola al tamaño de la pantalla (hasta 24 px) para que la foto siempre se vea debajo.
 - **Menú a 16 px.** Historias y Kleine-Levin pasan de 11 px a 16 px.
 - **Menú a 8 px.** Historias y Kleine-Levin pasan de 16 px a 8 px.
+- **Menú a 8 px.** Historias y Kleine-Levin pasan de 16 px a 8 px.
