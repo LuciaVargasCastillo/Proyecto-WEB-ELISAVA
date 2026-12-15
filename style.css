@@ -158,7 +158,7 @@ body {
 }
 
 .cita-portada {
-  font: 400 16px/1.7 "Lletra de Palo", cursive;
+  font: 400 clamp(8px, 1.25vw, 16px)/1.7 "Lletra de Palo", cursive;
   max-width: 42ch;
   margin-left: auto;
   text-align: right;
@@ -232,7 +232,7 @@ body {
   z-index: 3;
   margin: 0;
   color: #5f6336;
-  font: 700 24px/1.4 "Lletra de Palo", cursive;
+  font: 700 clamp(16px, 1.875vw, 24px)/1.4 "Lletra de Palo", cursive;
   white-space: nowrap;
   text-shadow: 0 0 6px var(--crema-jardin), 0 0 14px var(--crema-jardin);
   pointer-events: none;
@@ -366,7 +366,7 @@ body {
 .historias {
   background: #fff;
   color: #352617;
-  font: 400 clamp(16px, 1.25vw, 16px)/1.2 "Bodoni Moda", Georgia, serif;
+  font: 400 clamp(8px, 1.25vw, 16px)/1.2 "Bodoni Moda", Georgia, serif;
 }
 
 .historias-composicion {
@@ -642,7 +642,7 @@ body {
 .klein-gracias {
   padding: clamp(16px, 3vw, 34px);
   background: #f6f1e2;
-  font-size: clamp(16px, 1.5vw, 16px);
+  font-size: clamp(8px, 1.5vw, 16px);
   line-height: 1.24;
   text-align: center;
 }
@@ -1957,7 +1957,7 @@ body {
   z-index: 5;
   margin: 0;
   color: #24212b;
-  font: 400 16px/1 "Lletra de Palo", cursive;
+  font: 400 clamp(8px, 1.25vw, 16px)/1 "Lletra de Palo", cursive;
 }
 
 .jardin-menu {
@@ -2483,7 +2483,7 @@ body {
   border-radius: 50%;
   background: rgb(250 245 228 / .85);
   color: #24212b;
-  font: 400 24px/1 "Bodoni Moda", Georgia, serif;
+  font: 400 clamp(16px, 1.875vw, 24px)/1 "Bodoni Moda", Georgia, serif;
   cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   pointer-events: auto;
   transform: translateY(-50%);
@@ -4745,7 +4745,7 @@ span.carta-flores-flor:hover {
 
 /* Título, subtítulo y fecha de la flor de datos con la letra de Lucía. */
 .flor-lienzo-titulo {
-  font: 700 clamp(40px, 10cqw, 96px)/.9 "Lletra de Palo", cursive;
+  font: 700 clamp(20px, 3.4cqw, 32px)/.9 "Lletra de Palo", cursive;
   letter-spacing: 0;
 }
 
@@ -5163,13 +5163,11 @@ span.carta-flores-flor:hover {
 
 .flor-punto--rojo { background: #d65084; }
 
-/* Leyenda a 24 px, con los puntos de color enteros. */
 .flor-lienzo-leyenda {
   right: 4%;
   bottom: 3.5%;
   width: 47%;
   gap: .55em;
-  font-size: 24px;
   line-height: 1.22;
 }
 
@@ -5228,7 +5226,7 @@ span.carta-flores-flor:hover {
 .flor-lienzo-leyenda { top: 17%; }
 .flor-lienzo-foto { width: 28%; aspect-ratio: 4 / 5; }
 
-/* Leyenda otra vez pequeña, abajo a la derecha. */
+/* Leyenda otra vez pequeña, abajo a la derecha. Tamaño adaptado a la pantalla (ver .flor-lienzo-leyenda más arriba). */
 .flor-lienzo-leyenda {
   left: auto;
   right: 5%;
@@ -5236,7 +5234,6 @@ span.carta-flores-flor:hover {
   bottom: 4%;
   width: min(40%, 22em);
   gap: .5em;
-  font-size: 16px;
   line-height: 1.35;
 }
 
@@ -5589,14 +5586,9 @@ span.carta-flores-flor:hover {
   min-height: 30%;
 }
 
-/* Menú Historias / Kleine-Levin a 8 px. */
+/* Menú Historias / Kleine-Levin: alrededor de 8 px, adaptado a la pantalla. */
 .jardin-menu .sobre-abrir {
-  font-size: 8px;
-}
-
-/* Títulos de las flores de datos (ANTES/DURANTE/DESPUÉS) a 32 px. */
-.flor-lienzo-titulo {
-  font-size: 32px;
+  font-size: clamp(6px, .625vw, 8px);
 }
 
 /* El subtítulo de la flor baja al pie, en dos líneas; el título y la fecha quedan donde estaban. */

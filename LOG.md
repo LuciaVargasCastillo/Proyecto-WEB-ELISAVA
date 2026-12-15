@@ -603,6 +603,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Título movido dentro del álbum**, justo encima de la foto de arriba del óvalo (antes estaba fuera, encima de toda la ventana).
 - **Encontrado el carrusel real que se ve por defecto** (los dos sellos del óvalo, no la libreta): tenía un compás fijo de 450ms repartido entre los dos; ahora cada sello cambia de foto a su propio ritmo irregular (igual que hice antes en la libreta), para que no se sienta mecánico.
 
+### Tamaños de letra adaptados a la pantalla, y arreglo del nombre en negrita
+
+- **Todos los tamaños de letra se adaptan a la pantalla.** Varios textos se habían fijado en un tamaño único (el título del jardín, el menú, la cita de portada, el nombre sobre el cursor, Historias y Kleine-Levin en pantallas estrechas, el título y la leyenda de las flores de datos...). Ahora todos usan un rango (mínimo en móvil, el mismo tamaño que tenían en pantallas normales como máximo), en vez de un único número fijo.
+- **Nombre en negrita al pasar el ratón por la primera flor.** Al entrar en la web, el nombre de mamá (la primera flor que se encuentra) podía aparecer un instante con una tipografía de repuesto en negrita, antes de que cargara la letra manuscrita real. Ahora esa letra se precarga nada más abrir la página, así que sale bien desde el principio. El nombre sigue en negrita a propósito en las cuatro flores (es el estilo elegido), pero ya no cambia de aspecto a medio cargar.
+
 ### Cierre y guardado en el repositorio
 
 - **Resumen.** Cierre de las sesiones del 13 al 15/12: las cuatro postales (mamá, Gonzalo, papá y Ana) tienen ya su sobre, su carta y sus tres flores de datos (antes/durante/después), cada una generada directamente a partir de la foto real de esa etapa, con su color y su leyenda, y con las palabras reales de los mensajes apareciendo al pasar el ratón. Se añadió un cursor propio (flecha sencilla + mariposa en lo clicable), pequeños gestos para indicar qué se puede clicar, un título en Historias y un ritmo más orgánico en los carruseles de fotos.
