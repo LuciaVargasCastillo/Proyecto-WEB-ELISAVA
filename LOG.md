@@ -507,6 +507,10 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Flores de datos con más movimiento.** Giro más amplio y más rápido, más inclinación y una ola de viento en los pétalos; las palabras salen junto al ratón, hacia el lado por el que pasa.
 - **Flor de datos «Después».** La tercera flor abre el lienzo con el nuevo dibujo de puntos (fotos/flor-despues-puntos.json): 60 % verde (Lucía) y 40 % rosa (mamá). Con cualquier flor de datos abierta, el jardín de fondo se ve borroso.
 - **Fechas.** «Durante»: 10/05/2026 – 17/05/2026; «Después»: 17/05/2026 – 24/05/2026.
+## 14/12/2026 · Las cuatro postales completas y microinteracciones
+
+### Gonzalo, papá y Ana: sobres, cartas y flores de datos
+
 - **Transformación de la flor «Antes».** Primero aparece la foto de la flor rosa; encima van saliendo los puntos en negro mientras la foto se desvanece; después los puntos se pintan de rosa y verde de abajo arriba, y luego empieza el movimiento.
 - **Transformación sin negro.** Los puntos de «Antes» salen poco a poco encima de la foto, directamente en rosa y verde, mientras la foto se desvanece.
 - **Sobre de Gonzalo.** La flor azul abre un sobre como el de mamá, en espejo (girado a la derecha), con «GONZALO» en relieve, su texto, su foto en fotocopia verde azulada (fotos/historias/gonzalo-fotocopia.jpg) y sus tres rosas (fotos/flores-gonzalo-1..3.png) en la tira y en la hoja de detrás.
@@ -561,6 +565,8 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Dos mariposas, estilo detallado, en rosa palo.** El cursor ya no es pixel-art: ahora es una mariposita en rosa palo con alas abiertas (vista de frente) cuando no hay nada que clicar, y otra más pequeña volando en diagonal cuando pasas por encima de un botón o de cualquier cosa clicable. Mismo estilo en las dos, solo cambia la pose.
 - **Faltaba la mariposa en botones.** Los botones (las flores ANTES/DURANTE/DESPUÉS para abrir cada una, Historias, Kleine-Levin...) no tenían un "cursor: pointer" propio en el CSS, así que el navegador ponía su flecha normal en vez de la mariposa. Añadido para todos los botones, enlaces y similares.
 - **Mismo tamaño las dos mariposas.** La de alas abiertas medía más que la diagonal; ahora las dos son del mismo tamaño.
+### Cursor propio y últimos ajustes del día
+
 - **La flor de DURANTE de mamá, casi toda rosa.** El reparto de color era casi al 50%; ahora es ~80% rosa / 20% verde, porque durante el Kleine-Levin es mamá quien escribe casi todo y Lucía casi no contesta.
 - **Zoom de las fotos del fotomatón.** Las tres fotos pequeñas (ANTES/DURANTE/DESPUÉS) se veían con mucho margen alrededor; ahora están más ampliadas (se recortan un poco por los bordes en vez de dejar hueco).
 - **Zoom del fotomatón revertido.** Vuelve a como estaba antes (sin el scale(1.4)).
@@ -577,20 +583,28 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **ANTES de mamá, 60% rosa / 40% verde.**
 - **Quitado el zoom extra del fotomatón.** Las fotos de DURANTE y DESPUÉS llevaban un "transform: scale" heredado de las fotos antiguas que ahora recortaba de más las fotos nuevas; quitado.
 - **Más separadas las flores protagonistas del jardín.** La naranja (papá) y la verde (Ana) se han movido un poco más a la derecha para que sus nombres no se mezclen con las flores vecinas.
+## 15/12/2026 · Palabras reales, microinteracciones e Historias
+
+### Flores de mamá y textos de papá y Ana
+
 - **Fotos de DURANTE y DESPUÉS de mamá, sustituidas por las tuyas ya recortadas.** Más limpias que mi recorte anterior. Puntos regenerados para encajar exactamente (DURANTE sigue ~80% rosa).
 - **Tamaño de la leyenda (Rosa/Verde) fijado a 16px** fijos (antes variaba entre 8 y 16px según el ancho del lienzo).
 - **Añadidas las palabras reales de papá y Ana** (mensajes antes/durante/después, suyos y míos) y activada la animación de palabras al pasar el ratón sobre sus flores (antes estaba desactivada).
+### Pequeños gestos para indicar qué se puede clicar
+
 - **Balanceo suave y continuo en el fotomatón** (las 3 fotos en columna de cada carta) para indicar que se puede clicar, que se detiene al pasar el ratón; respeta "reduce motion".
 - **Quitado el balanceo del fotomatón** (no era ahí) y puesto en su lugar **en cada una de las 3 flores clicables** dentro de la carta (ANTES/DURANTE/DESPUÉS), con un pequeño desfase entre ellas para que no se muevan a la vez.
 - **Probada una animación de apertura** (solo en el sobre de mamá, de prueba): la foto y la carta salen deslizándose hacia arriba desde dentro del sobre y se asientan en su sitio, inspirada en el vídeo que mandó Lucía.
+### Historias: título y ritmo de los carruseles
+
 - **Añadido el título "Álbum fotográfico de nuestras historias"** en la sección Historias, con tu tipografía (Lletra de Palo, manuscrita).
 - **Título de Historias fijado encima del álbum** (pegado, siempre visible justo encima de las fotos, con fondo traslúcido para que se lea bien).
 - **Ritmo de las fotos del álbum más orgánico**: antes se repartían al azar desde un único reloj y una página podía quedarse quieta mientras la otra encadenaba varias seguidas; ahora cada página cambia de foto a su propio ritmo irregular (entre 0,5 y 1,1 s), sin descompensarse.
 - **Título movido dentro del álbum**, justo encima de la foto de arriba del óvalo (antes estaba fuera, encima de toda la ventana).
 - **Encontrado el carrusel real que se ve por defecto** (los dos sellos del óvalo, no la libreta): tenía un compás fijo de 450ms repartido entre los dos; ahora cada sello cambia de foto a su propio ritmo irregular (igual que hice antes en la libreta), para que no se sienta mecánico.
 
-## 15/12/2026 · Guardado en el repositorio
+### Cierre y guardado en el repositorio
 
 - **Resumen.** Cierre de las sesiones del 13 al 15/12: las cuatro postales (mamá, Gonzalo, papá y Ana) tienen ya su sobre, su carta y sus tres flores de datos (antes/durante/después), cada una generada directamente a partir de la foto real de esa etapa, con su color y su leyenda, y con las palabras reales de los mensajes apareciendo al pasar el ratón. Se añadió un cursor propio (flecha sencilla + mariposa en lo clicable), pequeños gestos para indicar qué se puede clicar, un título en Historias y un ritmo más orgánico en los carruseles de fotos.
 - **Pendiente.** La animación de apertura "estilo sobre" (foto y carta saliendo hacia arriba) solo está puesta de prueba en la postal de mamá, a la espera de que la autora confirme si le gusta para extenderla a las otras tres.
-- **Guardado.** Primer commit de todo este bloque de trabajo en el repositorio.
+- **Guardado.** Primer commit de todo este bloque de trabajo en el repositorio ([commit](https://github.com/LuciaVargasCastillo/Proyecto-WEB-ELISAVA/commit/bc97407)), con LOG.md, CONTEXT.md, SOUL.md e INSTRUCTIONS.md actualizados.

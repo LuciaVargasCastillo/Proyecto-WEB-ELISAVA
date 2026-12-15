@@ -8,8 +8,8 @@
 - Fuente principal: chats exportados de WhatsApp con mi madre, mi padre, mi pareja y mis dos mejores amigas. Son conversaciones personales que se analizan a partir de la cantidad de mensajes y de su evolución a lo largo del tiempo.
 - Se comparan tres momentos: antes, durante y después de episodios relacionados con el síndrome de Kleine-Levin, durante los cuales disminuye mi comunicación.
 - El análisis presta atención a los mensajes que envío y recibo, especialmente a las personas que siguen escribiendo aunque yo responda menos.
-- Falta: concretar el período exacto de análisis, las fechas de los episodios, las cifras y los campos que finalmente se emplearán en la visualización.
-- No tengo documentados aquí los archivos exportados, los recuentos exactos ni una estructura de datos lista para programar. La IA no debe inventarlos.
+- Período de análisis, ya fijado para las cuatro postales: antes = 4/05/2026 – 10/05/2026, durante = 10/05/2026 – 17/05/2026, después = 17/05/2026 – 24/05/2026. Está escrito en cada flor de datos de la web y en LOG.md.
+- Las cifras exactas (recuentos de mensajes, porcentajes) solo están concretadas donde se han decidido explícitamente conmigo durante el trabajo (por ejemplo, el reparto de color de mamá en «durante»); el resto de personas todavía usan el reparto que salió de generar los puntos, sin un ajuste manual verificado contra los chats reales. No tengo aquí los archivos exportados de WhatsApp ni una estructura de datos lista para programar. La IA no debe inventar cifras, mensajes o fechas que no consten en esta conversación, en LOG.md o en el propio código.
 - Privacidad: los chats contienen datos personales de terceros. No publicar nombres reales, números, contenidos íntimos o extractos sin autorización; trabajar preferentemente con datos agregados o anonimizados.
 
 ## Objetivo de las postales y las flores de datos
