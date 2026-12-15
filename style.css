@@ -63,7 +63,7 @@ body {
   margin: 0;
   color: #24212b;
   font-family: "Bodoni Moda", "Bodoni 72", "Bodoni MT", Georgia, serif;
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 400;
   line-height: 1.06;
 }
@@ -154,7 +154,7 @@ body {
 .cita-portada {
   margin: 0;
   color: #000;
-  font: 400 clamp(13px, 1.5vw, 16px)/1.2 "Bodoni Moda", Georgia, serif;
+  font: 400 clamp(16px, 1.5vw, 16px)/1.2 "Bodoni Moda", Georgia, serif;
 }
 
 .cita-portada {
@@ -294,7 +294,7 @@ body {
 .dedicatoria h2 {
   margin: 0;
   color: #24212b;
-  font: 400 clamp(28px, 5vw, 44px)/1.1 "Bodoni Moda", Georgia, serif;
+  font: 400 clamp(32px, 5vw, 48px)/1.1 "Bodoni Moda", Georgia, serif;
 }
 
 .dedicatoria-estado {
@@ -305,14 +305,14 @@ body {
 }
 
 .postal-giro {
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   width: min(100%, 460px);
   padding: 0;
   border: 0;
   background: transparent;
   perspective: 1000px;
   color: #24212b;
-  font: 400 22px/1.3 "Bodoni Moda", Georgia, serif;
+  font: 400 24px/1.3 "Bodoni Moda", Georgia, serif;
 }
 
 .postal-giro-interior {
@@ -346,7 +346,7 @@ body {
 }
 
 .dedicatoria-volver {
-  font-size: 12px;
+  font-size: 16px;
   color: #3d4128;
   text-underline-offset: 3px;
 }
@@ -366,7 +366,7 @@ body {
 .historias {
   background: #fff;
   color: #352617;
-  font: 400 clamp(12px, 1.25vw, 18px)/1.2 "Bodoni Moda", Georgia, serif;
+  font: 400 clamp(16px, 1.25vw, 16px)/1.2 "Bodoni Moda", Georgia, serif;
 }
 
 .historias-composicion {
@@ -419,7 +419,7 @@ body {
 
 .historia-nombre {
   inline-size: var(--w);
-  font-size: min(3.4cqw, 18px);
+  font-size: min(3.4cqw, 16px);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -439,7 +439,7 @@ body {
   background: transparent;
   perspective: 850px;
   color: inherit;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform 220ms ease;
 }
 
@@ -486,7 +486,7 @@ body {
   border: 1px solid #e5dfd0;
   background: #f6f1e2;
   transform: rotateY(180deg);
-  font: 400 clamp(10px, 4cqw, 19px)/1.15 "Bodoni Moda", Georgia, serif;
+  font: 400 clamp(8px, 4cqw, 16px)/1.15 "Bodoni Moda", Georgia, serif;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -500,7 +500,7 @@ body {
 
 @media (max-width: 660px) {
   .historias {
-    font-size: clamp(11px, 3.25vw, 16px);
+    font-size: clamp(8px, 3.25vw, 16px);
   }
 
   .historias-composicion {
@@ -562,7 +562,7 @@ body {
   left: clamp(24px, 4vw, 54px);
   color: inherit;
   text-underline-offset: 4px;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .klein-marca {
@@ -571,7 +571,7 @@ body {
   inset: auto -3% 2% -1%;
   color: #929661;
   opacity: .16;
-  font-size: clamp(118px, 19vw, 285px);
+  font-size: clamp(120px, 19vw, 288px);
   font-style: italic;
   line-height: .72;
   pointer-events: none;
@@ -580,7 +580,7 @@ body {
 .klein-texto {
   width: min(100%, 33ch);
   margin-inline: auto;
-  font-size: clamp(18px, 1.6vw, 23px);
+  font-size: clamp(16px, 1.6vw, 24px);
   line-height: 1.35;
   text-align: center;
 }
@@ -593,7 +593,7 @@ body {
 }
 
 .klein-texto h2 {
-  font-size: clamp(38px, 4.1vw, 63px);
+  font-size: clamp(40px, 4.1vw, 64px);
 }
 
 .klein-texto p,
@@ -603,7 +603,7 @@ body {
 
 .klein-fuentes {
   margin-top: 1.75em;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .klein-fuentes a {
@@ -642,13 +642,13 @@ body {
 .klein-gracias {
   padding: clamp(16px, 3vw, 34px);
   background: #f6f1e2;
-  font-size: clamp(17px, 1.5vw, 20px);
+  font-size: clamp(16px, 1.5vw, 16px);
   line-height: 1.24;
   text-align: center;
 }
 
 .klein-gracias h2 {
-  font-size: clamp(28px, 3vw, 37px);
+  font-size: clamp(32px, 3vw, 40px);
   font-style: italic;
 }
 
@@ -698,7 +698,7 @@ body {
 .bienvenida-texto {
   max-width: 1100px;
   margin: 0;
-  font: italic 700 clamp(32px, 5.4vw, 84px)/1.45 "Lletra de Palo", cursive;
+  font: italic 700 clamp(32px, 5.4vw, 80px)/1.45 "Lletra de Palo", cursive;
   text-align: center;
   text-shadow: 0 1px 3px #1d261d80, 0 0 18px #1d261d40;
   text-wrap: balance;
@@ -739,10 +739,10 @@ body {
   border: 0;
   background: none;
   color: #24212b;
-  font: italic 400 13px/1.2 "Bodoni Moda", Georgia, serif;
+  font: italic 400 16px/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .sobre-abrir:hover {
@@ -803,7 +803,7 @@ body {
 
 .sobre h1 {
   margin: 0;
-  font: 400 clamp(36px, 5vw, 64px)/1.05 "Bodoni Moda", Georgia, serif;
+  font: 400 clamp(32px, 5vw, 64px)/1.05 "Bodoni Moda", Georgia, serif;
 }
 
 .sobre .portada-navegacion {
@@ -812,7 +812,7 @@ body {
 }
 
 .sobre .portada-enlace {
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .sobre-cerrar {
@@ -823,10 +823,10 @@ body {
   border: 0;
   background: none;
   color: #24212b;
-  font: italic 400 13px/1.2 "Bodoni Moda", Georgia, serif;
+  font: italic 400 16px/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -965,7 +965,7 @@ body {
 .postal-flor-texto {
   position: absolute;
   margin: 0;
-  font: 600 clamp(10px, 1.55vh, 17px)/1.15 "Bodoni Moda", system-ui, sans-serif;
+  font: 600 clamp(8px, 1.55vh, 16px)/1.15 "Bodoni Moda", system-ui, sans-serif;
   text-align: right;
   text-shadow: 0 0 4px var(--crema-jardin), 0 0 10px var(--crema-jardin);
 }
@@ -1020,7 +1020,7 @@ body {
   left: 0;
   right: 0;
   margin: 0;
-  font: 400 clamp(14px, 2.6vh, 28px)/1.4 "Lletra de Palo", cursive;
+  font: 400 clamp(16px, 2.6vh, 32px)/1.4 "Lletra de Palo", cursive;
   text-align: center;
   opacity: .92;
 }
@@ -1065,7 +1065,7 @@ body {
   width: 34%;
   display: grid;
   gap: 7.5vh;
-  font: 500 clamp(8px, 1.2vh, 13px)/1.35 "Bodoni Moda", system-ui, sans-serif;
+  font: 500 clamp(8px, 1.2vh, 16px)/1.35 "Bodoni Moda", system-ui, sans-serif;
   text-align: center;
   opacity: .55;
 }
@@ -1102,7 +1102,7 @@ body {
   left: clamp(18px, 3vw, 40px);
   z-index: 10;
   color: inherit;
-  font: italic 400 13px/1.2 "Bodoni Moda", Georgia, serif;
+  font: italic 400 16px/1.2 "Bodoni Moda", Georgia, serif;
   text-underline-offset: 3px;
 }
 
@@ -1145,7 +1145,7 @@ body {
   background: none;
   color: inherit;
   perspective: 900px;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   transform: rotate(var(--giro, 0deg));
   transition: transform .35s ease, z-index 0s .1s;
 }
@@ -1598,7 +1598,7 @@ body {
   font: italic 400 2.4cqw/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .historia-hoja-cerrar:focus-visible {
@@ -1645,14 +1645,14 @@ body {
 .historia-tira-texto {
   margin: 0;
   color: #2a2622;
-  font: 400 clamp(11px, 1.35vw, 19px)/1.9 "Lletra de Palo", cursive;
+  font: 400 clamp(8px, 1.35vw, 16px)/1.9 "Lletra de Palo", cursive;
 }
 
 .historia-grande-cerrar {
   bottom: -40px;
   white-space: nowrap;
   color: #3d4128;
-  font-size: 14px;
+  font-size: 16px;
   background: rgb(250 245 228 / .85);
 }
 
@@ -1747,8 +1747,12 @@ body {
   filter: grayscale(1) contrast(1.1);
 }
 
-.cartas-fotomaton span:nth-child(2) img { object-position: 30% 70%; transform: scale(1.4); }
-.cartas-fotomaton span:nth-child(3) img { object-position: 70% 40%; transform: scale(1.8); }
+/* Sin zoom extra: así no se recorta ninguna de las tres fotos. */
+.cartas-fotomaton span:nth-child(2) img,
+.cartas-fotomaton span:nth-child(3) img {
+  object-position: center;
+  transform: none;
+}
 
 /* Carta escrita: al pasar el ratón sube un poco y se abre. */
 .cartas-carta {
@@ -1766,7 +1770,7 @@ body {
   box-shadow: 0 3px 10px #1d261d26;
   color: #2a2724;
   text-align: left;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   transform: rotate(-2.5deg);
   transition: transform .55s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
 }
@@ -1906,7 +1910,7 @@ body {
   font: italic 400 2.6cqw/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1926,7 +1930,7 @@ body {
 /* El fotomatón también se levanta al pasar el ratón y abre la carta al hacer clic. */
 .cartas-fotomaton {
   border: 0;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform .55s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
 }
 
@@ -1953,7 +1957,7 @@ body {
   z-index: 5;
   margin: 0;
   color: #24212b;
-  font: 400 20px/1 "Lletra de Palo", cursive;
+  font: 400 16px/1 "Lletra de Palo", cursive;
 }
 
 .jardin-menu {
@@ -1977,6 +1981,42 @@ body {
   background: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* PRUEBA (solo en el sobre de mamá): al abrirse, la foto y la carta salen deslizándose
+   hacia arriba desde dentro del sobre y se asientan en su sitio, como en el vídeo de
+   referencia. Solo se define «from»: el «to» lo pone automáticamente el rotate/posición
+   que cada uno ya tenga (igual en cualquier tamaño de pantalla). */
+#postal-flor-rosa-c[open] .cartas-fotomaton {
+  animation: cartas-fotomaton-entra .8s .15s cubic-bezier(.22, 1.3, .4, 1) both;
+}
+
+#postal-flor-rosa-c[open] .cartas-carta {
+  animation: cartas-carta-entra .8s .35s cubic-bezier(.22, 1.3, .4, 1) both;
+}
+
+#postal-flor-rosa-c[open] .cartas-nota {
+  animation: cartas-nota-entra .6s .65s ease both;
+}
+
+@keyframes cartas-fotomaton-entra {
+  from { opacity: 0; transform: translateY(60%) scale(.78); }
+}
+
+@keyframes cartas-carta-entra {
+  from { opacity: 0; transform: translateY(70%) scale(.78); }
+}
+
+@keyframes cartas-nota-entra {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #postal-flor-rosa-c[open] .cartas-fotomaton,
+  #postal-flor-rosa-c[open] .cartas-carta,
+  #postal-flor-rosa-c[open] .cartas-nota {
+    animation: none;
+  }
 }
 
 /* Historias: cada foto se da la vuelta al hacer clic y muestra su historia. */
@@ -2034,6 +2074,22 @@ body {
   padding: 48px clamp(12px, 3vw, 40px) 20px;
 }
 
+.historias-titulo {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  width: 92%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: .15em .5em;
+  text-align: center;
+  color: #4a4a2e;
+  font: italic 700 clamp(15px, 2.1vw, 24px)/1.25 "Lletra de Palo", cursive;
+  text-wrap: balance;
+}
+
 .album-cuerpo {
   position: relative;
   width: min(100%, calc((min(90svh, 1024px) - 80px) * 1.62));
@@ -2081,7 +2137,7 @@ body {
 }
 
 .album-libro.lista {
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 /* Lomo: pliegue donde giran las hojas. */
@@ -2132,7 +2188,7 @@ body {
   padding: 4cqw 3.6cqw;
   background: var(--hoja);
   color: #2a2724;
-  font: 400 clamp(10px, 2.9cqw, 16px)/1.45 "Lletra de Palo", cursive;
+  font: 400 clamp(8px, 2.9cqw, 16px)/1.45 "Lletra de Palo", cursive;
   text-align: left;
   overflow: hidden;
   box-shadow: inset 6px 0 10px -6px #00000040;
@@ -2217,7 +2273,7 @@ body {
   border-radius: 50%;
   background: rgb(250 245 228 / .8);
   color: #24212b;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .cerrar-x svg {
@@ -2393,7 +2449,7 @@ body {
 }
 
 .album-cuerpo.ampliado .album-libro {
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .album-reducir {
@@ -2427,8 +2483,8 @@ body {
   border-radius: 50%;
   background: rgb(250 245 228 / .85);
   color: #24212b;
-  font: 400 26px/1 "Bodoni Moda", Georgia, serif;
-  cursor: pointer;
+  font: 400 24px/1 "Bodoni Moda", Georgia, serif;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   pointer-events: auto;
   transform: translateY(-50%);
 }
@@ -2612,7 +2668,7 @@ body {
 }
 
 .cal.lista {
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .cal-base,
@@ -2735,7 +2791,7 @@ body {
 }
 
 .album-cuerpo.ampliado .cal {
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2760,7 +2816,7 @@ body {
 .album-cuerpo--uno .cal {
   width: auto;
   height: 100%;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 /* Hoja con la historia escrita. */
@@ -2770,7 +2826,7 @@ body {
   padding: 7cqw 8cqw;
   background: #f5f1e6;
   color: #2a2724;
-  font: 400 clamp(12px, 3.6cqw, 22px)/1.5 "Lletra de Palo", cursive;
+  font: 400 clamp(16px, 3.6cqw, 24px)/1.5 "Lletra de Palo", cursive;
   text-align: left;
 }
 
@@ -3200,7 +3256,7 @@ body {
    recortada a la altura de las mayúsculas para que el margen superior y el derecho sean iguales. */
 .jardin-menu .sobre-abrir {
   padding: 0;
-  font: 500 11px/1 "Bodoni Moda", system-ui, sans-serif;
+  font: 500 8px/1 "Bodoni Moda", system-ui, sans-serif;
   letter-spacing: .14em;
   text-transform: uppercase;
   text-decoration: underline;
@@ -3408,7 +3464,7 @@ body {
   aspect-ratio: 879 / 590;
   container-type: inline-size;
   perspective: 2400px;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   animation: escena-entra .7s cubic-bezier(.2, .75, .2, 1);
 }
 
@@ -3638,7 +3694,7 @@ body {
 .final-carta:focus-visible {
   z-index: 5;
   transform: rotate(0deg) scale(1.55);
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .final-carta[aria-pressed="true"] {
@@ -3775,7 +3831,7 @@ body {
   z-index: 7;
   transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(0deg) scale(2.05);
   transition: transform .8s cubic-bezier(.3, .8, .25, 1);
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .final-carta[aria-pressed="true"] .final-dorso {
@@ -3810,7 +3866,7 @@ body {
 }
 
 .libreta2.terminado:not(.leyendo) {
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 /* La página de la foto abierta queda por encima de la otra página. */
@@ -4259,7 +4315,7 @@ body {
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform .4s cubic-bezier(.3, 1.4, .5, 1);
 }
 
@@ -4378,13 +4434,13 @@ span.carta-flores-flor:hover {
 
 .flor-lienzo-titulo {
   margin: 0;
-  font: 500 clamp(36px, 9cqw, 84px)/.9 "Bodoni Moda", Helvetica, sans-serif;
+  font: 500 clamp(32px, 9cqw, 80px)/.9 "Bodoni Moda", Helvetica, sans-serif;
   letter-spacing: -.01em;
 }
 
 .flor-lienzo-subtitulo {
   margin: .6em 0 0;
-  font: 400 clamp(12px, 1.9cqw, 16px)/1.3 "Bodoni Moda", Helvetica, sans-serif;
+  font: 400 clamp(16px, 1.9cqw, 16px)/1.3 "Bodoni Moda", Helvetica, sans-serif;
 }
 
 .flor-lienzo-leyenda {
@@ -4395,7 +4451,7 @@ span.carta-flores-flor:hover {
   display: grid;
   gap: .5em;
   margin: 0;
-  font: 400 clamp(11px, 1.7cqw, 14px)/1.35 "Bodoni Moda", Helvetica, sans-serif;
+  font: 400 clamp(8px, 1.7cqw, 16px)/1.35 "Bodoni Moda", Helvetica, sans-serif;
   pointer-events: none;
 }
 
@@ -4412,7 +4468,6 @@ span.carta-flores-flor:hover {
   gap: .45em;
   width: 4.6em;
   font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: .06em;
 }
 
@@ -4564,12 +4619,12 @@ span.carta-flores-flor:hover {
 
 #ventana-kleine-levin .klein-texto h2,
 #ventana-kleine-levin .klein-gracias h2 {
-  font-size: clamp(18px, 2.6cqw, 34px);
+  font-size: clamp(16px, 2.6cqw, 32px);
 }
 
 #ventana-kleine-levin .klein-texto p,
 #ventana-kleine-levin .klein-gracias p {
-  font-size: clamp(11px, 1.25cqw, 16px);
+  font-size: clamp(8px, 1.25cqw, 16px);
   line-height: 1.45;
 }
 
@@ -4600,12 +4655,12 @@ span.carta-flores-flor:hover {
 
 #ventana-kleine-levin .klein-gracias h2 {
   margin: 0 0 .5em;
-  font-size: clamp(16px, 2.1cqw, 28px);
+  font-size: clamp(16px, 2.1cqw, 32px);
 }
 
 #ventana-kleine-levin .klein-gracias p {
   margin: 0 0 .6em;
-  font-size: clamp(10.5px, 1.1cqw, 15px);
+  font-size: clamp(8px, 1.1cqw, 16px);
   line-height: 1.38;
 }
 
@@ -4664,7 +4719,7 @@ span.carta-flores-flor:hover {
   display: grid;
   gap: .3em;
   color: #2b2627;
-  font: 600 clamp(13px, 2.3cqw, 22px)/1 "Bodoni Moda", Didot, serif;
+  font: 600 clamp(16px, 2.3cqw, 24px)/1 "Bodoni Moda", Didot, serif;
   letter-spacing: .02em;
   text-transform: uppercase;
 }
@@ -4690,13 +4745,13 @@ span.carta-flores-flor:hover {
 
 /* Título, subtítulo y fecha de la flor de datos con la letra de Lucía. */
 .flor-lienzo-titulo {
-  font: 700 clamp(40px, 10cqw, 92px)/.9 "Lletra de Palo", cursive;
+  font: 700 clamp(40px, 10cqw, 96px)/.9 "Lletra de Palo", cursive;
   letter-spacing: 0;
 }
 
 .flor-lienzo-subtitulo,
 .flor-lienzo-fecha {
-  font: 400 clamp(15px, 2.4cqw, 22px)/1.25 "Lletra de Palo", cursive;
+  font: 400 clamp(16px, 2.4cqw, 24px)/1.25 "Lletra de Palo", cursive;
 }
 
 .flor-lienzo-fecha {
@@ -4902,7 +4957,7 @@ span.carta-flores-flor:hover {
   border: 0;
   background: none;
   color: #3d4128;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform .3s ease;
 }
 
@@ -5181,7 +5236,7 @@ span.carta-flores-flor:hover {
   bottom: 4%;
   width: min(40%, 22em);
   gap: .5em;
-  font-size: clamp(11px, 1.7cqw, 14px);
+  font-size: 16px;
   line-height: 1.35;
 }
 
@@ -5357,15 +5412,17 @@ span.carta-flores-flor:hover {
   background: rgb(250 245 228 / .25);
 }
 
-/* Título y leyenda siempre legibles aunque la flor pase por detrás. */
+/* Título, subtítulo y leyenda siempre legibles aunque la flor pase por detrás. */
 .flor-lienzo-cabecera,
-.flor-lienzo-leyenda {
+.flor-lienzo-leyenda,
+.flor-lienzo-subtitulo {
   z-index: 2;
   padding: .5em .7em;
   margin: -.5em -.7em;
   background: rgb(240 233 215 / .82);
   border-radius: 2px;
 }
+
 
 /* Sobre de Gonzalo: como el de mamá, pero girado hacia la derecha (en espejo). */
 #postal-flor-azul-c .cartas-sobre {
@@ -5411,7 +5468,7 @@ span.carta-flores-flor:hover {
 .carta-flores-fila button.carta-flores-flor {
   position: relative;
   transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), filter .35s ease;
-  cursor: pointer;
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .carta-flores-fila button.carta-flores-flor:hover,
@@ -5419,6 +5476,28 @@ span.carta-flores-flor:hover {
   z-index: 2;
   transform: scale(1.12);
   filter: drop-shadow(0 .4cqw .8cqw #1d261d26);
+}
+
+/* Pequeño balanceo continuo en cada flor para invitar a clicar (se para al pasar
+   el ratón, que ya tiene su propio zoom). Las tres se mueven un poco desfasadas. */
+@media (prefers-reduced-motion: no-preference) {
+  .carta-flores-fila button.carta-flores-flor {
+    animation: flor-invita 2.6s ease-in-out infinite;
+  }
+
+  .carta-flores-fila button.carta-flores-flor:nth-child(1) { animation-delay: 0s; }
+  .carta-flores-fila button.carta-flores-flor:nth-child(2) { animation-delay: .5s; }
+  .carta-flores-fila button.carta-flores-flor:nth-child(3) { animation-delay: 1s; }
+
+  .carta-flores-fila button.carta-flores-flor:hover,
+  .carta-flores-fila button.carta-flores-flor:focus-visible {
+    animation: none;
+  }
+}
+
+@keyframes flor-invita {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3%); }
 }
 
 /* Las fotos nuevas de las cartas ya traen sus adornos: se ven enteras y sin los adornos dibujados. */
@@ -5513,4 +5592,48 @@ span.carta-flores-flor:hover {
 /* Menú Historias / Kleine-Levin a 8 px. */
 .jardin-menu .sobre-abrir {
   font-size: 8px;
+}
+
+/* Títulos de las flores de datos (ANTES/DURANTE/DESPUÉS) a 32 px. */
+.flor-lienzo-titulo {
+  font-size: 32px;
+}
+
+/* El subtítulo de la flor baja al pie, en dos líneas; el título y la fecha quedan donde estaban. */
+.flor-lienzo-subtitulo {
+  position: absolute;
+  left: 6%;
+  bottom: 5%;
+  margin: -.5em 0 0 -.7em;
+  width: min(42%, 22ch);
+  margin: 0;
+}
+
+/* El watermark "M" del fondo de Kleine-Levin, más pequeño para no tapar el texto. */
+#ventana-kleine-levin .klein-marca {
+  font-size: clamp(64px, 24cqw, 160px);
+}
+
+/* Cursor normal: una flechita sencilla de píxeles en rosa palo, sutil. Sobre lo clicable
+   (todas las reglas "cursor: pointer" de abajo) se convierte en una mariposa pequeña
+   volando en diagonal, también en rosa palo. En el lienzo de cada flor de datos, al
+   llegar a un borde se convierte en una flecha pequeña para pasar a la flor anterior o
+   a la siguiente. */
+html {
+  cursor: url("fotos/cursor-flecha-simple.png") 1 1, auto;
+}
+
+.flor-lienzo canvas.flor-lienzo--cursor-prev {
+  cursor: url("fotos/cursor-flecha-izq.png") 14 10, pointer;
+}
+
+.flor-lienzo canvas.flor-lienzo--cursor-next {
+  cursor: url("fotos/cursor-flecha-der.png") 14 10, pointer;
+}
+
+/* Botones, enlaces y demás elementos clicables que no llevaban su propio "cursor:
+   pointer" (el navegador les pone flecha normal por defecto): también la mariposa
+   pequeña en diagonal, para que sea igual en toda la web. */
+button, a, summary, label, select, [role="button"] {
+  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
 }

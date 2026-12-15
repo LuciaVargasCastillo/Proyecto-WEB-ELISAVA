@@ -55,3 +55,25 @@ LO SABRÉ PORQUE: podré señalar en una pequeña tabla qué dato controla cada 
 **Lo sabré porque** podré seguir las tres flores en orden, reconocer los dos códigos y comparar su presencia de un periodo a otro. Primero probaré el sistema con datos ficticios identificados como tales. Después comprobaré con los recuentos si el intercambio es más equilibrado antes, destaca el código de la otra persona durante y vuelve a parecerse al primero después.
 
 **Estado.** Propuesta pendiente de diseño e implementación. Falta decidir la composición, cómo aparece cada flor y qué interacción tendrá.
+
+## 15/12/2026 · Cierre de las flores de datos y pulido general
+
+**Quiero.** Terminar las tres flores de datos de las cuatro postales con mis fotos y mis mensajes reales, y pulir el resto de la web (cursor, Historias, pequeños gestos de interacción) antes de volver a guardar todo en el repositorio.
+
+**Será bueno si**
+
+- Cada flor de datos (antes/durante/después, en las cuatro personas) se genera a partir de mi foto real de esa etapa, de forma orgánica (sin rejilla) y con el mismo tamaño de punto que las demás.
+- El reparto de color refleja lo que de verdad pasó en los mensajes cuando lo sé (por ejemplo, mamá escribiendo casi todo durante mi episodio), y no un reparto arbitrario.
+- Al pasar el ratón por una flor aparecen frases reales de esos mensajes, no genéricas.
+- La web dice con pequeños gestos (cursor, balanceo, zoom) qué se puede clicar, sin que resulte ruidoso.
+- Historias tiene un título reconocible y sus fotos cambian a un ritmo que se siente vivo, no mecánico.
+
+**No sirve si**
+
+- Los puntos de una flor no coinciden con su foto, o se ven en rejilla en vez de orgánicos.
+- Se inventan palabras o proporciones que no me ha dado o que no se corresponden con lo real.
+- Un gesto de interacción (cursor, balanceo…) tapa texto o confunde en vez de ayudar.
+
+**Lo sabré porque** podré abrir las tres flores de cada una de las cuatro personas y ver que la foto y los puntos encajan, leer palabras reales al pasar el ratón, y notar que el cursor y los pequeños movimientos indican con claridad qué puedo clicar.
+
+**Estado.** Las cuatro postales están completas con sus tres flores de datos, palabras reales y cartas definitivas. Guardado en el repositorio el 15/12/2026. Queda pendiente: decidir si la animación de apertura del sobre (de prueba en la postal de mamá) se extiende a las otras tres, y revisar el reparto de color de Gonzalo, papá y Ana frente a sus mensajes reales (por ahora no se ha ajustado a mano como en mamá).

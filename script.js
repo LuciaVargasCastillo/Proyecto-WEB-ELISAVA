@@ -10,8 +10,8 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const backgroundColor = '#929661';
 const accents = [
   { name: 'rosa', x: .16, height: .75, lean: .12, size: .09, color: '#a44c79', petals: 5, startsOpen: true },
-  { name: 'naranja', x: .65, height: .54, lean: -.055, size: .103, color: '#a16339', petals: 6, startsOpen: true },
-  { name: 'verde', x: .87, height: .76, lean: -.072, size: .061, color: '#487a68', petals: 7, startsOpen: true },
+  { name: 'naranja', x: .71, height: .68, lean: -.055, size: .103, color: '#a16339', petals: 6, startsOpen: true },
+  { name: 'verde', x: .91, height: .76, lean: -.072, size: .075, color: '#487a68', petals: 7, startsOpen: true },
   { name: 'azul', x: .46, height: .81, lean: -.022, size: .096, color: '#8fb3e2', petals: 7, startsOpen: true },
 ];
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -649,18 +649,30 @@ function writeByHand(element, text, start = 0, speed = 1) {
   };
   const label = scene.querySelector('.flor-nombre');
   let shown;
+  let currentLink;
   let hideTimer;
 
   function follow(event) {
     const box = scene.getBoundingClientRect();
-    label.style.setProperty('--x', (event.clientX - box.left) + 'px');
-    label.style.setProperty('--y', (event.clientY - box.top) + 'px');
+    let x = event.clientX;
+    let y = event.clientY;
+    // El nombre no se aleja de su flor: se queda dentro del área de esa flor aunque el
+    // cursor siga moviéndose por el resto del jardín.
+    if (currentLink) {
+      const flor = currentLink.getBoundingClientRect();
+      const margin = 6;
+      x = Math.min(Math.max(x, flor.left + margin), flor.right - margin);
+      y = Math.min(Math.max(y, flor.top + margin), flor.bottom - margin);
+    }
+    label.style.setProperty('--x', (x - box.left) + 'px');
+    label.style.setProperty('--y', (y - box.top) + 'px');
   }
 
-  function showName(flower, event) {
+  function showName(flower, event, link) {
     const person = people[flower];
     if (!person) return;
     clearTimeout(hideTimer);
+    if (link) currentLink = link;
     if (event) follow(event);
     if (shown === flower) return;
     shown = flower;
@@ -673,22 +685,22 @@ function writeByHand(element, text, start = 0, speed = 1) {
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => {
       shown = undefined;
+      currentLink = undefined;
       label.classList.remove('es-visible');
     }, 180);
   }
 
-  scene.addEventListener('pointermove', event => {
-    if (shown && event.pointerType !== 'touch') follow(event);
-  });
-
   for (const [flower, link] of flowerLinks) {
     link.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') showName(flower, event);
+      if (event.pointerType !== 'touch') showName(flower, event, link);
+    });
+    link.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'touch') follow(event);
     });
     link.addEventListener('pointerleave', hideName);
     link.addEventListener('focus', () => {
       const box = link.getBoundingClientRect();
-      showName(flower, { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 });
+      showName(flower, { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 }, link);
     });
     link.addEventListener('blur', hideName);
   }
@@ -982,15 +994,24 @@ for (const postcard of document.querySelectorAll('.postal-sobre')) {
         book.classList.add('terminado');
         return;
       }
-      // De una en una, a ritmo constante, en una página al azar cada vez.
-      const beat = 650;
-      let at = 400;
-      queue.forEach(photo => {
-        const side = Math.random() < .5 ? 0 : 1;
-        timers.push(setTimeout(() => show(pages[side], photo), at));
-        at += beat;
+      // Cada página cambia de foto a su propio ritmo, irregular entre .5 y 1.1 s,
+      // para que las dos páginas no vayan sincronizadas (antes se repartían las fotos
+      // al azar desde un único reloj, así que a veces una página se quedaba quieta
+      // mientras la otra encadenaba varias seguidas: se veía a trompicones).
+      let finished = 0;
+      [0, 1].forEach(side => {
+        const tick = () => {
+          const photo = queue.shift();
+          if (!photo) {
+            finished += 1;
+            if (finished === 2) timers.push(setTimeout(() => book.classList.add('terminado'), 500));
+            return;
+          }
+          show(pages[side], photo);
+          timers.push(setTimeout(tick, 500 + Math.random() * 600));
+        };
+        timers.push(setTimeout(tick, 300 + Math.random() * 300));
       });
-      timers.push(setTimeout(() => book.classList.add('terminado'), at + 500));
     }
 
     for (const card of cards) {
@@ -1080,6 +1101,34 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
           otro: ['te amo', 'qué bien que ya estás a tope', 'hoy nos vemos', 'te he echado de menos'],
           yo: ['te amo', 'por fin estoy bien', 'hoy nos vemos', 'qué ganas de verte']
         }
+      },
+      'postal-flor-naranja-c': {
+        antes: {
+          otro: ['hoy juega el Barça', 'avísame si vienes', 'preparo la cena', 'te quiero', 'tu hermana te quiere', '¿qué tal el día?', '¿vienes a cenar?'],
+          yo: ['vale', 'te quiero', 'hoy voy', '¿cenamos juntos?', '¿qué tal la Dani?', 'ok', 'ahora salgo']
+        },
+        durante: {
+          otro: ['Luchi, ¿cómo estás?', 'queda poco', 'qué largo se está haciendo', 'ánimo', 'un beso', 'aquí estoy'],
+          yo: ['ok', 'ciao', 'no vengas', 'vale', 'gracias']
+        },
+        despues: {
+          otro: ['hoy juega el Barça', 'avísame si vienes', 'preparo la cena', 'qué bien que ya estés mejor', 'te quiero'],
+          yo: ['vale', 'te quiero', 'hoy voy', '¿cenamos juntos?', 'ya estoy mejor']
+        }
+      },
+      'postal-flor-verde-c': {
+        antes: {
+          otro: ['¿a qué hora llegas?', 've bajando', 'te recojo ahora', '¿hoy vamos?', 'ya estoy abajo', '¿vienes?'],
+          yo: ['ya bajo', 'vale', 'sí, vamos', 'ahora salgo', 'dos minutos']
+        },
+        durante: {
+          otro: ['Lucía, no te preocupes', 'aquí estoy, llegando', 'te echo de menos', '¿quieres que vaya a verte?', 'estoy aquí'],
+          yo: ['no, gracias', 'ok', 'vale', 'quiero volver']
+        },
+        despues: {
+          otro: ['por fin has vuelto', 'tenía ganas de verte', 'qué largo se ha hecho', 'qué alegría'],
+          yo: ['yo también tenía ganas de verte', 'ya estoy mejor', 'qué largo se ha hecho', 'vamos a vernos pronto']
+        }
       }
     };
     const own = people[sheet.closest('dialog')?.id];
@@ -1107,11 +1156,19 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
     let fast = false;
     function layout(data, width, height) {
       palette = data.palette || null;
-      // La flor arranca en el borde de abajo de la hoja y deja sitio arriba para el título.
-      const top = height * .07;
-      const scale = Math.min(width * 1.02 / data.w, (height - top) / data.h);
-      const left = (width - data.w * scale) / 2 - width * .02;
-      const base = height - data.h * scale;
+      // La flor es más grande, pero deja un margen mínimo a los cuatro lados; el título,
+      // el subtítulo (abajo a la izquierda) y la leyenda (abajo a la derecha) ya llevan
+      // su propio fondo, así que se leen igual aunque la flor pase detrás.
+      const top = height * .08;
+      const bottomMargin = height * .015;
+      const sideMargin = width * .015;
+      const scale = Math.min((width - sideMargin * 2) / data.w, (height - top - bottomMargin) / data.h);
+      const left = (width - data.w * scale) / 2;
+      // Si la flor es más ancha que alta no llena todo el hueco vertical: la centramos
+      // en ese hueco en vez de pegarla siempre abajo, para que no quede toda la parte
+      // de arriba vacía.
+      const freeSpace = (height - top - bottomMargin) - data.h * scale;
+      const base = top + freeSpace / 2;
       // Eje de giro: el centro de la flor. Rejilla: el paso entre puntos del dibujo.
       axis = left + data.w * .5 * scale;
       bounds = { left, top: base, width: data.w * scale, height: data.h * scale };
@@ -1217,6 +1274,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
     }
 
     async function open(src, photoSrc) {
+      cancelAnimationFrame(frame);
       stage.hidden = false;
       let data;
       try { data = await load(src); } catch { stage.hidden = true; return; }
@@ -1261,11 +1319,19 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
 
     // Cada flor (antes, durante…) rellena el título, la fecha y la leyenda con sus datos.
     const label = (selector, text) => stage.querySelectorAll(selector).forEach(node => { node.textContent = text; });
-    for (const button of sheet.querySelectorAll('button.carta-flores-flor[data-puntos]')) {
+    for (const foto of sheet.querySelectorAll('button.carta-flores-flor[data-foto]')) {
+      const warm = new Image();
+      warm.src = foto.dataset.foto;
+    }
+    // Las 3 flores (antes/durante/después) en orden, para poder ir a la anterior o
+    // a la siguiente pasando el ratón por el borde del lienzo.
+    const buttons = [...sheet.querySelectorAll('button.carta-flores-flor[data-puntos]')];
+    let current = 0;
+    for (const button of buttons) {
       button.addEventListener('click', event => {
         event.stopPropagation();
+        current = buttons.indexOf(button);
         label('.flor-lienzo-titulo', button.dataset.titulo || '');
-        label('.flor-lienzo-subtitulo', button.dataset.subtitulo || '');
         label('.flor-lienzo-fecha', button.dataset.fecha || '');
         label('.flor-momento', button.dataset.momento || '');
         mode = { DURANTE: 'durante', 'DESPUÉS': 'despues' }[button.dataset.titulo] || 'antes';
@@ -1278,6 +1344,28 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
     stage.querySelector('.flor-lienzo-cerrar').addEventListener('click', event => {
       event.stopPropagation();
       close();
+    });
+    // Borde del lienzo: a la izquierda vuelve a la flor anterior, a la derecha pasa
+    // a la siguiente; el cursor (una flor de píxeles) se convierte en flecha ahí.
+    const edgeZone = x => {
+      if (x < canvas.clientWidth * .15) return 'prev';
+      if (x > canvas.clientWidth * .85) return 'next';
+      return null;
+    };
+    canvas.addEventListener('pointermove', event => {
+      const box = canvas.getBoundingClientRect();
+      const zone = edgeZone(event.clientX - box.left);
+      canvas.classList.toggle('flor-lienzo--cursor-prev', zone === 'prev' && current > 0);
+      canvas.classList.toggle('flor-lienzo--cursor-next', zone === 'next' && current < buttons.length - 1);
+    });
+    canvas.addEventListener('pointerleave', () => {
+      canvas.classList.remove('flor-lienzo--cursor-prev', 'flor-lienzo--cursor-next');
+    });
+    canvas.addEventListener('click', event => {
+      const box = canvas.getBoundingClientRect();
+      const zone = edgeZone(event.clientX - box.left);
+      if (zone === 'prev' && current > 0) buttons[current - 1].click();
+      else if (zone === 'next' && current < buttons.length - 1) buttons[current + 1].click();
     });
     canvas.addEventListener('pointermove', event => {
       const box = canvas.getBoundingClientRect();
@@ -1380,7 +1468,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       preload.src = item.src;
       preload.decode().then(() => ready.push(item)).catch(() => {});
     });
-    let timer = 0;
+    let timers = [];
     let queue = [];
     let last = '';
 
@@ -1389,10 +1477,8 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       'ana-4': 35, 'gonzalo-1': 35, 'gonzalo-4': 35, 'ana-1': 40, 'gonzalo-6': 38, 'pareja-1': 72, 'mama-4': 50,
       'gonzalo-3': 65, 'ana-3': 35, 'mama-2': 40, 'amiga-1': 68 };
     const focusOf = src => focus[src.split('/').pop().replace(/\.\w+$/, '')] ?? 45;
-    // Cada vez cambia uno de los dos sellos, elegido al azar, con una foto al azar.
-    let turn = 0;
-    // Ritmo constante: los sellos se turnan (arriba, abajo, arriba…) al mismo intervalo.
-    const next = (target = stamps[turn++ % stamps.length]) => {
+    // Cada vez cambia uno de los dos sellos, con una foto al azar.
+    const next = target => {
       if (!ready.length) return;
       if (!queue.length) queue = [...ready].sort(() => Math.random() - .5);
       let item = queue.shift();
@@ -1401,14 +1487,29 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       target.style.objectPosition = `center ${focusOf(item.src)}%`;
       target.src = item.src;
     };
+    // Cada sello cambia de foto a su propio ritmo, irregular entre .5 y 1.1 s, en vez de los
+    // dos a la vez a un compás fijo: así no van sincronizados y se ve más natural.
+    const loop = target => {
+      next(target);
+      timers.push(setTimeout(() => loop(target), 500 + Math.random() * 600));
+    };
+    const resume = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      if (reducedMotion.matches) return;
+      stamps.forEach((img, i) => {
+        timers.push(setTimeout(() => loop(img), 150 + i * 220 + Math.random() * 250));
+      });
+    };
     const start = () => {
-      clearInterval(timer);
+      timers.forEach(clearTimeout);
+      timers = [];
       album.classList.remove('pasada');
       closeCards();
       stamps.forEach(img => next(img));
-      if (!reducedMotion.matches) timer = setInterval(() => next(), 450);
+      resume();
     };
-    const stop = () => clearInterval(timer);
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
 
     const cards = [...album.querySelectorAll('.ovalo-carta')];
     function closeCards() {
@@ -1437,7 +1538,7 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       const swap = () => {
         album.classList.toggle('pasada', toBack);
         if (toBack) stop();
-        else { clearInterval(timer); if (!reducedMotion.matches) timer = setInterval(() => next(), 450); }
+        else resume();
       };
       if (reducedMotion.matches) return swap();
       const half = { duration: 380, easing: 'cubic-bezier(.45, 0, .75, .4)' };

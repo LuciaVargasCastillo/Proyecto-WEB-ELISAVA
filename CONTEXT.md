@@ -1,5 +1,5 @@
 # CONTEXT · Una flor de regalo
-Última actualización: 24/11/2026
+Última actualización: 15/12/2026
 
 ## La pregunta
 ¿Cómo hacer visible el acompañamiento de quienes permanecen presentes incluso cuando mi comunicación disminuye?
@@ -51,10 +51,19 @@ Como una postal con una flor que reconoce una presencia silenciosa.
 ## Cambios de recorrido
 - Para la V1 retiré la cuadrícula intermedia de postales superpuestas y el scroll final de agradecimiento. El jardín enlaza directamente con las postales.
 
-## Estado de la V1
+## Estado de la V1 (según se entregó el 24/11/2026)
 
 - **Portada.** Jardín interactivo en semitono sobre blanco, con fondo floral oliva, cuatro flores protagonistas, una cita y accesos a Historias y Kleine-Levin. Al pasar el cursor se abren flores cercanas y aparecen ramitas por etapas. Al pulsar una protagonista se abre su sección de postal.
 - **Historias.** Ocho fotos de cuatro personas en la composición que diseñé, sobre blanco. Al pulsar una foto aparece en el reverso una frase entre comillas que marca el lugar de mi futuro texto.
 - **Kleine-Levin.** Scroll integrado después de Historias, con una explicación breve basada en NIH y Cleveland Clinic y un borrador personal sobre la comunicación durante mis episodios y el agradecimiento mediante flores y postales. El prado que elegí se ve a través de una ventana en arco.
 - **Cuatro postales.** Hay una sección por color, accesible desde la portada. El giro funciona y las cuatro avisan que su diseño está por determinar. Las fotos y dedicatorias de las postales quedan pendientes.
 - **Datos.** El jardín de esta versión explora la forma y la interacción. Todavía falta preparar recuentos y decidir qué variables se usarán para comparar antes, durante y después y cómo se traducirán en rasgos florales.
+
+## Estado actual (15/12/2026)
+
+- **Cuatro postales completas.** Mamá, Gonzalo, papá y Ana tienen ya su propio sobre (con su textura y su nombre en relieve), su carta definitiva y una tira de tres flores (antes/durante/después) para abrir cada flor de datos.
+- **Flores de datos, resueltas.** Cada una de las doce flores (3 × 4 personas) se genera directamente a partir de la foto real de esa etapa: la foto se transforma en una nube de puntos que calca su silueta (reparto orgánico, sin rejilla), con dos colores — uno para los mensajes de esa persona y otro para los míos — y una leyenda. En mamá, el reparto de color sigue además una proporción pensada a partir de los mensajes reales (por ejemplo, durante el episodio, la inmensa mayoría de los mensajes son suyos).
+- **Palabras reales.** Al pasar el ratón por una flor de datos aparecen frases reales de esos mensajes (mías y de la otra persona, en su color), en vez de frases genéricas.
+- **Historias.** Álbum con un óvalo de dos "sellos" fotográficos que van cambiando (a un ritmo irregular, no mecánico) y una vista final con las cuatro fotos de siempre que se pueden abrir y leer; título "Álbum fotográfico de nuestras historias" en mi propia tipografía manuscrita.
+- **Micro-interacciones.** Cursor propio en toda la web (una flecha sencilla y una mariposa sobre lo que se puede clicar), pequeños gestos (balanceo, zoom) para insinuar qué elementos son interactivos.
+- **Pendiente.** Confirmar si la animación de apertura del sobre (foto y carta saliendo hacia arriba, de prueba solo en el de mamá) se extiende a los otros tres sobres. Revisar en conjunto el reparto de color de las flores de Gonzalo, papá y Ana frente a los mensajes reales (por ahora siguen el reparto que salió de generar los puntos, sin un ajuste explícito como el de mamá).
