@@ -613,3 +613,9 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Resumen.** Cierre de las sesiones del 13 al 15/12: las cuatro postales (mamá, Gonzalo, papá y Ana) tienen ya su sobre, su carta y sus tres flores de datos (antes/durante/después), cada una generada directamente a partir de la foto real de esa etapa, con su color y su leyenda, y con las palabras reales de los mensajes apareciendo al pasar el ratón. Se añadió un cursor propio (flecha sencilla + mariposa en lo clicable), pequeños gestos para indicar qué se puede clicar, un título en Historias y un ritmo más orgánico en los carruseles de fotos.
 - **Pendiente.** La animación de apertura "estilo sobre" (foto y carta saliendo hacia arriba) solo está puesta de prueba en la postal de mamá, a la espera de que la autora confirme si le gusta para extenderla a las otras tres.
 - **Guardado.** Primer commit de todo este bloque de trabajo en el repositorio ([commit](https://github.com/LuciaVargasCastillo/Proyecto-WEB-ELISAVA/commit/bc97407)), con LOG.md, CONTEXT.md, SOUL.md e INSTRUCTIONS.md actualizados.
+
+## 16/12/2026 · Quitada la página de los sellos en Historias
+
+- **Eliminada la primera página de Historias** (el título y los dos sellos con fotos cambiando): Lucía decidió que no encajaba y pidió dejar solo la segunda página, la de las cuatro fotos finales (mamá, Gonzalo, Ana y papá) que se voltean para leer la dedicatoria.
+- **Quitada también la flecha de abajo** que pasaba de una página a la otra, ya innecesaria al quedar una sola página; Historias se abre ahora directamente en las cuatro fotos.
+- Se ha retirado del código el carrusel de los sellos (las fotos que cambiaban solas) y su lógica en script.js; las cuatro fotos finales y su volteo siguen funcionando igual que antes.

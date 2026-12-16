@@ -1446,71 +1446,11 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
   }
 }
 
-// Historias · óvalo: dentro de la ventana ovalada las fotos cambian rápido, en orden aleatorio,
-// con filtros vintage (algunas en blanco y negro). La flecha de abajo a la derecha pasa la
-// página y muestra a las cuatro personas; al pulsar una foto, va al centro y se da la vuelta.
+// Historias: las cuatro fotos finales (mamá, Gonzalo, Ana, papá); al pulsar una, va al centro y se da la vuelta.
 {
   const panel = document.querySelector('#ventana-historias');
-  const stamps = [...(panel?.querySelectorAll('.sello-foto') || [])];
-  const photo = stamps[0];
-  const book = panel?.querySelector('.libreta2');
   const album = panel?.querySelector('.ovalo-libro');
-  const backdrop = panel?.querySelector('.ovalo-fondo');
-  if (photo && book && album) {
-    const all = book.dataset.fotos.split('|').map(item => {
-      const [src, style] = item.split('::');
-      return { src, style: (style || '').split(' ').filter(word => ['bn', 'sepia', 'desvaida', 'calida'].includes(word)) };
-    });
-    // Solo se muestran fotos ya descodificadas, para que nunca se vea el hueco vacío.
-    const ready = [];
-    all.forEach(item => {
-      const preload = new Image();
-      preload.src = item.src;
-      preload.decode().then(() => ready.push(item)).catch(() => {});
-    });
-    let timers = [];
-    let queue = [];
-    let last = '';
-
-    // Altura donde están las caras en cada foto, para que el recorte del sello no corte a nadie.
-    const focus = { 'papa-1': 55, 'ana-2': 40, 'mama-3': 35, 'mama-5': 35, 'madre-1': 40, 'gonzalo-2': 60,
-      'ana-4': 35, 'gonzalo-1': 35, 'gonzalo-4': 35, 'ana-1': 40, 'gonzalo-6': 38, 'pareja-1': 72, 'mama-4': 50,
-      'gonzalo-3': 65, 'ana-3': 35, 'mama-2': 40, 'amiga-1': 68 };
-    const focusOf = src => focus[src.split('/').pop().replace(/\.\w+$/, '')] ?? 45;
-    // Cada vez cambia uno de los dos sellos, con una foto al azar.
-    const next = target => {
-      if (!ready.length) return;
-      if (!queue.length) queue = [...ready].sort(() => Math.random() - .5);
-      let item = queue.shift();
-      if (stamps.some(img => img.getAttribute('src') === item.src) && queue.length) { queue.push(item); item = queue.shift(); }
-      last = item.src;
-      target.style.objectPosition = `center ${focusOf(item.src)}%`;
-      target.src = item.src;
-    };
-    // Cada sello cambia de foto a su propio ritmo, irregular entre .5 y 1.1 s, en vez de los
-    // dos a la vez a un compás fijo: así no van sincronizados y se ve más natural.
-    const loop = target => {
-      next(target);
-      timers.push(setTimeout(() => loop(target), 500 + Math.random() * 600));
-    };
-    const resume = () => {
-      timers.forEach(clearTimeout);
-      timers = [];
-      if (reducedMotion.matches) return;
-      stamps.forEach((img, i) => {
-        timers.push(setTimeout(() => loop(img), 150 + i * 220 + Math.random() * 250));
-      });
-    };
-    const start = () => {
-      timers.forEach(clearTimeout);
-      timers = [];
-      album.classList.remove('pasada');
-      closeCards();
-      stamps.forEach(img => next(img));
-      resume();
-    };
-    const stop = () => { timers.forEach(clearTimeout); timers = []; };
-
+  if (album) {
     const cards = [...album.querySelectorAll('.ovalo-carta')];
     function closeCards() {
       cards.forEach(card => card.setAttribute('aria-pressed', 'false'));
@@ -1530,30 +1470,13 @@ for (const sheet of document.querySelectorAll('.carta-flores')) {
       });
     }
     album.querySelector('.ovalo-pagina2').addEventListener('click', event => {
-      if (!event.target.closest('.final-carta, .ovalo-flecha, .cerrar-x')) closeCards();
+      if (!event.target.closest('.final-carta, .cerrar-x')) closeCards();
     });
 
-    // Voltear el libro: gira hasta ponerse de canto, cambia de cara y termina de girar.
-    const flip = toBack => {
-      const swap = () => {
-        album.classList.toggle('pasada', toBack);
-        if (toBack) stop();
-        else resume();
-      };
-      if (reducedMotion.matches) return swap();
-      const half = { duration: 380, easing: 'cubic-bezier(.45, 0, .75, .4)' };
-      album.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${toBack ? 90 : -90}deg)` }], half).onfinish = () => {
-        swap();
-        album.animate([{ transform: `rotateY(${toBack ? -90 : 90}deg)` }, { transform: 'rotateY(0deg)' }], { duration: 380, easing: 'cubic-bezier(.25, .6, .55, 1)' });
-      };
-    };
-    album.querySelector('.ovalo-flecha--siguiente').addEventListener('click', () => flip(true));
-    album.querySelector('.ovalo-flecha--anterior').addEventListener('click', () => { closeCards(); flip(false); });
-
     for (const opener of document.querySelectorAll('[data-abrir="historias"]')) {
-      opener.addEventListener('click', () => requestAnimationFrame(start));
+      opener.addEventListener('click', () => requestAnimationFrame(closeCards));
     }
-    panel.addEventListener('close', stop);
+    panel.addEventListener('close', closeCards);
   }
 }
 
