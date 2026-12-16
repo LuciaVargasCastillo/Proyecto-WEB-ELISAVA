@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Lletra de Palo";
-  src: url("fonts/LletraDePalo4-Regular.woff2") format("woff2");
+  src: url("../assets/tipografias/LletraDePalo4-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Lletra de Palo";
-  src: url("fonts/LletraDePalo4-Italic.woff2") format("woff2");
+  src: url("../assets/tipografias/LletraDePalo4-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Lletra de Palo";
-  src: url("fonts/LletraDePalo4-Bold.woff2") format("woff2");
+  src: url("../assets/tipografias/LletraDePalo4-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "Lletra de Palo";
-  src: url("fonts/LletraDePalo4-BoldItalic.woff2") format("woff2");
+  src: url("../assets/tipografias/LletraDePalo4-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "Beth Ellen";
-  src: url("fonts/BethEllen-Regular.ttf") format("truetype");
+  src: url("../assets/tipografias/BethEllen-Regular.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -305,7 +305,7 @@ body {
 }
 
 .postal-giro {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   width: min(100%, 460px);
   padding: 0;
   border: 0;
@@ -439,7 +439,7 @@ body {
   background: transparent;
   perspective: 850px;
   color: inherit;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform 220ms ease;
 }
 
@@ -742,7 +742,7 @@ body {
   font: italic 400 16px/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .sobre-abrir:hover {
@@ -812,7 +812,7 @@ body {
 }
 
 .sobre .portada-enlace {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .sobre-cerrar {
@@ -826,7 +826,7 @@ body {
   font: italic 400 16px/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1145,7 +1145,7 @@ body {
   background: none;
   color: inherit;
   perspective: 900px;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   transform: rotate(var(--giro, 0deg));
   transition: transform .35s ease, z-index 0s .1s;
 }
@@ -1598,7 +1598,7 @@ body {
   font: italic 400 2.4cqw/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .historia-hoja-cerrar:focus-visible {
@@ -1770,7 +1770,7 @@ body {
   box-shadow: 0 3px 10px #1d261d26;
   color: #2a2724;
   text-align: left;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   transform: rotate(-2.5deg);
   transition: transform .55s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
 }
@@ -1910,7 +1910,7 @@ body {
   font: italic 400 2.6cqw/1.2 "Bodoni Moda", Georgia, serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1930,7 +1930,7 @@ body {
 /* El fotomatón también se levanta al pasar el ratón y abre la carta al hacer clic. */
 .cartas-fotomaton {
   border: 0;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform .55s cubic-bezier(.3, 1.6, .5, 1), box-shadow .4s ease;
 }
 
@@ -2137,7 +2137,7 @@ body {
 }
 
 .album-libro.lista {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 /* Lomo: pliegue donde giran las hojas. */
@@ -2273,7 +2273,7 @@ body {
   border-radius: 50%;
   background: rgb(250 245 228 / .8);
   color: #24212b;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .cerrar-x svg {
@@ -2449,7 +2449,7 @@ body {
 }
 
 .album-cuerpo.ampliado .album-libro {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .album-reducir {
@@ -2484,7 +2484,7 @@ body {
   background: rgb(250 245 228 / .85);
   color: #24212b;
   font: 400 clamp(16px, 1.875vw, 24px)/1 "Bodoni Moda", Georgia, serif;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   pointer-events: auto;
   transform: translateY(-50%);
 }
@@ -2668,7 +2668,7 @@ body {
 }
 
 .cal.lista {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .cal-base,
@@ -2791,7 +2791,7 @@ body {
 }
 
 .album-cuerpo.ampliado .cal {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2816,7 +2816,7 @@ body {
 .album-cuerpo--uno .cal {
   width: auto;
   height: 100%;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 /* Hoja con la historia escrita. */
@@ -3464,7 +3464,7 @@ body {
   aspect-ratio: 879 / 590;
   container-type: inline-size;
   perspective: 2400px;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   animation: escena-entra .7s cubic-bezier(.2, .75, .2, 1);
 }
 
@@ -3694,7 +3694,7 @@ body {
 .final-carta:focus-visible {
   z-index: 5;
   transform: rotate(0deg) scale(1.55);
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .final-carta[aria-pressed="true"] {
@@ -3831,7 +3831,7 @@ body {
   z-index: 7;
   transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(0deg) scale(2.05);
   transition: transform .8s cubic-bezier(.3, .8, .25, 1);
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .final-carta[aria-pressed="true"] .final-dorso {
@@ -3866,7 +3866,7 @@ body {
 }
 
 .libreta2.terminado:not(.leyendo) {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 /* La página de la foto abierta queda por encima de la otra página. */
@@ -3934,7 +3934,7 @@ body {
   aspect-ratio: 1400 / 886;
   margin: 0;
   box-sizing: border-box;
-  background: #f0ebe1 url("fotos/postal-papel.jpg") center / 100% 100%;
+  background: #f0ebe1 url("../assets/sobres/postal-papel.jpg") center / 100% 100%;
   box-shadow: 0 .3cqw .6cqw #1d261d24, 0 1.6cqw 3.2cqw #1d261d1f;
 }
 
@@ -4100,7 +4100,7 @@ body {
   height: auto;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #f0e8d6 url("fotos/carta-papel.jpg") center / 100% 100%;
+  background: #f0e8d6 url("../assets/sobres/carta-papel.jpg") center / 100% 100%;
   box-shadow: 0 .3cqw .7cqw #1d261d26, 0 2cqw 4cqw #1d261d24;
   transform: translate(-50%, -50%) rotate(-.6deg);
 }
@@ -4238,7 +4238,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: #f0e8d6 url("fotos/carta-papel.jpg") center / 100% 100%;
+  background: #f0e8d6 url("../assets/sobres/carta-papel.jpg") center / 100% 100%;
   transform: scaleX(-1);
 }
 
@@ -4315,7 +4315,7 @@ body {
   padding: 0;
   border: 0;
   background: none;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform .4s cubic-bezier(.3, 1.4, .5, 1);
 }
 
@@ -4370,7 +4370,7 @@ body {
 .cartas-nota,
 .cartas-fotomaton {
   background-color: #f0e8d6;
-  background-image: url("fotos/carta-papel.jpg");
+  background-image: url("../assets/sobres/carta-papel.jpg");
   background-size: 260% 260%;
   background-position: 20% 20%;
 }
@@ -4378,7 +4378,7 @@ body {
 .cartas-nota {
   background-image:
     repeating-linear-gradient(transparent 0 calc(4.6cqw - 1px), #b9ae9a calc(4.6cqw - 1px) 4.6cqw),
-    url("fotos/carta-papel.jpg");
+    url("../assets/sobres/carta-papel.jpg");
   background-size: auto, 260% 260%;
   background-position: 0 2.6cqw, 60% 40%;
 }
@@ -4416,7 +4416,7 @@ span.carta-flores-flor:hover {
 
 /* Lienzo de la flor de datos: del papel de las cartas, con la flor de puntos de Lucía. */
 .flor-lienzo {
-  background: #f0e8d6 url("fotos/carta-papel.jpg") center / 100% 100%;
+  background: #f0e8d6 url("../assets/sobres/carta-papel.jpg") center / 100% 100%;
   color: #1f1b1c;
 }
 
@@ -4889,7 +4889,7 @@ span.carta-flores-flor:hover {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: #f1ecd9 url("fotos/plantilla-ovalo-crema.png") center / 100% 100%;
+  background: #f1ecd9 url("../assets/historias/plantillas/plantilla-ovalo-crema.png") center / 100% 100%;
   box-shadow: 0 1.2svh 3svh #1d261d33;
 }
 
@@ -4957,7 +4957,7 @@ span.carta-flores-flor:hover {
   border: 0;
   background: none;
   color: #3d4128;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
   transition: transform .3s ease;
 }
 
@@ -5465,7 +5465,7 @@ span.carta-flores-flor:hover {
 .carta-flores-fila button.carta-flores-flor {
   position: relative;
   transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), filter .35s ease;
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }
 
 .carta-flores-fila button.carta-flores-flor:hover,
@@ -5612,20 +5612,20 @@ span.carta-flores-flor:hover {
    llegar a un borde se convierte en una flecha pequeña para pasar a la flor anterior o
    a la siguiente. */
 html {
-  cursor: url("fotos/cursor-flecha-simple.png") 1 1, auto;
+  cursor: url("../assets/interfaz/cursor-flecha-simple.png") 1 1, auto;
 }
 
 .flor-lienzo canvas.flor-lienzo--cursor-prev {
-  cursor: url("fotos/cursor-flecha-izq.png") 14 10, pointer;
+  cursor: url("../assets/interfaz/cursor-flecha-izq.png") 14 10, pointer;
 }
 
 .flor-lienzo canvas.flor-lienzo--cursor-next {
-  cursor: url("fotos/cursor-flecha-der.png") 14 10, pointer;
+  cursor: url("../assets/interfaz/cursor-flecha-der.png") 14 10, pointer;
 }
 
 /* Botones, enlaces y demás elementos clicables que no llevaban su propio "cursor:
    pointer" (el navegador les pone flecha normal por defecto): también la mariposa
    pequeña en diagonal, para que sea igual en toda la web. */
 button, a, summary, label, select, [role="button"] {
-  cursor: url("fotos/cursor-mariposa-vuelo.png") 3 2, pointer;
+  cursor: url("../assets/interfaz/cursor-mariposa-vuelo.png") 3 2, pointer;
 }

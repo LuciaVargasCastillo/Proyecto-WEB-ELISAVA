@@ -771,6 +771,7 @@ function writeByHand(element, text, start = 0, speed = 1) {
   for (const button of document.querySelectorAll('[data-abrir]')) {
     button.addEventListener('click', () => openWindow(button.dataset.abrir));
   }
+  if (location.hash === '#kleine-levin') openWindow('kleine-levin');
   for (const panel of document.querySelectorAll('.ventana')) {
     panel.addEventListener('click', event => {
       if (event.target.closest('[data-cerrar-ventana]')) {

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Una Flor de Regalo</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;display=swap">
-  <link rel="preload" href="fonts/LletraDePalo4-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/LletraDePalo4-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=193">
+  <link rel="preload" href="assets/tipografias/LletraDePalo4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/tipografias/LletraDePalo4-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
   <noscript><style>.bienvenida { display: none; } .con-bienvenida { overflow: auto; }</style></noscript>
 </head>
 <body class="con-bienvenida">
@@ -20,7 +20,7 @@
       <p class="cita-portada">«Hay flores que cuentan historias que las palabras no alcanzan a contar.»</p>
     </div>
     <div class="jardin-escena">
-      <img id="jardin-estatico" src="jardin.png" alt="" width="1080" height="610">
+      <img id="jardin-estatico" src="assets/jardin/jardin.png" alt="" width="1080" height="610">
       <canvas id="flores" aria-hidden="true"></canvas>
       <a class="flor-enlace" data-flor-enlace="rosa" href="#postal-rosa" aria-label="Ver la postal de la flor rosa" hidden></a>
       <a class="flor-enlace" data-flor-enlace="naranja" href="#postal-naranja" aria-label="Ver la postal de la flor naranja" hidden></a>
@@ -38,7 +38,7 @@
   <!-- Opción A de la postal rosa (collage con flor pixelada). Se ve añadiendo ?opcion=a a la dirección. -->
   <dialog class="postal-flor" id="postal-flor-rosa-a" data-flor="rosa" data-opcion="a" aria-label="Postal de la flor rosa, para mamá">
     <div class="postal-flor-composicion" style="--rosa: #c35d8a">
-      <img class="postal-flor-foto" src="fotos/historias/madre-1.jpg" alt="Retrato de mi madre en el campo" decoding="async">
+      <img class="postal-flor-foto" src="assets/historias/retratos/madre-1.jpg" alt="Retrato de mi madre en el campo" decoding="async">
       <canvas class="postal-flor-flor" width="84" height="124" aria-hidden="true"></canvas>
       <svg class="postal-flor-clip" viewBox="0 0 40 120" aria-hidden="true">
         <path d="M27 34 V92 a10 10 0 0 1 -20 0 V20 a13 13 0 0 1 26 0 V84 a5 5 0 0 1 -10 0 V34"/>
@@ -51,7 +51,7 @@
   <dialog class="postal-flor postal-papel" id="postal-flor-rosa-b" data-flor="rosa" data-opcion="b" aria-label="Postal de la flor rosa, para mamá">
     <div class="postal-papel-hoja">
       <p class="postal-papel-firma">mamá</p>
-      <img class="postal-papel-foto" src="fotos/historias/madre-1.jpg" alt="Retrato de mi madre en el campo" decoding="async">
+      <img class="postal-papel-foto" src="assets/historias/retratos/madre-1.jpg" alt="Retrato de mi madre en el campo" decoding="async">
       <svg class="postal-papel-trazo" viewBox="0 0 760 820" aria-hidden="true">
         <defs>
           <filter id="trazo-aspero" x="-5%" y="-5%" width="110%" height="110%">
@@ -72,11 +72,11 @@
   <dialog class="postal-flor postal-sobre" id="postal-flor-rosa-c" data-flor="rosa" data-opcion="c" aria-label="Carta para mamá">
     <div class="sobre-caja">
       <div class="cartas" aria-label="Sobre con una carta para mamá y fotos de flores">
-        <img class="cartas-sobre cartas-sobre--fondo" src="fotos/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--fondo" src="assets/sobres/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
         <button type="button" class="cartas-fotomaton" aria-label="Ver las tres flores para mamá">
-          <span><img src="fotos/flores-mama-1.png?v=6" alt="" decoding="async"></span>
-          <span><img src="fotos/flores-mama-2.png?v=7" alt="" decoding="async"></span>
-          <span><img src="fotos/flores-mama-3.png?v=7" alt="" decoding="async"></span>
+          <span><img src="assets/flores/mama/flores-mama-1.png?v=6" alt="" decoding="async"></span>
+          <span><img src="assets/flores/mama/flores-mama-2.png?v=7" alt="" decoding="async"></span>
+          <span><img src="assets/flores/mama/flores-mama-3.png?v=7" alt="" decoding="async"></span>
         </button>
         <button type="button" class="cartas-carta" aria-label="Abrir la carta para mamá">
           <span class="cartas-carta-texto">
@@ -88,7 +88,7 @@
           </span>
         </button>
         <p class="cartas-nota">Solo para ti, mamá,<br>con mucho amor.</p>
-        <img class="cartas-sobre cartas-sobre--frente" src="fotos/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--frente" src="assets/sobres/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
         <span class="cartas-relieve" aria-hidden="true">Mamá</span>
       </div>
       <article class="carta-abierta carta-doblada" aria-label="Carta para mamá" hidden>
@@ -100,7 +100,7 @@
           <p>Te quiero mucho, mamá.</p>
         </div>
         <figure class="carta-doblada-foto">
-          <img src="fotos/historias/madre-postal.jpg?v=3" alt="Mi madre sonriendo en una terraza, con gafas de sol" decoding="async">
+          <img src="assets/historias/retratos/madre-postal.jpg?v=3" alt="Mi madre sonriendo en una terraza, con gafas de sol" decoding="async">
           <svg class="carta-esquina carta-esquina--si" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--sd" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--ii" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--id" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg>
           <svg class="carta-candado" viewBox="0 0 40 48" aria-hidden="true"><path d="M12 20 V13 C12 4 28 4 28 13 V20"/><path d="M20 46 C8 36 3 30 3 24 C3 18 8 15 12 16 C16 17 19 20 20 22 C21 20 24 17 28 16 C32 15 37 18 37 24 C37 30 32 36 20 46 Z"/><path d="M20 26 a2.6 2.6 0 1 1 0.01 0 M20 29 V35"/></svg>
         </figure>
@@ -108,9 +108,9 @@
       </article>
       <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para mamá" hidden>
         <div class="carta-flores-fila">
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-antes-puntos.json?v=10" data-foto="fotos/flores-mama-1.png?v=6" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-mama-1.png?v=6" alt="Una flor rosa de tallo largo" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-durante-puntos.json?v=5" data-foto="fotos/flores-mama-2.png?v=7" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="fotos/flores-mama-2.png?v=7" alt="Un lirio rosa abierto con capullos" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-despues-puntos.json?v=5" data-foto="fotos/flores-mama-3.png?v=7" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="fotos/flores-mama-3.png?v=7" alt="Una vara de lirios rosas con capullos" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/mama/antes.json?v=10" data-foto="assets/flores/mama/flores-mama-1.png?v=6" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="assets/flores/mama/flores-mama-1.png?v=6" alt="Una flor rosa de tallo largo" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/mama/durante.json?v=5" data-foto="assets/flores/mama/flores-mama-2.png?v=7" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="assets/flores/mama/flores-mama-2.png?v=7" alt="Un lirio rosa abierto con capullos" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/mama/despues.json?v=5" data-foto="assets/flores/mama/flores-mama-3.png?v=7" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="assets/flores/mama/flores-mama-3.png?v=7" alt="Una vara de lirios rosas con capullos" decoding="async"></button>
         </div>
         <div class="flor-lienzo" hidden>
           <canvas aria-label="Flor de puntos rosas y verdes que se va formando"></canvas>
@@ -131,11 +131,11 @@
   <dialog class="postal-flor postal-sobre" id="postal-flor-azul-c" data-flor="azul" data-opcion="c" aria-label="Carta para Gonzalo">
     <div class="sobre-caja">
       <div class="cartas" aria-label="Sobre con una carta para Gonzalo y fotos de flores">
-        <img class="cartas-sobre cartas-sobre--fondo" src="fotos/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--fondo" src="assets/sobres/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
         <button type="button" class="cartas-fotomaton" aria-label="Ver las tres flores para Gonzalo">
-          <span><img src="fotos/flores-gonzalo-1.png?v=3" alt="Una vara de orquídeas azules" decoding="async"></span>
-          <span><img src="fotos/flores-gonzalo-2.png?v=3" alt="Una rama de magnolias azules" decoding="async"></span>
-          <span><img src="fotos/flores-gonzalo-3.png?v=3" alt="Una rama con flores azules y capullos" decoding="async"></span>
+          <span><img src="assets/flores/gonzalo/flores-gonzalo-1.png?v=3" alt="Una vara de orquídeas azules" decoding="async"></span>
+          <span><img src="assets/flores/gonzalo/flores-gonzalo-2.png?v=3" alt="Una rama de magnolias azules" decoding="async"></span>
+          <span><img src="assets/flores/gonzalo/flores-gonzalo-3.png?v=3" alt="Una rama con flores azules y capullos" decoding="async"></span>
         </button>
         <button type="button" class="cartas-carta" aria-label="Abrir la carta para Gonzalo">
           <span class="cartas-carta-texto">
@@ -147,7 +147,7 @@
           </span>
         </button>
         <p class="cartas-nota">Solo para ti, Gonzalo,<br>con mucho amor.</p>
-        <img class="cartas-sobre cartas-sobre--frente" src="fotos/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--frente" src="assets/sobres/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
         <span class="cartas-relieve" aria-hidden="true">Gonzalo</span>
       </div>
       <article class="carta-abierta carta-doblada" aria-label="Carta para Gonzalo" hidden>
@@ -159,7 +159,7 @@
             <p>Te quiero muchísimo.</p>
         </div>
         <figure class="carta-doblada-foto">
-          <img src="fotos/historias/gonzalo-postal.jpg?v=3" alt="Gonzalo apoyado en una ventana" decoding="async">
+          <img src="assets/historias/retratos/gonzalo-postal.jpg?v=3" alt="Gonzalo apoyado en una ventana" decoding="async">
           <svg class="carta-esquina carta-esquina--si" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--sd" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--ii" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--id" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg>
           <svg class="carta-candado" viewBox="0 0 40 48" aria-hidden="true"><path d="M12 20 V13 C12 4 28 4 28 13 V20"/><path d="M20 46 C8 36 3 30 3 24 C3 18 8 15 12 16 C16 17 19 20 20 22 C21 20 24 17 28 16 C32 15 37 18 37 24 C37 30 32 36 20 46 Z"/><path d="M20 26 a2.6 2.6 0 1 1 0.01 0 M20 29 V35"/></svg>
         </figure>
@@ -167,9 +167,9 @@
       </article>
       <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para Gonzalo" hidden>
         <div class="carta-flores-fila">
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-gonzalo-antes-puntos.json?v=1" data-foto="fotos/flores-gonzalo-1.png?v=3" data-rapido="si" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-gonzalo-1.png?v=3" alt="Una vara de orquídeas azules" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-gonzalo-durante-puntos.json?v=1" data-foto="fotos/flores-gonzalo-2.png?v=3" data-rapido="si" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="fotos/flores-gonzalo-2.png?v=3" alt="Una rama de magnolias azules" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-gonzalo-despues-puntos.json?v=1" data-foto="fotos/flores-gonzalo-3.png?v=3" data-rapido="si" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="fotos/flores-gonzalo-3.png?v=3" alt="Una rama con flores azules y capullos" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/gonzalo/antes.json?v=1" data-foto="assets/flores/gonzalo/flores-gonzalo-1.png?v=3" data-rapido="si" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="assets/flores/gonzalo/flores-gonzalo-1.png?v=3" alt="Una vara de orquídeas azules" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/gonzalo/durante.json?v=1" data-foto="assets/flores/gonzalo/flores-gonzalo-2.png?v=3" data-rapido="si" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="assets/flores/gonzalo/flores-gonzalo-2.png?v=3" alt="Una rama de magnolias azules" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/gonzalo/despues.json?v=1" data-foto="assets/flores/gonzalo/flores-gonzalo-3.png?v=3" data-rapido="si" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="assets/flores/gonzalo/flores-gonzalo-3.png?v=3" alt="Una rama con flores azules y capullos" decoding="async"></button>
         </div>
         <div class="flor-lienzo" hidden>
           <canvas aria-label="Flor de puntos azules y verdes que se va formando"></canvas>
@@ -190,11 +190,11 @@
   <dialog class="postal-flor postal-sobre" id="postal-flor-naranja-c" data-flor="naranja" data-opcion="c" aria-label="Carta para papá">
     <div class="sobre-caja">
       <div class="cartas" aria-label="Sobre con una carta para papá y fotos de flores">
-        <img class="cartas-sobre cartas-sobre--fondo" src="fotos/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--fondo" src="assets/sobres/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
         <button type="button" class="cartas-fotomaton" aria-label="Ver las tres flores para papá">
-          <span><img src="fotos/flores-papa-1.png?v=10" alt="Dos rosas amarillas" decoding="async"></span>
-          <span><img src="fotos/flores-papa-3.png?v=10" alt="Tres rosas amarillas" decoding="async"></span>
-          <span><img src="fotos/flores-papa-2.png?v=10" alt="Una rosa amarilla con hojas" decoding="async"></span>
+          <span><img src="assets/flores/papa/flores-papa-1.png?v=10" alt="Dos rosas amarillas" decoding="async"></span>
+          <span><img src="assets/flores/papa/flores-papa-3.png?v=10" alt="Tres rosas amarillas" decoding="async"></span>
+          <span><img src="assets/flores/papa/flores-papa-2.png?v=10" alt="Una rosa amarilla con hojas" decoding="async"></span>
         </button>
         <button type="button" class="cartas-carta" aria-label="Abrir la carta para papá">
           <span class="cartas-carta-texto">
@@ -206,7 +206,7 @@
           </span>
         </button>
         <p class="cartas-nota">Solo para ti, papá,<br>con mucho amor.</p>
-        <img class="cartas-sobre cartas-sobre--frente" src="fotos/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--frente" src="assets/sobres/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
         <span class="cartas-relieve" aria-hidden="true">Papá</span>
       </div>
       <article class="carta-abierta carta-doblada" aria-label="Carta para papá" hidden>
@@ -218,7 +218,7 @@
             <p>Te quiero mucho.</p>
         </div>
         <figure class="carta-doblada-foto">
-          <img src="fotos/historias/papa-postal.jpg?v=1" alt="Mi padre con un cachorro en brazos" decoding="async">
+          <img src="assets/historias/retratos/papa-postal.jpg?v=1" alt="Mi padre con un cachorro en brazos" decoding="async">
           <svg class="carta-esquina carta-esquina--si" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--sd" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--ii" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--id" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg>
           <svg class="carta-candado" viewBox="0 0 40 48" aria-hidden="true"><path d="M12 20 V13 C12 4 28 4 28 13 V20"/><path d="M20 46 C8 36 3 30 3 24 C3 18 8 15 12 16 C16 17 19 20 20 22 C21 20 24 17 28 16 C32 15 37 18 37 24 C37 30 32 36 20 46 Z"/><path d="M20 26 a2.6 2.6 0 1 1 0.01 0 M20 29 V35"/></svg>
         </figure>
@@ -226,9 +226,9 @@
       </article>
       <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para papá" hidden>
         <div class="carta-flores-fila">
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-antes-puntos.json?v=2" data-foto="fotos/flores-papa-1.png?v=10" data-rapido="si" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-papa-1.png?v=10" alt="Dos rosas amarillas" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-durante-puntos.json?v=2" data-foto="fotos/flores-papa-3.png?v=10" data-rapido="si" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="fotos/flores-papa-3.png?v=10" alt="Una rosa amarilla con hojas" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-papa-despues-puntos.json?v=2" data-foto="fotos/flores-papa-2.png?v=10" data-rapido="si" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="fotos/flores-papa-2.png?v=10" alt="Tres rosas amarillas" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/papa/antes.json?v=2" data-foto="assets/flores/papa/flores-papa-1.png?v=10" data-rapido="si" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="assets/flores/papa/flores-papa-1.png?v=10" alt="Dos rosas amarillas" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/papa/durante.json?v=2" data-foto="assets/flores/papa/flores-papa-3.png?v=10" data-rapido="si" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="assets/flores/papa/flores-papa-3.png?v=10" alt="Una rosa amarilla con hojas" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/papa/despues.json?v=2" data-foto="assets/flores/papa/flores-papa-2.png?v=10" data-rapido="si" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="assets/flores/papa/flores-papa-2.png?v=10" alt="Tres rosas amarillas" decoding="async"></button>
         </div>
         <div class="flor-lienzo" hidden>
           <canvas aria-label="Flor de puntos rosas y verdes que se va formando"></canvas>
@@ -249,11 +249,11 @@
   <dialog class="postal-flor postal-sobre" id="postal-flor-verde-c" data-flor="verde" data-opcion="c" aria-label="Carta para Ana">
     <div class="sobre-caja">
       <div class="cartas" aria-label="Sobre con una carta para Ana y fotos de flores">
-        <img class="cartas-sobre cartas-sobre--fondo" src="fotos/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--fondo" src="assets/sobres/sobre-mama-fondo.png?v=4" alt="" aria-hidden="true">
         <button type="button" class="cartas-fotomaton" aria-label="Ver las tres flores para Ana">
-          <span><img src="fotos/flores-ana-1.png?v=2" alt="Un girasol verde con hojas" decoding="async"></span>
-          <span><img src="fotos/flores-ana-2.png?v=2" alt="Dos girasoles verdes" decoding="async"></span>
-          <span><img src="fotos/flores-ana-3.png?v=2" alt="Tres girasoles verdes con capullos" decoding="async"></span>
+          <span><img src="assets/flores/ana/flores-ana-1.png?v=2" alt="Un girasol verde con hojas" decoding="async"></span>
+          <span><img src="assets/flores/ana/flores-ana-2.png?v=2" alt="Dos girasoles verdes" decoding="async"></span>
+          <span><img src="assets/flores/ana/flores-ana-3.png?v=2" alt="Tres girasoles verdes con capullos" decoding="async"></span>
         </button>
         <button type="button" class="cartas-carta" aria-label="Abrir la carta para Ana">
           <span class="cartas-carta-texto">
@@ -265,7 +265,7 @@
           </span>
         </button>
         <p class="cartas-nota">Solo para ti, Ana,<br>con mucho amor.</p>
-        <img class="cartas-sobre cartas-sobre--frente" src="fotos/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
+        <img class="cartas-sobre cartas-sobre--frente" src="assets/sobres/sobre-mama-frente.png?v=4" alt="" aria-hidden="true">
         <span class="cartas-relieve" aria-hidden="true">Ana</span>
       </div>
       <article class="carta-abierta carta-doblada" aria-label="Carta para Ana" hidden>
@@ -277,7 +277,7 @@
             <p>Te quiero mucho.</p>
         </div>
         <figure class="carta-doblada-foto">
-          <img src="fotos/historias/ana-postal.jpg?v=1" alt="Ana riéndose delante de una puerta en arco" decoding="async">
+          <img src="assets/historias/retratos/ana-postal.jpg?v=1" alt="Ana riéndose delante de una puerta en arco" decoding="async">
           <svg class="carta-esquina carta-esquina--si" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--sd" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--ii" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg><svg class="carta-esquina carta-esquina--id" viewBox="0 0 82 64" aria-hidden="true"><path d="M3 58 C3 26 22 6 56 4 C72 3 80 12 76 21 C73 28 63 27 63 20 C63 15 69 14 70 18"/><path d="M11 58 C11 34 26 16 50 13"/><path d="M3 58 C8 50 16 50 18 56 C19 61 13 63 11 59"/><path d="M28 30 C34 22 44 22 46 29 C47 34 41 36 39 32"/></svg>
           <svg class="carta-candado" viewBox="0 0 40 48" aria-hidden="true"><path d="M12 20 V13 C12 4 28 4 28 13 V20"/><path d="M20 46 C8 36 3 30 3 24 C3 18 8 15 12 16 C16 17 19 20 20 22 C21 20 24 17 28 16 C32 15 37 18 37 24 C37 30 32 36 20 46 Z"/><path d="M20 26 a2.6 2.6 0 1 1 0.01 0 M20 29 V35"/></svg>
         </figure>
@@ -285,9 +285,9 @@
       </article>
       <article class="carta-abierta carta-doblada carta-flores" aria-label="Tres flores para Ana" hidden>
         <div class="carta-flores-fila">
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-ana-antes-puntos.json?v=1" data-foto="fotos/flores-ana-1.png?v=2" data-rapido="si" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="fotos/flores-ana-1.png?v=2" alt="Un girasol verde con hojas" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-ana-durante-puntos.json?v=1" data-foto="fotos/flores-ana-2.png?v=2" data-rapido="si" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="fotos/flores-ana-2.png?v=2" alt="Dos girasoles verdes" decoding="async"></button>
-          <button type="button" class="carta-flores-flor" data-puntos="fotos/flor-ana-despues-puntos.json?v=1" data-foto="fotos/flores-ana-3.png?v=2" data-rapido="si" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="fotos/flores-ana-3.png?v=2" alt="Tres girasoles verdes con capullos" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/ana/antes.json?v=1" data-foto="assets/flores/ana/flores-ana-1.png?v=2" data-rapido="si" data-titulo="ANTES" data-subtitulo="Flor de datos antes del Kleine-Levin." data-fecha="4/05/2026 – 10/05/2026" data-momento="una semana antes del Kleine-Levin" aria-label="Ver la flor de datos de antes del Kleine-Levin"><img src="assets/flores/ana/flores-ana-1.png?v=2" alt="Un girasol verde con hojas" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/ana/durante.json?v=1" data-foto="assets/flores/ana/flores-ana-2.png?v=2" data-rapido="si" data-titulo="DURANTE" data-subtitulo="Flor de datos durante el Kleine-Levin." data-fecha="10/05/2026 – 17/05/2026" data-momento="durante el Kleine-Levin" aria-label="Ver la flor de datos de durante el Kleine-Levin"><img src="assets/flores/ana/flores-ana-2.png?v=2" alt="Dos girasoles verdes" decoding="async"></button>
+          <button type="button" class="carta-flores-flor" data-puntos="datos/flores/ana/despues.json?v=1" data-foto="assets/flores/ana/flores-ana-3.png?v=2" data-rapido="si" data-titulo="DESPUÉS" data-subtitulo="Flor de datos después del Kleine-Levin." data-fecha="17/05/2026 – 24/05/2026" data-momento="después del Kleine-Levin" aria-label="Ver la flor de datos de después del Kleine-Levin"><img src="assets/flores/ana/flores-ana-3.png?v=2" alt="Tres girasoles verdes con capullos" decoding="async"></button>
         </div>
         <div class="flor-lienzo" hidden>
           <canvas aria-label="Flor de puntos amarillos y verdes que se va formando"></canvas>
@@ -319,25 +319,25 @@
           <div class="ovalo-cartas">
             <button type="button" class="final-carta ovalo-carta" style="--giro: -2.5deg; --encuadre: 55% 35%" aria-pressed="false" aria-label="Dar la vuelta a la foto de mi madre y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/madre-1.jpg" alt="Mi madre en el campo" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/madre-1.jpg" alt="Mi madre en el campo" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Mamá, gracias por estar hasta cuando yo no puedo estar, por cuidarme y por acompañarme en mis días más difíciles. Saber que estás ahí me da mucha tranquilidad.</span>
               </span>
             </button>
             <button type="button" class="final-carta ovalo-carta" style="--giro: 2deg; --encuadre: 48% 60%" aria-pressed="false" aria-label="Dar la vuelta a la foto de Gonzalo y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/pareja-1.jpg" alt="Mi pareja Gonzalo en una ventana" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/pareja-1.jpg" alt="Mi pareja Gonzalo en una ventana" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Gonzalo, te conozco de toda la vida y hace dos años empezamos juntos. Este año has vivido todo esto de cerca y sé que no ha sido fácil. A veces no sabías cómo reaccionar, pero siempre estabas cuando te necesitaba.</span>
               </span>
             </button>
             <button type="button" class="final-carta ovalo-carta" style="--giro: -1.5deg; --encuadre: 50% 40%" aria-pressed="false" aria-label="Dar la vuelta a la foto de Ana y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/amiga-1.jpg" alt="Mi amiga Ana" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/amiga-1.jpg" alt="Mi amiga Ana" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Ana, te conozco desde hace dos años y este 2026 ha sido el primero en que has vivido mi enfermedad de cerca. En tan poco tiempo me has demostrado muchísimo: cómo te preocupas, cómo me cuidas, cómo me entiendes y cómo me ayudas.</span>
               </span>
             </button>
             <button type="button" class="final-carta ovalo-carta" style="--giro: 2.5deg; --encuadre: 45% 40%" aria-pressed="false" aria-label="Dar la vuelta a la foto de mi padre y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/padre-1.jpg" alt="Mi padre con un perro" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/padre-1.jpg" alt="Mi padre con un perro" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Papá, te vino todo de golpe y te costaba creerlo. Sé que verme así te pone muy nervioso, pero nunca te has ido. Venías conmigo a todos los médicos, me defendías siempre y me has ayudado en todo.</span>
               </span>
             </button>
@@ -347,21 +347,21 @@
         </div>
       </div>
       <div class="album-cuerpo album-cuerpo--libreta2">
-        <div class="libreta2" data-fotos="fotos/carrusel/papa-1.jpg::desvaida|fotos/carrusel/ana-2.jpg::bn|fotos/carrusel/mama-3.jpg::sepia|fotos/carrusel/mama-5.jpg::bn destello|fotos/historias/madre-1.jpg::calida|fotos/carrusel/ana-6.jpg::bn|fotos/carrusel/gonzalo-2.jpg::desvaida|fotos/carrusel/ana-4.jpg::bn|fotos/carrusel/gonzalo-1.jpg::sepia|fotos/carrusel/mama-1.jpg::desvaida destello|fotos/carrusel/ana-5.jpg::bn destello|fotos/historias/padre-1.jpg::calida|fotos/carrusel/gonzalo-4.jpg::bn|fotos/carrusel/papa-6.jpg::desvaida|fotos/carrusel/gonzalo-5.jpg::bn|fotos/carrusel/ana-1.jpg::sepia|fotos/carrusel/papa-4.jpg::desvaida destello|fotos/carrusel/gonzalo-6.jpg::bn destello|fotos/historias/pareja-1.jpg::calida|fotos/carrusel/papa-2.jpg::bn|fotos/carrusel/mama-4.jpg::desvaida|fotos/carrusel/gonzalo-3.jpg::bn|fotos/carrusel/ana-3.jpg::sepia|fotos/carrusel/papa-3.jpg::desvaida destello|fotos/carrusel/mama-2.jpg::bn destello|fotos/historias/amiga-1.jpg::calida" aria-label="Libreta de anillas abierta con las fotos de las personas que siguieron aquí">
+        <div class="libreta2" data-fotos="assets/historias/carrusel/papa-1.jpg::desvaida|assets/historias/carrusel/ana-2.jpg::bn|assets/historias/carrusel/mama-3.jpg::sepia|assets/historias/carrusel/mama-5.jpg::bn destello|assets/historias/retratos/madre-1.jpg::calida|assets/historias/carrusel/ana-6.jpg::bn|assets/historias/carrusel/gonzalo-2.jpg::desvaida|assets/historias/carrusel/ana-4.jpg::bn|assets/historias/carrusel/gonzalo-1.jpg::sepia|assets/historias/carrusel/mama-1.jpg::desvaida destello|assets/historias/carrusel/ana-5.jpg::bn destello|assets/historias/retratos/padre-1.jpg::calida|assets/historias/carrusel/gonzalo-4.jpg::bn|assets/historias/carrusel/papa-6.jpg::desvaida|assets/historias/carrusel/gonzalo-5.jpg::bn|assets/historias/carrusel/ana-1.jpg::sepia|assets/historias/carrusel/papa-4.jpg::desvaida destello|assets/historias/carrusel/gonzalo-6.jpg::bn destello|assets/historias/retratos/pareja-1.jpg::calida|assets/historias/carrusel/papa-2.jpg::bn|assets/historias/carrusel/mama-4.jpg::desvaida|assets/historias/carrusel/gonzalo-3.jpg::bn|assets/historias/carrusel/ana-3.jpg::sepia|assets/historias/carrusel/papa-3.jpg::desvaida destello|assets/historias/carrusel/mama-2.jpg::bn destello|assets/historias/retratos/amiga-1.jpg::calida" aria-label="Libreta de anillas abierta con las fotos de las personas que siguieron aquí">
           <a class="cerrar-x album-cerrar" href="#flores-jardin" data-cerrar-ventana aria-label="Cerrar Historias y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></a>
-          <img class="libreta2-fondo" src="fotos/plantilla-libreta-2.jpg?v=2" alt="" decoding="async">
+          <img class="libreta2-fondo" src="assets/historias/plantillas/plantilla-libreta-2.jpg?v=2" alt="" decoding="async">
           <div class="libreta2-pagina libreta2-pagina--izq"><img class="escena-foto" alt=""><img class="escena-foto" alt=""></div>
           <div class="libreta2-pagina libreta2-pagina--dcha"><img class="escena-foto" alt=""><img class="escena-foto" alt=""></div>
           <div class="final-pagina final-pagina--izq">
             <button type="button" class="final-carta" style="--giro: -2.5deg; --encuadre: 55% 35%" aria-pressed="false" aria-label="Dar la vuelta a la foto de mi madre y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/madre-1.jpg" alt="Mi madre en el campo" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/madre-1.jpg" alt="Mi madre en el campo" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Mamá, gracias por estar hasta cuando yo no puedo estar, por cuidarme y por acompañarme en mis días más difíciles. Saber que estás ahí me da mucha tranquilidad.</span>
               </span>
             </button>
             <button type="button" class="final-carta" style="--giro: 2deg; --encuadre: 48% 60%" aria-pressed="false" aria-label="Dar la vuelta a la foto de Gonzalo y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/pareja-1.jpg" alt="Mi pareja Gonzalo en una ventana" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/pareja-1.jpg" alt="Mi pareja Gonzalo en una ventana" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Gonzalo, te conozco de toda la vida y hace dos años empezamos juntos. Este año has vivido todo esto de cerca y sé que no ha sido fácil. A veces no sabías cómo reaccionar, pero siempre estabas cuando te necesitaba.</span>
               </span>
             </button>
@@ -369,13 +369,13 @@
           <div class="final-pagina final-pagina--dcha">
             <button type="button" class="final-carta" style="--giro: -1.5deg; --encuadre: 50% 40%" aria-pressed="false" aria-label="Dar la vuelta a la foto de Ana y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/amiga-1.jpg" alt="Mi amiga Ana" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/amiga-1.jpg" alt="Mi amiga Ana" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Ana, te conozco desde hace dos años y este 2026 ha sido el primero en que has vivido mi enfermedad de cerca. En tan poco tiempo me has demostrado muchísimo: cómo te preocupas, cómo me cuidas, cómo me entiendes y cómo me ayudas.</span>
               </span>
             </button>
             <button type="button" class="final-carta" style="--giro: 2.5deg; --encuadre: 45% 40%" aria-pressed="false" aria-label="Dar la vuelta a la foto de mi padre y leer su historia">
               <span class="final-interior">
-                <span class="final-frente"><img src="fotos/historias/padre-1.jpg" alt="Mi padre con un perro" loading="lazy" decoding="async"></span>
+                <span class="final-frente"><img src="assets/historias/retratos/padre-1.jpg" alt="Mi padre con un perro" loading="lazy" decoding="async"></span>
                 <span class="final-dorso">Papá, te vino todo de golpe y te costaba creerlo. Sé que verme así te pone muy nervioso, pero nunca te has ido. Venías conmigo a todos los médicos, me defendías siempre y me has ayudado en todo.</span>
               </span>
             </button>
@@ -385,7 +385,7 @@
     </section>
   </dialog>
   <dialog class="ventana" id="ventana-kleine-levin" aria-label="Síndrome de Kleine-Levin">
-      <section id="kleine-levin" class="klein-pliego" aria-label="Síndrome de Kleine-Levin" style="--klein-jardin: url('fotos/prado-kleine-levin.jpg')">
+      <section id="kleine-levin" class="klein-pliego" aria-label="Síndrome de Kleine-Levin" style="--klein-jardin: url('assets/kleine-levin/prado-kleine-levin.jpg')">
         <section class="klein-explicacion" aria-labelledby="klein-titulo">
           <div class="klein-marca" aria-hidden="true">Kleine<br>Levin</div>
           <a class="cerrar-x klein-cerrar" href="#flores-jardin" data-cerrar-ventana aria-label="Cerrar Kleine-Levin y volver al jardín"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></a>
@@ -463,6 +463,6 @@
   </main>
 
   <!-- El JavaScript va al final, cuando la página ya está cargada -->
-  <script src="script.js?v=187"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

@@ -1,5 +1,12 @@
 # LOG · Una flor de regalo
 
+## Índice
+
+- [Preparación y V1 de noviembre](#28102026--primera-versión-de-la-web)
+- [Revisión del jardín en diciembre](#02122026--revisión-del-jardín-tras-la-corrección)
+- [Cartas y flores de datos](#14122026--las-cuatro-postales-completas-y-microinteracciones)
+- [Organización del repositorio](#16122026--organización-del-repositorio)
+
 ## 28/10/2026 · Primera versión de la web
 
 - **Trabajo.** Subí la plantilla de clase con `index.html`, `style.css`, `script.js` y `README.md`. La página tenía una introducción provisional y un botón para mostrar u ocultar la pregunta.
@@ -210,7 +217,7 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 
 - **Acabado de entrega.** Dejé en blanco el fondo de las cuatro secciones de postal mientras su diseño sigue en desarrollo.
 
-## Siguientes pasos
+## Siguientes pasos al cerrar la V1 de noviembre
 
 - Escribir los textos personales de Historias y las dedicatorias.
 - Definir la composición y la foto de cada una de las cuatro postales.
@@ -619,3 +626,11 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Eliminada la primera página de Historias** (el título y los dos sellos con fotos cambiando): Lucía decidió que no encajaba y pidió dejar solo la segunda página, la de las cuatro fotos finales (mamá, Gonzalo, Ana y papá) que se voltean para leer la dedicatoria.
 - **Quitada también la flecha de abajo** que pasaba de una página a la otra, ya innecesaria al quedar una sola página; Historias se abre ahora directamente en las cuatro fotos.
 - Se ha retirado del código el carrusel de los sellos (las fotos que cambiaban solas) y su lógica en script.js; las cuatro fotos finales y su volteo siguen funcionando igual que antes.
+
+## 16/12/2026 · Organización del repositorio
+
+- **Referencia.** Tomé del repositorio de Ana el README como índice, los cuatro documentos principales en la raíz y la separación de fichas, recursos y código.
+- **Documentos.** Actualicé CONTEXT, SOUL, INSTRUCTIONS y las siete fichas con el recorrido de diciembre. Historias abre directamente las cuatro fotos, y los sobres reúnen las cartas y las doce flores. Las fichas y las instrucciones de etapas previas se conservan en el archivo.
+- **Estructura.** Organicé CSS y JavaScript en sus carpetas, las imágenes y tipografías en `assets/` y los JSON en `datos/flores/`. Los recursos de pruebas se conservan en `archivo/recursos/`. Ajusté las referencias a los archivos y el enlace anterior de Kleine-Levin abre su ventana actual.
+- **Comprobación de código.** Revisé las rutas de HTML, CSS y JavaScript, las doce parejas de foto y JSON de las flores, y que JavaScript se pueda interpretar.
+- **Pendientes del proyecto.** Revisar los repartos de Gonzalo, papá y Ana frente a sus recuentos y decidir si la animación del sobre de mamá se extiende a los demás.
