@@ -25,7 +25,6 @@ Proyecto de **Lucía Vargas Castillo** para Taller 2 Web, Elisava. Un jardín in
 | `css/` y `js/` | Estilo e interacción de la web. |
 | `assets/` | Imágenes activas, tipografías y cursores. |
 | `datos/flores/` | Doce archivos JSON, organizados por persona y momento. |
-| [archivo/](archivo/README.md) | Fichas e instrucciones anteriores y recursos de pruebas. |
 
 ## Abrir en local
 

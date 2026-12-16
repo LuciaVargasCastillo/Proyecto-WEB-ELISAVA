@@ -635,3 +635,7 @@ Quería abrir la web con un jardín sobre blanco, textura de semitono y cuatro f
 - **Comprobación de código.** Revisé las rutas de HTML, CSS y JavaScript, las doce parejas de foto y JSON de las flores, y que JavaScript se pueda interpretar.
 - **Comprobación en la web publicada.** Abrí Historias, comprobé la carga de las cuatro fotos y volteé una. Abrí el sobre de mamá, entré en la flor «Antes» y comprobé que su JSON se sirve desde la carpeta nueva.
 - **Pendientes del proyecto.** Revisar los repartos de Gonzalo, papá y Ana frente a sus recuentos y decidir si la animación del sobre de mamá se extiende a los demás.
+
+## 16/12/2026 · Limpieza de la versión actual
+
+- Retiré de `main` las primeras fichas del loop, las instrucciones de etapas previas y los recursos de pruebas que ya no usa la web. Las fichas de diciembre siguen en `fichas-loop/` y los materiales retirados se pueden recuperar desde el historial de Git.

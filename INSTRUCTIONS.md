@@ -29,5 +29,3 @@ Mantener una web navegable desde la que se puedan explorar cuatro vínculos medi
 - Para comprobar la carga de los JSON, sirve la carpeta con un servidor estático, por ejemplo con `python -m http.server 8000`, y abre [localhost](http://localhost:8000/). La web funciona sin compilación.
 - Si mueves un recurso, actualiza sus rutas en HTML, CSS o JavaScript y comprueba su carga.
 - Registra las decisiones y comprobaciones en LOG.md. La rama `v1-entrega-2` conserva la entrega de noviembre. La versión publicada sale de `main`.
-
-[Instrucciones de las pruebas anteriores](archivo/documentacion/INSTRUCTIONS-etapas.md)
